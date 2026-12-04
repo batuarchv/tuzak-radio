@@ -1,0 +1,23 @@
+# Worker deploy'u otomatik DEĞİL (güvenlik: sadece Mert, elle). Burada sadece testler koşar.
+name: Worker testleri
+
+on:
+  pull_request:
+    paths: ['worker/**', '.github/workflows/worker-test.yml']
+  push:
+    branches: [main]
+    paths: ['worker/**']
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node worker/test/admin.test.mjs
+      - run: node worker/test/premiyer.test.mjs

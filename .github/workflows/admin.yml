@@ -1,0 +1,51 @@
+# Panel: main'e gelince admin.tuzakradio.com'a, Pull Request'te önizlemeye deploy eder.
+# (Önizlemede giriş çalışmaz: passkey ve API sadece admin.tuzakradio.com'da açık. Arayüze bakmak için yeterli.)
+name: Panel (admin.tuzakradio.com)
+
+on:
+  push:
+    branches: [main]
+    paths: ['admin/**', 'web/src/lib/schedule.js', '.github/workflows/admin.yml']
+  pull_request:
+    paths: ['admin/**', 'web/src/lib/schedule.js', '.github/workflows/admin.yml']
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: admin-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: admin
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: admin/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - name: Cloudflare Pages'e yükle
+        id: cf
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: admin
+          command: pages deploy dist --project-name=tuzak-admin --branch=${{ github.head_ref || github.ref_name }} --commit-dirty=true
+      - name: Önizleme linkini PR'a yaz
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.issues.createComment({
+              owner: context.repo.owner, repo: context.repo.repo, issue_number: context.issue.number,
+              body: `🛠 Panel önizlemesi: ${{ steps.cf.outputs.deployment-url }} (sadece arayüz, giriş çalışmaz)`,
+            });
