@@ -1,0 +1,6 @@
+librosa>=0.10
+numpy
+soundfile
+boto3
+# Jenerik vokallerini ayırmak için (büyük indirme, ayrıca kur):
+#   pip install demucs

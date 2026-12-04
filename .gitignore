@@ -1,0 +1,26 @@
+# Gizli anahtarlar: ASLA GitHub'a gitmez
+.env
+.env.*
+!.env.example
+!.env.r2.example
+!web/.env.example
+!web/.env.demo
+!web/.env.production
+!web/.env.development
+
+# Şarkılar, klipler, çıkmamış prömiyerler: repoya girmez (sadece Mert'in bilgisayarında + R2'de)
+malzeme/
+hazir/
+demo/
+veri/.demucs/
+_gecici/
+
+# Üretilen dosyalar
+node_modules/
+dist/
+.vite/
+.wrangler/
+__pycache__/
+*.tmp
+web/public/media
+web/public/data/playlist.demo.json

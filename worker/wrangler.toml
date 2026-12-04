@@ -1,0 +1,38 @@
+# Tuzak Radyo Worker ayarları
+# Not: üst düzey ayarlar [tablo] başlıklarından ÖNCE gelmeli, yoksa o tabloya girer.
+name = "tuzak-radyo-api"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+# Worker sadece kendi domainimizde çalışır (workers.dev kapalı: Vodafone engelliyor)
+workers_dev = false
+routes = [
+  { pattern = "tuzakradio.com/api/*", zone_name = "tuzakradio.com" },
+  { pattern = "admin.tuzakradio.com/api/*", zone_name = "tuzakradio.com" }
+]
+
+# Her dakika: saati gelen prömiyerleri aç
+[triggers]
+crons = ["* * * * *"]
+
+[vars]
+ALLOWED_ORIGINS = "https://tuzakradio.com,https://www.tuzakradio.com"
+SITE_HOST = "tuzakradio.com"
+ADMIN_HOST = "admin.tuzakradio.com"
+
+[[r2_buckets]]
+binding = "MEDYA"
+bucket_name = "tuzak-medya"
+
+[[r2_buckets]]
+binding = "GIZLI"
+bucket_name = "tuzak-gizli"
+
+# Anlık dinleyici sayacı
+[[durable_objects.bindings]]
+name = "DINLEYICI"
+class_name = "Dinleyiciler"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Dinleyiciler"]

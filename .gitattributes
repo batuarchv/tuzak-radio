@@ -1,0 +1,4 @@
+# Herkeste aynı satır sonu (Windows/Mac/Linux): gereksiz fark çıkmasın
+* text=auto eol=lf
+*.png binary
+*.jpg binary

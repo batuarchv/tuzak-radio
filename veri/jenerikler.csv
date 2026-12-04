@@ -1,0 +1,12 @@
+﻿id;metin;kaynak_sarki;baslangic;bitis;sahibi;kullanim;sadece_vokal;kaynak_yakinsa;fade_ms
+muzik-sesini;Müzik sesini sakın kısmaya çalışma;vonn-crop;;;tuzak;open+general;evet;hayir;150
+tuzak-radyo;Tuzak Radyo;vonn-crop;;;tuzak;open+general;evet;evet;150
+muzik-sesini-duyuyor-musun;Müzik sesini duyuyor musun? (dinleyip kontrol et);vonn-crop;;;tuzak;general;evet;hayir;150
+tuzak-radyo-2;Tuzak Radyo (2. versiyon);vonn-crop;;;tuzak;general;evet;hayir;150
+tuzak-radyoyu-arayabilirsin;Tuzak Radyo'yu arayabilirsin;vonn-crop;;;tuzak;general;evet;hayir;150
+mahalle-muzik;Mahalle, mahalle, mahalle müzik he;vonn-maalemusik;;;mahalle;mahalle;evet;hayir;150
+muzik-sesini-duyuyor-musunuz;Müzik sesini duyuyor musunuz?;vonn-maalemusik;;;tuzak;general;evet;hayir;150
+mahalle-muzik-uzun;Mahalle müzik ×4 + Müzik sesini duyuyor musunuz? (uzun);vonn-maalemusik;;;mahalle;mahalle;evet;hayir;150
+bu-dinledigin-tuzak;Bu dinlediğin tuzak, Tuzak Radyo;vonn-tdp;;;tuzak;open+general;evet;hayir;150
+tuzak-gibi-radyo;Tuzak gibi radyo;vonn-diesel;;;tuzak;general;evet;hayir;150
+duydun-bizi-dinlicen;Duydun, bizi dinlicen;vonn-kollarima-gel;;;tuzak;general;evet;hayir;150

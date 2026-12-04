@@ -1,0 +1,7 @@
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/data/*
+  Cache-Control: no-cache
+  Access-Control-Allow-Origin: https://admin.tuzakradio.com
+/sw.js
+  Cache-Control: no-cache

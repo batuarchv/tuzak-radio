@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "timezoneOffsetMin": 180,
+  "jingleEvery": [
+    3,
+    5
+  ],
+  "mahalleRule": "everywhere",
+  "recentWindow": 25,
+  "maxMixBeats": 8,
+  "compatBonus": 32
+}

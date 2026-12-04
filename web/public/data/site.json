@@ -1,0 +1,48 @@
+{
+  "domain": "tuzakradio.com",
+  "footerLine": "Müzik sesini sakın kısmaya çalışma.",
+  "crewTagline": "Tam 35 · Bizi dinlicen",
+  "crew": [
+    {
+      "name": "Vonn",
+      "spotify": "https://open.spotify.com/artist/4pjd7yxYQD79BfEiph7RH2",
+      "instagram": "https://www.instagram.com/vonn4r"
+    },
+    {
+      "name": "7even",
+      "spotify": "https://open.spotify.com/artist/6mR3EoEEZBZct6ZZMyeUGt",
+      "instagram": "https://www.instagram.com/7evenixi"
+    },
+    {
+      "name": "Kerem.",
+      "spotify": "https://open.spotify.com/artist/3Y7BOP46zC3Tbze2TW8CQr",
+      "instagram": "https://www.instagram.com/keremsulun"
+    },
+    {
+      "name": "Sulga",
+      "spotify": "https://open.spotify.com/artist/7K0GBIDPHPMedkpIFl6tOr",
+      "instagram": "https://www.instagram.com/sulgatic"
+    },
+    {
+      "name": "Yvon Soleil",
+      "spotify": "https://open.spotify.com/artist/3VLAFONMmJAbhHxWzsMgwu",
+      "instagram": "https://www.instagram.com/yvonsoleil"
+    },
+    {
+      "name": "Baby Tjörk",
+      "spotify": "https://open.spotify.com/artist/3dn8vuqBZ5ktIZWMfQE2ra",
+      "instagram": "https://www.instagram.com/babytjork"
+    },
+    {
+      "name": "Groza",
+      "spotify": "https://open.spotify.com/artist/3gddZ4PEy4Q7rC2dy2rJp7",
+      "instagram": "https://www.instagram.com/grozaonfire"
+    },
+    {
+      "name": "YchaosX",
+      "spotify": "https://open.spotify.com/artist/1ZPnG0C4qZuwo2lVkgy76T",
+      "instagram": "https://www.instagram.com/asirtdim_mansi"
+    }
+  ],
+  "instagram": "https://www.instagram.com/tuzakradio"
+}
