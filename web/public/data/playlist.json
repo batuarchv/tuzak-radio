@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-05T15:03:44+03:00",
+  "updated": "2026-12-05T15:54:29+03:00",
   "config": {
     "timezoneOffsetMin": 180,
     "jingleEvery": [
@@ -35,7 +35,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.397
+      "energy": 0.418
     },
     {
       "id": "vonn-gaz-ea-freestyle",
@@ -57,7 +57,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.513
+      "energy": 0.545
     },
     {
       "id": "7even-he-he",
@@ -79,7 +79,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.423
+      "energy": 0.455
     },
     {
       "id": "7even-vejetaryen",
@@ -101,7 +101,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.59
+      "energy": 0.6
     },
     {
       "id": "7even-vaaz",
@@ -123,7 +123,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.321
+      "energy": 0.327
     },
     {
       "id": "vonn-maalemusik-remix",
@@ -145,7 +145,7 @@
       "clipOffset": 2.0,
       "live": true,
       "concert": "AYIP Party",
-      "energy": 0.897
+      "energy": 0.882
     },
     {
       "id": "vonn-crop",
@@ -167,7 +167,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.769
+      "energy": 0.755
     },
     {
       "id": "vonn-doldur",
@@ -189,7 +189,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.679
+      "energy": 0.664
     },
     {
       "id": "vonn-kollarima-gel",
@@ -211,7 +211,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.462
+      "energy": 0.491
     },
     {
       "id": "vonn-tdp",
@@ -233,7 +233,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.859
+      "energy": 0.836
     },
     {
       "id": "vonn-gbdk",
@@ -255,7 +255,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.474
+      "energy": 0.5
     },
     {
       "id": "vonn-durun-dur",
@@ -277,7 +277,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.705
+      "energy": 0.7
     },
     {
       "id": "vonn-bic-cebimde",
@@ -299,7 +299,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.231
+      "energy": 0.255
     },
     {
       "id": "vonn-maalemusik",
@@ -321,7 +321,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.628
+      "energy": 0.627
     },
     {
       "id": "sulga-hemensimdigel",
@@ -343,7 +343,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.115
+      "energy": 0.109
     },
     {
       "id": "vonn-aynen",
@@ -365,7 +365,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.821
+      "energy": 0.8
     },
     {
       "id": "khontkar-tape",
@@ -387,7 +387,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.936
+      "energy": 0.909
     },
     {
       "id": "dirty-250domi",
@@ -409,7 +409,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.538
+      "energy": 0.564
     },
     {
       "id": "7even-vaaz-remix",
@@ -431,7 +431,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.577
+      "energy": 0.591
     },
     {
       "id": "7even-mehriban",
@@ -453,7 +453,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.91
+      "energy": 0.891
     },
     {
       "id": "vonn-7pm-in-bornova",
@@ -475,7 +475,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.09
+      "energy": 0.082
     },
     {
       "id": "vonn-alacati",
@@ -497,7 +497,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.436
+      "energy": 0.464
     },
     {
       "id": "7even-simdilik-olumune-kadar-hayattasin",
@@ -519,7 +519,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.308
+      "energy": 0.318
     },
     {
       "id": "vonn-diesel",
@@ -541,7 +541,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.923
+      "energy": 0.9
     },
     {
       "id": "vonn-ac-dinle",
@@ -563,7 +563,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.564
+      "energy": 0.582
     },
     {
       "id": "vonn-para-var",
@@ -585,7 +585,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.987
+      "energy": 0.982
     },
     {
       "id": "vonn-co2",
@@ -607,7 +607,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.077
+      "energy": 0.073
     },
     {
       "id": "vonn-gulerim-suratina",
@@ -629,7 +629,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.885
+      "energy": 0.864
     },
     {
       "id": "azure-wrath-cok-fazla-ucube",
@@ -651,7 +651,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.128
+      "energy": 0.118
     },
     {
       "id": "vonn-yuksek",
@@ -673,7 +673,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.833
+      "energy": 0.818
     },
     {
       "id": "vonn-sizim-keder",
@@ -695,7 +695,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.5
+      "energy": 0.527
     },
     {
       "id": "vonn-kirmizi",
@@ -717,7 +717,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.756
+      "energy": 0.736
     },
     {
       "id": "vonn-kos",
@@ -761,7 +761,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.782
+      "energy": 0.764
     },
     {
       "id": "vonn-adidaslarlayim",
@@ -783,7 +783,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 1.0
+      "energy": 0.991
     },
     {
       "id": "baby-tjork-notif",
@@ -805,7 +805,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.346
+      "energy": 0.345
     },
     {
       "id": "baby-tjork-ziyech-zelly",
@@ -827,7 +827,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.41
+      "energy": 0.436
     },
     {
       "id": "7even-turna",
@@ -849,7 +849,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.974
+      "energy": 0.964
     },
     {
       "id": "7even-arama",
@@ -871,7 +871,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.603
+      "energy": 0.609
     },
     {
       "id": "21rave-sur-sehere-teref",
@@ -893,7 +893,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.282
+      "energy": 0.3
     },
     {
       "id": "7even-ceyrek",
@@ -915,7 +915,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.718
+      "energy": 0.709
     },
     {
       "id": "7even-ukala",
@@ -937,7 +937,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.808
+      "energy": 0.791
     },
     {
       "id": "7even-swagybuliler",
@@ -959,7 +959,7 @@
       "clipOffset": -16.605,
       "live": false,
       "concert": null,
-      "energy": 0.744
+      "energy": 0.727
     },
     {
       "id": "7even-trafik",
@@ -981,7 +981,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.218
+      "energy": 0.227
     },
     {
       "id": "7even-2-devlet-1-millet",
@@ -1003,7 +1003,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.962
+      "energy": 0.936
     },
     {
       "id": "7even-xod-ver",
@@ -1025,7 +1025,7 @@
       "clipOffset": -114.241,
       "live": false,
       "concert": null,
-      "energy": 0.872
+      "energy": 0.855
     },
     {
       "id": "7even-diri",
@@ -1047,7 +1047,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.949
+      "energy": 0.918
     },
     {
       "id": "7even-asirtdi-mansi",
@@ -1069,7 +1069,7 @@
       "clipOffset": 1.971,
       "live": false,
       "concert": null,
-      "energy": 0.615
+      "energy": 0.618
     },
     {
       "id": "7even-mac",
@@ -1091,7 +1091,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.449
+      "energy": 0.482
     },
     {
       "id": "7even-ya-ya",
@@ -1113,7 +1113,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.846
+      "energy": 0.827
     },
     {
       "id": "7even-padisah",
@@ -1135,7 +1135,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.551
+      "energy": 0.573
     },
     {
       "id": "alizade-no-one-love-story",
@@ -1157,7 +1157,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.731
+      "energy": 0.718
     },
     {
       "id": "7even-terpener",
@@ -1179,7 +1179,7 @@
       "clipOffset": 2.14,
       "live": false,
       "concert": null,
-      "energy": 0.692
+      "energy": 0.682
     },
     {
       "id": "7even-hophop",
@@ -1201,7 +1201,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.526
+      "energy": 0.555
     },
     {
       "id": "7even-fulun-fulu",
@@ -1223,7 +1223,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.667
+      "energy": 0.655
     },
     {
       "id": "kerem-nasil-inanirim-canli",
@@ -1245,7 +1245,7 @@
       "clipOffset": 2.0,
       "live": true,
       "concert": "AYIP Party",
-      "energy": 0.641
+      "energy": 0.636
     },
     {
       "id": "kerem-astigmat",
@@ -1267,7 +1267,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.167
+      "energy": 0.155
     },
     {
       "id": "kerem-denedim-her-ilaci",
@@ -1289,7 +1289,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.385
+      "energy": 0.409
     },
     {
       "id": "kerem-nasil-inanirim",
@@ -1311,7 +1311,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.359
+      "energy": 0.373
     },
     {
       "id": "kerem-ille-de-sen",
@@ -1333,7 +1333,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.295
+      "energy": 0.309
     },
     {
       "id": "kerem-maria",
@@ -1355,7 +1355,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.372
+      "energy": 0.391
     },
     {
       "id": "kerem-arsiz",
@@ -1377,7 +1377,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.487
+      "energy": 0.518
     },
     {
       "id": "kerem-baska-tenlere-kal",
@@ -1399,7 +1399,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.192
+      "energy": 0.209
     },
     {
       "id": "kerem-kalp-birdir-hep",
@@ -1421,7 +1421,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.051
+      "energy": 0.055
     },
     {
       "id": "skylark-kgbv",
@@ -1443,7 +1443,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.244
+      "energy": 0.273
     },
     {
       "id": "kerem-film-gibi-akiyor-zaman",
@@ -1465,7 +1465,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.038
+      "energy": 0.036
     },
     {
       "id": "skylark-senden-kalan",
@@ -1487,7 +1487,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.154
+      "energy": 0.136
     },
     {
       "id": "skylark-swipeup",
@@ -1509,7 +1509,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.269
+      "energy": 0.291
     },
     {
       "id": "skylark-geceler",
@@ -1531,7 +1531,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.179
+      "energy": 0.164
     },
     {
       "id": "skylark-bipolar",
@@ -1553,7 +1553,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.205
+      "energy": 0.218
     },
     {
       "id": "skylark-rutin",
@@ -1575,7 +1575,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.026
+      "energy": 0.018
     },
     {
       "id": "skylark-yoksun",
@@ -1597,7 +1597,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.013
+      "energy": 0.009
     },
     {
       "id": "skylark-gece-boyu",
@@ -1619,7 +1619,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.333
+      "energy": 0.336
     },
     {
       "id": "skylark-zamansiz-sorular",
@@ -1641,7 +1641,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.256
+      "energy": 0.282
     },
     {
       "id": "rabona-win-win",
@@ -1663,7 +1663,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.795
+      "energy": 0.782
     },
     {
       "id": "kerem-annem-derdi-iyi-ol",
@@ -1685,7 +1685,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.654
+      "energy": 0.645
     },
     {
       "id": "kerem-paris-hilton",
@@ -1707,7 +1707,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.141
+      "energy": 0.127
     },
     {
       "id": "kerem-birak-git",
@@ -1729,7 +1729,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.103
+      "energy": 0.1
     },
     {
       "id": "kerem-cevirdin",
@@ -1752,27 +1752,739 @@
       "live": false,
       "concert": null,
       "energy": 0.0
+    },
+    {
+      "id": "bebo-sulga-austrian-kids",
+      "title": "Austrian Kids",
+      "artist": "BEBO, sulga",
+      "producer": null,
+      "crew": "Tuzak Radyo",
+      "sulga": true,
+      "duration": 160.941,
+      "bpm": 145.27,
+      "key": "Cm",
+      "camelot": "5A",
+      "cueIn": 1.97,
+      "outroStart": 148.422,
+      "tagEnd": null,
+      "audio": "audio/bebo-sulga-austrian-kids.mp3?v=c66cd6ae",
+      "cover": "covers/bebo-sulga-austrian-kids.jpg?v=dd5dfe43",
+      "clip": "clips/bebo-sulga-austrian-kids/120691c1/master.m3u8",
+      "clipOffset": 2.0,
+      "live": false,
+      "concert": null,
+      "energy": 0.691
+    },
+    {
+      "id": "se7en-of-34-sulga-crash-out",
+      "title": "Crash//Out",
+      "artist": "Se7en of 34, sulga, sanc",
+      "producer": null,
+      "crew": "Tuzak Radyo",
+      "sulga": true,
+      "duration": 101.66,
+      "bpm": 85.38,
+      "key": "G#",
+      "camelot": "4B",
+      "cueIn": 2.086,
+      "outroStart": 94.54,
+      "tagEnd": null,
+      "audio": "audio/se7en-of-34-sulga-crash-out.mp3?v=8e45d0fc",
+      "cover": "covers/se7en-of-34-sulga-crash-out.jpg?v=6b9322bf",
+      "clip": "clips/se7en-of-34-sulga-crash-out/3255be6b/master.m3u8",
+      "clipOffset": 2.0,
+      "live": false,
+      "concert": null,
+      "energy": 0.745
+    },
+    {
+      "id": "se7en-of-34-ft-sulga-origami",
+      "title": "Origami",
+      "artist": "Se7en of 34, sulga",
+      "producer": null,
+      "crew": "Tuzak Radyo",
+      "sulga": true,
+      "duration": 165.422,
+      "bpm": 121.2,
+      "key": "F",
+      "camelot": "7B",
+      "cueIn": 1.97,
+      "outroStart": 159.695,
+      "tagEnd": null,
+      "audio": "audio/se7en-of-34-ft-sulga-origami.mp3?v=cb6e1aae",
+      "cover": "covers/se7en-of-34-ft-sulga-origami.jpg?v=d72470ae",
+      "clip": "clips/se7en-of-34-ft-sulga-origami/cc288eb4/master.m3u8",
+      "clipOffset": 2.0,
+      "live": false,
+      "concert": null,
+      "energy": 0.364
+    },
+    {
+      "id": "sulga-ocean-yalniz",
+      "title": "YALNIZ",
+      "artist": "sulga, ocean, tunedbugra",
+      "producer": null,
+      "crew": "Tuzak Radyo",
+      "sulga": true,
+      "duration": 202.969,
+      "bpm": 114.22,
+      "key": "Cm",
+      "camelot": "5A",
+      "cueIn": 1.993,
+      "outroStart": 197.985,
+      "tagEnd": null,
+      "audio": "audio/sulga-ocean-yalniz.mp3?v=cf661487",
+      "cover": "covers/sulga-ocean-yalniz.jpg?v=28e3168b",
+      "clip": "clips/sulga-ocean-yalniz/f7a6fd2d/master.m3u8",
+      "clipOffset": 2.0,
+      "live": false,
+      "concert": null,
+      "energy": 0.264
+    },
+    {
+      "id": "sulga-yuya-packrunnershyt",
+      "title": "packrunnershyt!",
+      "artist": "sulga, yuya",
+      "producer": null,
+      "crew": "Tuzak Radyo",
+      "sulga": true,
+      "duration": 119.075,
+      "bpm": 110.71,
+      "key": "Bm",
+      "camelot": "10A",
+      "cueIn": 1.947,
+      "outroStart": 113.882,
+      "tagEnd": null,
+      "audio": "audio/sulga-yuya-packrunnershyt.mp3?v=08054a31",
+      "cover": "covers/sulga-yuya-packrunnershyt.jpg?v=763651f5",
+      "clip": "clips/sulga-yuya-packrunnershyt/296f532b/master.m3u8",
+      "clipOffset": 2.0,
+      "live": false,
+      "concert": null,
+      "energy": 0.927
+    },
+    {
+      "id": "sulga-uyuma",
+      "title": "UYUMA",
+      "artist": "sulga, tunedbugra",
+      "producer": null,
+      "crew": "Tuzak Radyo",
+      "sulga": true,
+      "duration": 170.298,
+      "bpm": 121.39,
+      "key": "Dm",
+      "camelot": "7A",
+      "cueIn": 1.97,
+      "outroStart": 160.102,
+      "tagEnd": null,
+      "audio": "audio/sulga-uyuma.mp3?v=76625d2f",
+      "cover": "covers/sulga-uyuma.jpg?v=28e3168b",
+      "clip": "clips/sulga-uyuma/684e5654/master.m3u8",
+      "clipOffset": 2.0,
+      "live": false,
+      "concert": null,
+      "energy": 0.027
+    },
+    {
+      "id": "sam-ft-sulga-kal",
+      "title": "Kal",
+      "artist": "Şam, sulga",
+      "producer": null,
+      "crew": "Tuzak Radyo",
+      "sulga": true,
+      "duration": 137.628,
+      "bpm": 140.68,
+      "key": "Cm",
+      "camelot": "5A",
+      "cueIn": 2.017,
+      "outroStart": 129.567,
+      "tagEnd": null,
+      "audio": "audio/sam-ft-sulga-kal.mp3?v=82ae43b9",
+      "cover": "covers/sam-ft-sulga-kal.jpg?v=753530ce",
+      "clip": "clips/sam-ft-sulga-kal/2a647975/master.m3u8",
+      "clipOffset": 2.0,
+      "live": false,
+      "concert": null,
+      "energy": 0.4
+    },
+    {
+      "id": "bebo-dance",
+      "title": "Dance",
+      "artist": "BEBO, sulga",
+      "producer": null,
+      "crew": "Tuzak Radyo",
+      "sulga": true,
+      "duration": 115.695,
+      "bpm": 125.16,
+      "key": "D",
+      "camelot": "10B",
+      "cueIn": 1.924,
+      "outroStart": 112.083,
+      "tagEnd": null,
+      "audio": "audio/bebo-dance.mp3?v=bb8cc366",
+      "cover": "covers/bebo-dance.jpg?v=c3ab3d2e",
+      "clip": null,
+      "clipOffset": 2.0,
+      "live": false,
+      "concert": null,
+      "energy": 0.945
+    },
+    {
+      "id": "bebo-pilot",
+      "title": "Pilot",
+      "artist": "BEBO, sulga, D3",
+      "producer": null,
+      "crew": "Tuzak Radyo",
+      "sulga": true,
+      "duration": 160.951,
+      "bpm": 99.19,
+      "key": "C#m",
+      "camelot": "12A",
+      "cueIn": 1.924,
+      "outroStart": 155.214,
+      "tagEnd": null,
+      "audio": "audio/bebo-pilot.mp3?v=495b8b17",
+      "cover": "covers/bebo-pilot.jpg?v=58ba124e",
+      "clip": null,
+      "clipOffset": 2.0,
+      "live": false,
+      "concert": null,
+      "energy": 0.955
+    },
+    {
+      "id": "bebo-sayilar",
+      "title": "Sayılar",
+      "artist": "BEBO, sulga",
+      "producer": null,
+      "crew": "Tuzak Radyo",
+      "sulga": true,
+      "duration": 177.46,
+      "bpm": 99.0,
+      "key": "Dm",
+      "camelot": "7A",
+      "cueIn": 1.924,
+      "outroStart": 171.886,
+      "tagEnd": null,
+      "audio": "audio/bebo-sayilar.mp3?v=90a0ab53",
+      "cover": "covers/bebo-sayilar.jpg?v=c3ab3d2e",
+      "clip": null,
+      "clipOffset": 2.0,
+      "live": false,
+      "concert": null,
+      "energy": 0.873
+    },
+    {
+      "id": "bebo-sulga-calkala",
+      "title": "Çalkala",
+      "artist": "BEBO, sulga",
+      "producer": null,
+      "crew": "Tuzak Radyo",
+      "sulga": true,
+      "duration": 158.211,
+      "bpm": 129.9,
+      "key": "F#m",
+      "camelot": "11A",
+      "cueIn": 1.924,
+      "outroStart": 152.752,
+      "tagEnd": null,
+      "audio": "audio/bebo-sulga-calkala.mp3?v=dab75c67",
+      "cover": "covers/bebo-sulga-calkala.jpg?v=c3ab3d2e",
+      "clip": null,
+      "clipOffset": 2.0,
+      "live": false,
+      "concert": null,
+      "energy": 0.773
+    },
+    {
+      "id": "bebo-cok-fenasin",
+      "title": "Çok Fenasın",
+      "artist": "BEBO, sulga",
+      "producer": null,
+      "crew": "Tuzak Radyo",
+      "sulga": true,
+      "duration": 134.921,
+      "bpm": 119.12,
+      "key": "F#m",
+      "camelot": "11A",
+      "cueIn": 1.924,
+      "outroStart": 130.752,
+      "tagEnd": null,
+      "audio": "audio/bebo-cok-fenasin.mp3?v=43483457",
+      "cover": "covers/bebo-cok-fenasin.jpg?v=c3ab3d2e",
+      "clip": null,
+      "clipOffset": 2.0,
+      "live": false,
+      "concert": null,
+      "energy": 0.509
+    },
+    {
+      "id": "d3-sulga-0n3m1-y0k",
+      "title": "0N3M1 Y0K",
+      "artist": "D3, sulga",
+      "producer": null,
+      "crew": "Tuzak Radyo",
+      "sulga": true,
+      "duration": 114.952,
+      "bpm": 111.63,
+      "key": "Cm",
+      "camelot": "5A",
+      "cueIn": 1.924,
+      "outroStart": 95.91,
+      "tagEnd": null,
+      "audio": "audio/d3-sulga-0n3m1-y0k.mp3?v=f5a733d2",
+      "cover": "covers/d3-sulga-0n3m1-y0k.jpg?v=45197868",
+      "clip": null,
+      "clipOffset": 2.0,
+      "live": false,
+      "concert": null,
+      "energy": 0.673
+    },
+    {
+      "id": "gri-sulga-yukarda",
+      "title": "yukarda",
+      "artist": "GRi, sulga",
+      "producer": null,
+      "crew": "Tuzak Radyo",
+      "sulga": true,
+      "duration": 198.01,
+      "bpm": 90.0,
+      "key": "D#m",
+      "camelot": "2A",
+      "cueIn": 1.924,
+      "outroStart": 189.37,
+      "tagEnd": null,
+      "audio": "audio/gri-sulga-yukarda.mp3?v=bf0fe298",
+      "cover": "covers/gri-sulga-yukarda.jpg?v=88070d1a",
+      "clip": null,
+      "clipOffset": 2.0,
+      "live": false,
+      "concert": null,
+      "energy": 0.536
+    },
+    {
+      "id": "sarach-ghost-ride",
+      "title": "GHOST RIDE",
+      "artist": "Sarach, sulga",
+      "producer": null,
+      "crew": "Tuzak Radyo",
+      "sulga": true,
+      "duration": 148.017,
+      "bpm": 120.0,
+      "key": "D",
+      "camelot": "10B",
+      "cueIn": 1.924,
+      "outroStart": 141.537,
+      "tagEnd": null,
+      "audio": "audio/sarach-ghost-ride.mp3?v=7348e0a3",
+      "cover": "covers/sarach-ghost-ride.jpg?v=da913b02",
+      "clip": null,
+      "clipOffset": 2.0,
+      "live": false,
+      "concert": null,
+      "energy": 0.382
+    },
+    {
+      "id": "terskelepce-g3zgin",
+      "title": "G3ZGİN (+)",
+      "artist": "TERSKELEPCE, sulga",
+      "producer": null,
+      "crew": "Tuzak Radyo",
+      "sulga": true,
+      "duration": 116.0,
+      "bpm": 129.73,
+      "key": "Em",
+      "camelot": "9A",
+      "cueIn": 1.947,
+      "outroStart": 110.666,
+      "tagEnd": null,
+      "audio": "audio/terskelepce-g3zgin.mp3?v=6fbbed74",
+      "cover": "covers/terskelepce-g3zgin.jpg?v=a5f327e5",
+      "clip": null,
+      "clipOffset": 2.0,
+      "live": false,
+      "concert": null,
+      "energy": 0.173
+    },
+    {
+      "id": "sulga-abugat-5",
+      "title": "5",
+      "artist": "sulga, Abugat",
+      "producer": null,
+      "crew": "Tuzak Radyo",
+      "sulga": true,
+      "duration": 109.217,
+      "bpm": 126.0,
+      "key": "Cm",
+      "camelot": "5A",
+      "cueIn": 1.924,
+      "outroStart": 104.885,
+      "tagEnd": null,
+      "audio": "audio/sulga-abugat-5.mp3?v=d1eba3a9",
+      "cover": "covers/sulga-abugat-5.jpg?v=76ef2136",
+      "clip": null,
+      "clipOffset": 2.0,
+      "live": false,
+      "concert": null,
+      "energy": 1.0
+    },
+    {
+      "id": "sulga-tunedbugra-80b",
+      "title": "80B",
+      "artist": "sulga, tunedbugra",
+      "producer": null,
+      "crew": "Tuzak Radyo",
+      "sulga": true,
+      "duration": 155.285,
+      "bpm": 126.24,
+      "key": "Dm",
+      "camelot": "7A",
+      "cueIn": 1.924,
+      "outroStart": 148.283,
+      "tagEnd": null,
+      "audio": "audio/sulga-tunedbugra-80b.mp3?v=4e44585c",
+      "cover": "covers/sulga-tunedbugra-80b.jpg?v=ac78f8c4",
+      "clip": null,
+      "clipOffset": 2.0,
+      "live": false,
+      "concert": null,
+      "energy": 0.182
+    },
+    {
+      "id": "sulga-tunedbugra-affet",
+      "title": "AFFET",
+      "artist": "sulga, tunedbugra",
+      "producer": null,
+      "crew": "Tuzak Radyo",
+      "sulga": true,
+      "duration": 157.677,
+      "bpm": 148.0,
+      "key": "Cm",
+      "camelot": "5A",
+      "cueIn": 1.924,
+      "outroStart": 151.232,
+      "tagEnd": null,
+      "audio": "audio/sulga-tunedbugra-affet.mp3?v=7400ff0d",
+      "cover": "covers/sulga-tunedbugra-affet.jpg?v=ac78f8c4",
+      "clip": null,
+      "clipOffset": 2.0,
+      "live": false,
+      "concert": null,
+      "energy": 0.355
+    },
+    {
+      "id": "sulga-all-i-got",
+      "title": "ALL I GOT",
+      "artist": "sulga, akca",
+      "producer": null,
+      "crew": "Tuzak Radyo",
+      "sulga": true,
+      "duration": 186.005,
+      "bpm": 123.17,
+      "key": "A",
+      "camelot": "11B",
+      "cueIn": 1.924,
+      "outroStart": 175.392,
+      "tagEnd": null,
+      "audio": "audio/sulga-all-i-got.mp3?v=84ddfb47",
+      "cover": "covers/sulga-all-i-got.jpg?v=ac78f8c4",
+      "clip": null,
+      "clipOffset": 2.0,
+      "live": false,
+      "concert": null,
+      "energy": 0.473
+    },
+    {
+      "id": "sulga-dur",
+      "title": "DUR",
+      "artist": "sulga",
+      "producer": null,
+      "crew": "Tuzak Radyo",
+      "sulga": true,
+      "duration": 171.168,
+      "bpm": 162.0,
+      "key": "Cm",
+      "camelot": "5A",
+      "cueIn": 1.924,
+      "outroStart": 166.475,
+      "tagEnd": null,
+      "audio": "audio/sulga-dur.mp3?v=9d7724c2",
+      "cover": "covers/sulga-dur.jpg?v=23e89a59",
+      "clip": null,
+      "clipOffset": 2.0,
+      "live": false,
+      "concert": null,
+      "energy": 0.2
+    },
+    {
+      "id": "sulga-goksu-gri-tunedbugra-dunyadar",
+      "title": "DÜNYADAR",
+      "artist": "sulga, Göksu, GRi, tunedbugra",
+      "producer": null,
+      "crew": "Tuzak Radyo",
+      "sulga": true,
+      "duration": 242.012,
+      "bpm": 119.62,
+      "key": "Fm",
+      "camelot": "4A",
+      "cueIn": 1.924,
+      "outroStart": 234.44,
+      "tagEnd": null,
+      "audio": "audio/sulga-goksu-gri-tunedbugra-dunyadar.mp3?v=c9486863",
+      "cover": "covers/sulga-goksu-gri-tunedbugra-dunyadar.jpg?v=ac78f8c4",
+      "clip": null,
+      "clipOffset": 2.0,
+      "live": false,
+      "concert": null,
+      "energy": 0.245
+    },
+    {
+      "id": "sulga-abugat-genzo-elvan-dalton",
+      "title": "ELVAN DALTON",
+      "artist": "sulga, Abugat, Genzo",
+      "producer": null,
+      "crew": "Tuzak Radyo",
+      "sulga": true,
+      "duration": 158.791,
+      "bpm": 123.68,
+      "key": "G#",
+      "camelot": "4B",
+      "cueIn": 1.924,
+      "outroStart": 154.784,
+      "tagEnd": null,
+      "audio": "audio/sulga-abugat-genzo-elvan-dalton.mp3?v=01e2d294",
+      "cover": "covers/sulga-abugat-genzo-elvan-dalton.jpg?v=d7aedc52",
+      "clip": null,
+      "clipOffset": 2.0,
+      "live": false,
+      "concert": null,
+      "energy": 0.973
+    },
+    {
+      "id": "sulga-tunedbugra-evine-don",
+      "title": "EVİNE DÖN",
+      "artist": "sulga, tunedbugra",
+      "producer": null,
+      "crew": "Tuzak Radyo",
+      "sulga": true,
+      "duration": 163.459,
+      "bpm": 110.69,
+      "key": "D#m",
+      "camelot": "2A",
+      "cueIn": 1.924,
+      "outroStart": 156.967,
+      "tagEnd": null,
+      "audio": "audio/sulga-tunedbugra-evine-don.mp3?v=22526f3a",
+      "cover": "covers/sulga-tunedbugra-evine-don.jpg?v=ac78f8c4",
+      "clip": null,
+      "clipOffset": 2.0,
+      "live": false,
+      "concert": null,
+      "energy": 0.045
+    },
+    {
+      "id": "sulga-ender-tunedbugra-hislerin-kaldiysa",
+      "title": "HİSLERİN KALDIYSA",
+      "artist": "sulga, Ender, tunedbugra",
+      "producer": null,
+      "crew": "Tuzak Radyo",
+      "sulga": true,
+      "duration": 125.355,
+      "bpm": 94.28,
+      "key": "Fm",
+      "camelot": "4A",
+      "cueIn": 1.924,
+      "outroStart": 118.7,
+      "tagEnd": null,
+      "audio": "audio/sulga-ender-tunedbugra-hislerin-kaldiysa.mp3?v=e969f50e",
+      "cover": "covers/sulga-ender-tunedbugra-hislerin-kaldiysa.jpg?v=ac78f8c4",
+      "clip": null,
+      "clipOffset": 2.0,
+      "live": false,
+      "concert": null,
+      "energy": 0.427
+    },
+    {
+      "id": "sulga-tunedbugra-sokaklara-aitsin",
+      "title": "SOKAKLARA AİTSİN",
+      "artist": "sulga, tunedbugra",
+      "producer": null,
+      "crew": "Tuzak Radyo",
+      "sulga": true,
+      "duration": 136.198,
+      "bpm": 97.92,
+      "key": "Gm",
+      "camelot": "6A",
+      "cueIn": 1.924,
+      "outroStart": 124.262,
+      "tagEnd": null,
+      "audio": "audio/sulga-tunedbugra-sokaklara-aitsin.mp3?v=1524453f",
+      "cover": "covers/sulga-tunedbugra-sokaklara-aitsin.jpg?v=ac78f8c4",
+      "clip": null,
+      "clipOffset": 2.0,
+      "live": false,
+      "concert": null,
+      "energy": 0.191
+    },
+    {
+      "id": "sulga-tunedbugra-tonga",
+      "title": "TONGA",
+      "artist": "sulga, tunedbugra",
+      "producer": null,
+      "crew": "Tuzak Radyo",
+      "sulga": true,
+      "duration": 151.686,
+      "bpm": 93.7,
+      "key": "Fm",
+      "camelot": "4A",
+      "cueIn": 1.924,
+      "outroStart": 125.574,
+      "tagEnd": null,
+      "audio": "audio/sulga-tunedbugra-tonga.mp3?v=838dc693",
+      "cover": "covers/sulga-tunedbugra-tonga.jpg?v=ac78f8c4",
+      "clip": null,
+      "clipOffset": 2.0,
+      "live": false,
+      "concert": null,
+      "energy": 0.091
+    },
+    {
+      "id": "sulga-gezgin",
+      "title": "gezgin",
+      "artist": "sulga",
+      "producer": null,
+      "crew": "Tuzak Radyo",
+      "sulga": true,
+      "duration": 106.732,
+      "bpm": 129.91,
+      "key": "C",
+      "camelot": "8B",
+      "cueIn": 1.924,
+      "outroStart": 103.143,
+      "tagEnd": null,
+      "audio": "audio/sulga-gezgin.mp3?v=ac97b12d",
+      "cover": "covers/sulga-gezgin.jpg?v=f5559495",
+      "clip": null,
+      "clipOffset": 2.0,
+      "live": false,
+      "concert": null,
+      "energy": 0.445
+    },
+    {
+      "id": "sulga-sanagorebiridegilim",
+      "title": "#sanagorebiridegilim",
+      "artist": "sulga",
+      "producer": null,
+      "crew": "Tuzak Radyo",
+      "sulga": true,
+      "duration": 130.579,
+      "bpm": 150.05,
+      "key": "G#m",
+      "camelot": "1A",
+      "cueIn": 1.924,
+      "outroStart": 116.831,
+      "tagEnd": null,
+      "audio": "audio/sulga-sanagorebiridegilim.mp3?v=550a27ac",
+      "cover": "covers/sulga-sanagorebiridegilim.jpg?v=9d988ca1",
+      "clip": null,
+      "clipOffset": 2.0,
+      "live": false,
+      "concert": null,
+      "energy": 0.236
+    },
+    {
+      "id": "sulga-ocean-spgk",
+      "title": "#spgk",
+      "artist": "sulga, ocean",
+      "producer": null,
+      "crew": "Tuzak Radyo",
+      "sulga": true,
+      "duration": 131.054,
+      "bpm": 150.0,
+      "key": "Gm",
+      "camelot": "6A",
+      "cueIn": 1.924,
+      "outroStart": 117.226,
+      "tagEnd": null,
+      "audio": "audio/sulga-ocean-spgk.mp3?v=b90f156b",
+      "cover": "covers/sulga-ocean-spgk.jpg?v=9d988ca1",
+      "clip": null,
+      "clipOffset": 2.0,
+      "live": false,
+      "concert": null,
+      "energy": 0.145
+    },
+    {
+      "id": "sulga-tunedbugra-ata-beau-olum-cicekleri",
+      "title": "ÖLÜM ÇİÇEKLERİ",
+      "artist": "sulga, tunedbugra, ata-beau",
+      "producer": null,
+      "crew": "Tuzak Radyo",
+      "sulga": true,
+      "duration": 209.62,
+      "bpm": 125.83,
+      "key": "G#",
+      "camelot": "4B",
+      "cueIn": 1.924,
+      "outroStart": 205.125,
+      "tagEnd": null,
+      "audio": "audio/sulga-tunedbugra-ata-beau-olum-cicekleri.mp3?v=8da0a08e",
+      "cover": "covers/sulga-tunedbugra-ata-beau-olum-cicekleri.jpg?v=ac78f8c4",
+      "clip": null,
+      "clipOffset": 2.0,
+      "live": false,
+      "concert": null,
+      "energy": 0.809
+    },
+    {
+      "id": "yuya-sulga-circle",
+      "title": "CIRCLE",
+      "artist": "yuya, sulga",
+      "producer": null,
+      "crew": "Tuzak Radyo",
+      "sulga": true,
+      "duration": 125.912,
+      "bpm": 148.03,
+      "key": "C#m",
+      "camelot": "12A",
+      "cueIn": 1.924,
+      "outroStart": 118.039,
+      "tagEnd": null,
+      "audio": "audio/yuya-sulga-circle.mp3?v=d6d76bb3",
+      "cover": "covers/yuya-sulga-circle.jpg?v=a92b406f",
+      "clip": null,
+      "clipOffset": 2.0,
+      "live": false,
+      "concert": null,
+      "energy": 0.845
     }
   ],
   "compat": {
     "vonn-beverly-hills": [
+      "sulga-ocean-spgk",
+      "sulga-tunedbugra-affet",
+      "bebo-sulga-austrian-kids",
+      "sulga-sanagorebiridegilim",
       "vonn-gaz-ea-freestyle",
       "7even-ceyrek",
-      "7even-vejetaryen"
+      "7even-vejetaryen",
+      "sam-ft-sulga-kal"
     ],
     "vonn-gaz-ea-freestyle": [
+      "bebo-sulga-austrian-kids",
+      "sam-ft-sulga-kal",
+      "sulga-tunedbugra-affet",
       "vonn-beverly-hills",
       "7even-simdilik-olumune-kadar-hayattasin",
-      "skylark-swipeup",
-      "kerem-baska-tenlere-kal"
+      "skylark-swipeup"
     ],
     "7even-he-he": [
       "7even-mac",
       "7even-padisah",
       "vonn-durun-dur",
+      "vonn-para-var",
       "kerem-paris-hilton",
       "7even-simdilik-olumune-kadar-hayattasin",
-      "vonn-para-var",
+      "sam-ft-sulga-kal",
       "7even-ya-ya",
       "vonn-maalemusik-remix"
     ],
@@ -1780,21 +2492,24 @@
       "7even-ceyrek",
       "7even-mehriban",
       "vonn-harikalar-diyari",
-      "vonn-beverly-hills"
+      "vonn-beverly-hills",
+      "sulga-sanagorebiridegilim",
+      "sulga-ocean-spgk"
     ],
     "7even-vaaz": [
       "7even-vaaz-remix",
-      "vonn-sizim-keder",
       "kerem-kalp-birdir-hep",
+      "vonn-sizim-keder",
       "vonn-gbdk",
-      "vonn-kollarima-gel",
       "skylark-zamansiz-sorular",
+      "vonn-kollarima-gel",
       "vonn-crop",
       "7even-ukala"
     ],
     "vonn-maalemusik-remix": [
       "7even-mac",
       "7even-ya-ya",
+      "sam-ft-sulga-kal",
       "kerem-paris-hilton",
       "7even-he-he",
       "7even-simdilik-olumune-kadar-hayattasin"
@@ -1805,15 +2520,20 @@
       "dirty-250domi",
       "7even-xod-ver",
       "alizade-no-one-love-story",
-      "vonn-aynen",
+      "bebo-sayilar",
+      "bebo-pilot",
       "7even-vaaz",
+      "vonn-aynen",
+      "sulga-tunedbugra-sokaklara-aitsin",
       "skylark-geceler",
+      "sulga-ender-tunedbugra-hislerin-kaldiysa",
       "7even-vaaz-remix"
     ],
     "vonn-doldur": [
       "vonn-tdp",
       "vonn-maalemusik",
       "7even-asirtdi-mansi",
+      "bebo-pilot",
       "alizade-no-one-love-story",
       "rabona-win-win",
       "7even-xod-ver",
@@ -1821,9 +2541,11 @@
       "vonn-aynen"
     ],
     "vonn-kollarima-gel": [
+      "bebo-sayilar",
       "7even-vaaz-remix",
       "vonn-yuksek",
       "7even-vaaz",
+      "sulga-tunedbugra-sokaklara-aitsin",
       "vonn-aynen"
     ],
     "vonn-tdp": [
@@ -1843,9 +2565,13 @@
       "7even-xod-ver",
       "alizade-no-one-love-story",
       "7even-vaaz",
+      "sulga-tunedbugra-sokaklara-aitsin",
       "skylark-geceler",
+      "sulga-ender-tunedbugra-hislerin-kaldiysa",
       "7even-vaaz-remix",
-      "skylark-zamansiz-sorular"
+      "skylark-zamansiz-sorular",
+      "bebo-sayilar",
+      "bebo-pilot"
     ],
     "vonn-durun-dur": [
       "7even-padisah",
@@ -1855,7 +2581,9 @@
       "azure-wrath-cok-fazla-ucube",
       "kerem-arsiz",
       "7even-fulun-fulu",
-      "kerem-birak-git"
+      "sulga-gezgin",
+      "kerem-birak-git",
+      "terskelepce-g3zgin"
     ],
     "vonn-bic-cebimde": [
       "21rave-sur-sehere-teref",
@@ -1871,21 +2599,27 @@
       "vonn-tdp",
       "vonn-doldur",
       "vonn-ac-dinle",
+      "sulga-ender-tunedbugra-hislerin-kaldiysa",
       "rabona-win-win",
       "skylark-geceler",
       "alizade-no-one-love-story"
     ],
     "sulga-hemensimdigel": [
+      "sulga-tunedbugra-evine-don",
       "skylark-yoksun",
       "7even-ukala",
       "vonn-7pm-in-bornova",
-      "skylark-kgbv"
+      "skylark-kgbv",
+      "d3-sulga-0n3m1-y0k"
     ],
     "vonn-aynen": [
+      "bebo-sayilar",
       "7even-diri",
       "7even-xod-ver",
+      "bebo-pilot",
       "vonn-kollarima-gel",
       "vonn-crop",
+      "sulga-tunedbugra-sokaklara-aitsin",
       "vonn-doldur",
       "vonn-tdp"
     ],
@@ -1893,7 +2627,10 @@
       "7even-ukala",
       "vonn-adidaslarlayim",
       "7even-terpener",
-      "vonn-yuksek"
+      "sulga-yuya-packrunnershyt",
+      "vonn-yuksek",
+      "sulga-tunedbugra-evine-don",
+      "skylark-kgbv"
     ],
     "dirty-250domi": [
       "vonn-sizim-keder",
@@ -1904,8 +2641,7 @@
       "7even-diri",
       "alizade-no-one-love-story",
       "vonn-bic-cebimde",
-      "vonn-ac-dinle",
-      "7even-vaaz"
+      "vonn-ac-dinle"
     ],
     "7even-vaaz-remix": [
       "7even-vaaz",
@@ -1922,21 +2658,25 @@
       "7even-ceyrek",
       "skylark-swipeup",
       "7even-vejetaryen",
+      "yuya-sulga-circle",
       "vonn-para-var",
-      "7even-turna"
+      "7even-turna",
+      "bebo-sulga-austrian-kids",
+      "sulga-tunedbugra-affet"
     ],
     "vonn-7pm-in-bornova": [
       "21rave-sur-sehere-teref",
       "skylark-kgbv",
+      "sulga-tunedbugra-evine-don",
       "skylark-yoksun",
       "sulga-hemensimdigel",
-      "skylark-gece-boyu",
-      "vonn-bic-cebimde"
+      "skylark-gece-boyu"
     ],
     "vonn-alacati": [
       "vonn-harikalar-diyari",
       "baby-tjork-ziyech-zelly",
-      "kerem-maria"
+      "kerem-maria",
+      "sulga-dur"
     ],
     "7even-simdilik-olumune-kadar-hayattasin": [
       "kerem-baska-tenlere-kal",
@@ -1944,6 +2684,7 @@
       "7even-he-he",
       "7even-mac",
       "7even-turna",
+      "sam-ft-sulga-kal",
       "vonn-gaz-ea-freestyle",
       "vonn-maalemusik-remix"
     ],
@@ -1953,42 +2694,56 @@
       "7even-asirtdi-mansi"
     ],
     "vonn-ac-dinle": [
+      "sulga-ender-tunedbugra-hislerin-kaldiysa",
+      "sulga-tunedbugra-tonga",
       "alizade-no-one-love-story",
       "7even-xod-ver",
       "7even-diri",
       "7even-asirtdi-mansi",
       "vonn-maalemusik",
-      "dirty-250domi"
+      "dirty-250domi",
+      "rabona-win-win"
     ],
     "vonn-para-var": [
+      "bebo-sulga-austrian-kids",
       "7even-turna",
       "7even-he-he",
+      "sulga-ocean-spgk",
       "7even-mehriban",
       "skylark-swipeup",
+      "sulga-tunedbugra-affet",
       "kerem-baska-tenlere-kal"
     ],
     "vonn-co2": [
       "skylark-bipolar",
       "kerem-ille-de-sen",
       "kerem-film-gibi-akiyor-zaman",
+      "sulga-uyuma",
       "kerem-annem-derdi-iyi-ol",
+      "sulga-all-i-got",
       "kerem-astigmat",
+      "se7en-of-34-ft-sulga-origami",
       "kerem-cevirdin"
     ],
     "vonn-gulerim-suratina": [
+      "bebo-sulga-calkala",
       "kerem-film-gibi-akiyor-zaman",
       "7even-2-devlet-1-millet",
       "7even-fulun-fulu",
       "kerem-arsiz",
+      "sulga-gezgin",
       "skylark-bipolar",
       "vonn-kirmizi",
+      "terskelepce-g3zgin",
       "kerem-birak-git"
     ],
     "azure-wrath-cok-fazla-ucube": [
+      "terskelepce-g3zgin",
       "kerem-arsiz",
       "vonn-durun-dur",
       "kerem-birak-git",
       "7even-padisah",
+      "bebo-sulga-calkala",
       "vonn-kirmizi",
       "kerem-film-gibi-akiyor-zaman",
       "7even-fulun-fulu",
@@ -1998,62 +2753,82 @@
       "khontkar-tape",
       "7even-ukala",
       "vonn-kollarima-gel",
+      "d3-sulga-0n3m1-y0k",
       "21rave-sur-sehere-teref"
     ],
     "vonn-sizim-keder": [
       "vonn-gbdk",
-      "dirty-250domi",
       "vonn-crop",
+      "dirty-250domi",
       "7even-xod-ver",
       "alizade-no-one-love-story",
       "7even-vaaz",
       "7even-vaaz-remix",
       "skylark-zamansiz-sorular",
+      "sulga-tunedbugra-sokaklara-aitsin",
       "skylark-geceler",
+      "sulga-ender-tunedbugra-hislerin-kaldiysa",
       "vonn-bic-cebimde"
     ],
     "vonn-kirmizi": [
       "kerem-film-gibi-akiyor-zaman",
+      "bebo-sulga-calkala",
       "vonn-gulerim-suratina",
       "azure-wrath-cok-fazla-ucube",
       "7even-2-devlet-1-millet",
-      "kerem-arsiz"
+      "kerem-arsiz",
+      "sulga-gezgin"
     ],
     "vonn-kos": [
-      "7even-vejetaryen",
-      "vonn-beverly-hills"
+      "sulga-ocean-spgk",
+      "sulga-sanagorebiridegilim"
     ],
     "vonn-harikalar-diyari": [
       "vonn-alacati",
       "7even-vejetaryen",
-      "7even-ceyrek"
+      "7even-ceyrek",
+      "baby-tjork-ziyech-zelly"
     ],
     "vonn-adidaslarlayim": [
       "7even-terpener",
       "7even-ukala",
       "khontkar-tape",
+      "bebo-pilot",
       "7even-vaaz-remix"
     ],
     "baby-tjork-notif": [
       "kerem-ille-de-sen",
+      "sulga-tunedbugra-ata-beau-olum-cicekleri",
+      "sulga-abugat-5",
+      "sulga-abugat-genzo-elvan-dalton",
       "kerem-astigmat",
+      "sulga-goksu-gri-tunedbugra-dunyadar",
       "7even-hophop",
       "skylark-bipolar",
-      "skylark-senden-kalan"
+      "skylark-senden-kalan",
+      "sulga-tunedbugra-80b",
+      "bebo-dance",
+      "sulga-all-i-got"
     ],
     "baby-tjork-ziyech-zelly": [
       "kerem-maria",
-      "vonn-alacati"
+      "vonn-alacati",
+      "sulga-dur",
+      "vonn-harikalar-diyari"
     ],
     "7even-turna": [
       "kerem-baska-tenlere-kal",
+      "yuya-sulga-circle",
       "7even-ya-ya",
       "skylark-swipeup",
+      "sulga-sanagorebiridegilim",
       "vonn-para-var",
       "7even-simdilik-olumune-kadar-hayattasin",
+      "bebo-sulga-austrian-kids",
       "7even-mehriban"
     ],
     "7even-arama": [
+      "gri-sulga-yukarda",
       "rabona-win-win",
       "7even-asirtdi-mansi",
       "7even-swagybuliler",
@@ -2062,7 +2837,9 @@
     "21rave-sur-sehere-teref": [
       "vonn-bic-cebimde",
       "vonn-7pm-in-bornova",
+      "d3-sulga-0n3m1-y0k",
       "skylark-kgbv",
+      "sulga-ocean-yalniz",
       "7even-ukala",
       "vonn-yuksek",
       "skylark-zamansiz-sorular",
@@ -2072,16 +2849,20 @@
       "7even-vejetaryen",
       "7even-mehriban",
       "vonn-beverly-hills",
-      "vonn-harikalar-diyari"
+      "sulga-sanagorebiridegilim",
+      "vonn-harikalar-diyari",
+      "sulga-ocean-spgk",
+      "yuya-sulga-circle"
     ],
     "7even-ukala": [
       "khontkar-tape",
       "vonn-adidaslarlayim",
+      "sulga-tunedbugra-evine-don",
       "7even-vaaz-remix",
       "sulga-hemensimdigel",
       "vonn-yuksek",
-      "7even-terpener",
       "kerem-kalp-birdir-hep",
+      "7even-terpener",
       "21rave-sur-sehere-teref",
       "7even-vaaz"
     ],
@@ -2089,30 +2870,40 @@
       "7even-trafik",
       "vonn-diesel",
       "7even-arama",
-      "skylark-geceler"
+      "skylark-geceler",
+      "gri-sulga-yukarda",
+      "sulga-ender-tunedbugra-hislerin-kaldiysa"
     ],
     "7even-trafik": [
       "7even-swagybuliler",
+      "gri-sulga-yukarda",
       "skylark-geceler"
     ],
     "7even-2-devlet-1-millet": [
       "kerem-film-gibi-akiyor-zaman",
       "vonn-gulerim-suratina",
+      "bebo-sulga-calkala",
       "kerem-arsiz",
+      "sulga-gezgin",
       "vonn-kirmizi",
-      "kerem-birak-git"
+      "kerem-birak-git",
+      "terskelepce-g3zgin"
     ],
     "7even-xod-ver": [
       "7even-diri",
+      "dirty-250domi",
       "alizade-no-one-love-story",
       "vonn-crop",
-      "dirty-250domi",
       "vonn-gbdk",
       "vonn-sizim-keder",
       "vonn-ac-dinle",
       "skylark-zamansiz-sorular",
       "vonn-aynen",
+      "sulga-ender-tunedbugra-hislerin-kaldiysa",
+      "bebo-sayilar",
+      "bebo-pilot",
       "vonn-tdp",
+      "sulga-tunedbugra-sokaklara-aitsin",
       "vonn-doldur"
     ],
     "7even-diri": [
@@ -2122,7 +2913,10 @@
       "skylark-zamansiz-sorular",
       "vonn-ac-dinle",
       "skylark-geceler",
+      "bebo-sayilar",
+      "bebo-pilot",
       "vonn-tdp",
+      "sulga-tunedbugra-sokaklara-aitsin",
       "vonn-doldur"
     ],
     "7even-asirtdi-mansi": [
@@ -2131,7 +2925,10 @@
       "vonn-tdp",
       "7even-arama",
       "vonn-ac-dinle",
-      "vonn-diesel"
+      "vonn-diesel",
+      "sulga-ender-tunedbugra-hislerin-kaldiysa",
+      "sulga-tunedbugra-tonga",
+      "bebo-pilot"
     ],
     "7even-mac": [
       "7even-he-he",
@@ -2140,6 +2937,7 @@
       "kerem-paris-hilton",
       "vonn-durun-dur",
       "7even-simdilik-olumune-kadar-hayattasin",
+      "sam-ft-sulga-kal",
       "7even-ya-ya"
     ],
     "7even-ya-ya": [
@@ -2147,10 +2945,12 @@
       "7even-simdilik-olumune-kadar-hayattasin",
       "7even-fulun-fulu",
       "skylark-swipeup",
+      "yuya-sulga-circle",
       "kerem-baska-tenlere-kal",
       "vonn-maalemusik-remix",
       "7even-mac",
-      "7even-he-he"
+      "7even-he-he",
+      "sam-ft-sulga-kal"
     ],
     "7even-padisah": [
       "vonn-durun-dur",
@@ -2160,99 +2960,150 @@
       "azure-wrath-cok-fazla-ucube",
       "kerem-arsiz",
       "7even-fulun-fulu",
-      "kerem-birak-git"
+      "sulga-gezgin",
+      "kerem-birak-git",
+      "terskelepce-g3zgin"
     ],
     "alizade-no-one-love-story": [
+      "sulga-ender-tunedbugra-hislerin-kaldiysa",
       "skylark-geceler",
       "7even-xod-ver",
       "vonn-crop",
       "vonn-ac-dinle",
       "rabona-win-win",
+      "sulga-tunedbugra-tonga",
       "vonn-gbdk",
       "vonn-sizim-keder",
       "vonn-tdp",
-      "vonn-doldur",
       "dirty-250domi",
+      "vonn-doldur",
+      "sulga-tunedbugra-sokaklara-aitsin",
       "vonn-maalemusik"
     ],
     "7even-terpener": [
       "vonn-adidaslarlayim",
       "khontkar-tape",
       "7even-ukala",
-      "7even-vaaz-remix"
+      "sulga-yuya-packrunnershyt",
+      "7even-vaaz-remix",
+      "bebo-pilot"
     ],
     "7even-hophop": [
+      "sulga-tunedbugra-ata-beau-olum-cicekleri",
+      "sulga-abugat-genzo-elvan-dalton",
+      "sulga-abugat-5",
       "baby-tjork-notif",
+      "bebo-dance",
       "skylark-bipolar",
-      "skylark-senden-kalan"
+      "skylark-senden-kalan",
+      "sulga-all-i-got",
+      "sulga-tunedbugra-80b",
+      "se7en-of-34-ft-sulga-origami"
     ],
     "7even-fulun-fulu": [
+      "bebo-sulga-calkala",
       "7even-ya-ya",
       "vonn-gulerim-suratina",
       "vonn-durun-dur",
-      "kerem-paris-hilton",
       "7even-padisah",
+      "kerem-paris-hilton",
       "azure-wrath-cok-fazla-ucube"
     ],
     "kerem-nasil-inanirim-canli": [
       "kerem-nasil-inanirim",
+      "sulga-goksu-gri-tunedbugra-dunyadar",
       "kerem-astigmat",
-      "kerem-ille-de-sen"
+      "kerem-ille-de-sen",
+      "bebo-cok-fenasin",
+      "sulga-ocean-yalniz"
     ],
     "kerem-astigmat": [
+      "sulga-goksu-gri-tunedbugra-dunyadar",
       "kerem-ille-de-sen",
       "baby-tjork-notif",
-      "kerem-nasil-inanirim",
       "kerem-nasil-inanirim-canli",
+      "kerem-nasil-inanirim",
+      "sulga-abugat-genzo-elvan-dalton",
+      "sulga-uyuma",
       "kerem-cevirdin",
+      "se7en-of-34-ft-sulga-origami",
       "kerem-denedim-her-ilaci",
+      "sarach-ghost-ride",
       "kerem-annem-derdi-iyi-ol",
-      "vonn-co2"
+      "sulga-ocean-yalniz",
+      "vonn-co2",
+      "sulga-tunedbugra-ata-beau-olum-cicekleri",
+      "sulga-abugat-5"
     ],
     "kerem-denedim-her-ilaci": [
       "kerem-annem-derdi-iyi-ol",
+      "sarach-ghost-ride",
+      "bebo-cok-fenasin",
       "skylark-bipolar",
+      "se7en-of-34-ft-sulga-origami",
+      "sulga-goksu-gri-tunedbugra-dunyadar",
       "kerem-astigmat",
       "kerem-cevirdin",
+      "bebo-dance",
+      "sulga-uyuma",
       "kerem-ille-de-sen"
     ],
     "kerem-nasil-inanirim": [
       "kerem-nasil-inanirim-canli",
+      "sulga-goksu-gri-tunedbugra-dunyadar",
       "kerem-astigmat",
       "kerem-ille-de-sen",
+      "sulga-ocean-yalniz",
+      "sulga-tunedbugra-evine-don",
       "skylark-yoksun"
     ],
     "kerem-ille-de-sen": [
       "kerem-astigmat",
       "baby-tjork-notif",
+      "sulga-goksu-gri-tunedbugra-dunyadar",
+      "sulga-abugat-genzo-elvan-dalton",
+      "sulga-tunedbugra-ata-beau-olum-cicekleri",
+      "sulga-abugat-5",
       "vonn-co2",
-      "kerem-nasil-inanirim",
       "kerem-nasil-inanirim-canli",
+      "kerem-nasil-inanirim",
+      "sulga-all-i-got",
+      "se7en-of-34-ft-sulga-origami",
+      "sulga-uyuma",
       "skylark-bipolar"
     ],
     "kerem-maria": [
       "baby-tjork-ziyech-zelly",
-      "vonn-alacati"
+      "vonn-alacati",
+      "sulga-dur"
     ],
     "kerem-arsiz": [
+      "terskelepce-g3zgin",
       "azure-wrath-cok-fazla-ucube",
+      "bebo-sulga-calkala",
       "kerem-birak-git",
+      "sulga-gezgin",
       "vonn-durun-dur",
       "7even-padisah",
       "vonn-gulerim-suratina",
-      "kerem-film-gibi-akiyor-zaman",
       "7even-2-devlet-1-millet",
-      "vonn-kirmizi"
+      "kerem-film-gibi-akiyor-zaman",
+      "vonn-kirmizi",
+      "sulga-tunedbugra-80b"
     ],
     "kerem-baska-tenlere-kal": [
       "7even-turna",
+      "sulga-sanagorebiridegilim",
       "skylark-swipeup",
+      "yuya-sulga-circle",
       "7even-simdilik-olumune-kadar-hayattasin",
       "7even-ya-ya",
+      "bebo-sulga-austrian-kids",
       "vonn-para-var"
     ],
     "kerem-kalp-birdir-hep": [
       "skylark-kgbv",
+      "sulga-tunedbugra-evine-don",
       "skylark-yoksun",
       "7even-vaaz-remix",
       "7even-vaaz",
@@ -2262,121 +3113,519 @@
     ],
     "skylark-kgbv": [
       "skylark-yoksun",
+      "d3-sulga-0n3m1-y0k",
       "kerem-kalp-birdir-hep",
       "vonn-bic-cebimde",
+      "sulga-ocean-yalniz",
+      "sulga-tunedbugra-evine-don",
       "vonn-7pm-in-bornova",
-      "sulga-hemensimdigel",
       "21rave-sur-sehere-teref",
-      "kerem-nasil-inanirim"
+      "sulga-hemensimdigel",
+      "kerem-nasil-inanirim",
+      "khontkar-tape"
     ],
     "kerem-film-gibi-akiyor-zaman": [
       "vonn-gulerim-suratina",
       "7even-2-devlet-1-millet",
       "vonn-kirmizi",
+      "bebo-sulga-calkala",
       "kerem-birak-git",
+      "terskelepce-g3zgin",
+      "sulga-gezgin",
       "kerem-arsiz",
       "vonn-co2",
       "azure-wrath-cok-fazla-ucube"
     ],
     "skylark-senden-kalan": [
+      "sulga-gezgin",
+      "se7en-of-34-ft-sulga-origami",
       "kerem-cevirdin",
-      "skylark-bipolar",
+      "bebo-dance",
+      "sulga-tunedbugra-80b",
       "baby-tjork-notif",
-      "7even-hophop"
+      "skylark-bipolar",
+      "7even-hophop",
+      "sulga-tunedbugra-ata-beau-olum-cicekleri"
     ],
     "skylark-swipeup": [
       "7even-mehriban",
       "kerem-baska-tenlere-kal",
+      "yuya-sulga-circle",
       "7even-turna",
       "7even-ya-ya",
+      "bebo-sulga-austrian-kids",
       "vonn-para-var",
+      "sulga-sanagorebiridegilim",
       "vonn-gaz-ea-freestyle"
     ],
     "skylark-geceler": [
+      "sulga-ender-tunedbugra-hislerin-kaldiysa",
+      "sulga-tunedbugra-tonga",
       "alizade-no-one-love-story",
+      "sulga-tunedbugra-sokaklara-aitsin",
       "7even-diri",
       "vonn-gbdk",
       "7even-swagybuliler",
       "vonn-crop",
       "vonn-sizim-keder",
-      "vonn-maalemusik",
       "rabona-win-win",
+      "vonn-maalemusik",
       "skylark-zamansiz-sorular"
     ],
     "skylark-bipolar": [
+      "sulga-all-i-got",
       "kerem-annem-derdi-iyi-ol",
       "kerem-denedim-her-ilaci",
+      "bebo-cok-fenasin",
+      "bebo-sulga-calkala",
       "vonn-co2",
       "baby-tjork-notif",
       "skylark-senden-kalan",
       "7even-hophop",
       "vonn-gulerim-suratina",
+      "sulga-tunedbugra-80b",
       "kerem-ille-de-sen"
     ],
     "skylark-rutin": [
-      "kerem-maria",
-      "baby-tjork-ziyech-zelly"
+      "sulga-dur",
+      "kerem-maria"
     ],
     "skylark-yoksun": [
       "skylark-kgbv",
+      "d3-sulga-0n3m1-y0k",
+      "sulga-tunedbugra-evine-don",
+      "sulga-ocean-yalniz",
       "kerem-kalp-birdir-hep",
       "sulga-hemensimdigel",
-      "vonn-bic-cebimde",
       "vonn-7pm-in-bornova",
+      "vonn-bic-cebimde",
       "kerem-nasil-inanirim"
     ],
     "skylark-gece-boyu": [
-      "vonn-7pm-in-bornova",
-      "kerem-cevirdin"
+      "sulga-ocean-yalniz",
+      "vonn-7pm-in-bornova"
     ],
     "skylark-zamansiz-sorular": [
       "dirty-250domi",
       "7even-diri",
       "7even-xod-ver",
       "vonn-bic-cebimde",
-      "vonn-sizim-keder",
       "7even-vaaz",
+      "vonn-sizim-keder",
       "21rave-sur-sehere-teref",
       "vonn-gbdk"
     ],
     "rabona-win-win": [
       "alizade-no-one-love-story",
       "7even-arama",
+      "sulga-ender-tunedbugra-hislerin-kaldiysa",
       "vonn-tdp",
       "vonn-maalemusik",
       "vonn-doldur",
-      "skylark-geceler"
+      "skylark-geceler",
+      "gri-sulga-yukarda",
+      "sulga-tunedbugra-tonga",
+      "vonn-ac-dinle"
     ],
     "kerem-annem-derdi-iyi-ol": [
       "kerem-denedim-her-ilaci",
+      "bebo-cok-fenasin",
+      "sulga-all-i-got",
       "skylark-bipolar",
+      "sarach-ghost-ride",
+      "se7en-of-34-ft-sulga-origami",
       "vonn-co2",
       "kerem-astigmat",
+      "sulga-goksu-gri-tunedbugra-dunyadar",
       "kerem-cevirdin"
     ],
     "kerem-paris-hilton": [
       "vonn-durun-dur",
       "7even-padisah",
       "7even-mac",
+      "sulga-gezgin",
       "7even-he-he",
       "vonn-maalemusik-remix",
       "7even-fulun-fulu"
     ],
     "kerem-birak-git": [
+      "sulga-tunedbugra-80b",
+      "terskelepce-g3zgin",
       "kerem-arsiz",
       "azure-wrath-cok-fazla-ucube",
       "kerem-film-gibi-akiyor-zaman",
+      "sulga-gezgin",
+      "vonn-durun-dur",
+      "7even-padisah",
+      "bebo-sulga-calkala",
+      "vonn-gulerim-suratina",
+      "7even-2-devlet-1-millet"
+    ],
+    "kerem-cevirdin": [
+      "sarach-ghost-ride",
+      "se7en-of-34-ft-sulga-origami",
+      "skylark-senden-kalan",
+      "kerem-astigmat",
+      "sulga-uyuma",
+      "kerem-denedim-her-ilaci",
+      "sulga-goksu-gri-tunedbugra-dunyadar",
+      "bebo-dance",
+      "kerem-annem-derdi-iyi-ol",
+      "sulga-all-i-got",
+      "vonn-co2",
+      "bebo-cok-fenasin"
+    ],
+    "bebo-sulga-austrian-kids": [
+      "vonn-gaz-ea-freestyle",
+      "sulga-tunedbugra-affet",
+      "vonn-beverly-hills",
+      "sam-ft-sulga-kal",
+      "vonn-para-var",
+      "sulga-ocean-spgk",
+      "7even-turna",
+      "skylark-swipeup",
+      "kerem-baska-tenlere-kal",
+      "7even-mehriban"
+    ],
+    "se7en-of-34-sulga-crash-out": [
+      "sulga-tunedbugra-ata-beau-olum-cicekleri",
+      "7even-xod-ver"
+    ],
+    "se7en-of-34-ft-sulga-origami": [
+      "sulga-uyuma",
+      "skylark-senden-kalan",
+      "kerem-cevirdin",
+      "sulga-tunedbugra-80b",
+      "kerem-astigmat",
+      "kerem-denedim-her-ilaci",
+      "sarach-ghost-ride",
+      "kerem-annem-derdi-iyi-ol",
+      "kerem-ille-de-sen",
+      "sulga-goksu-gri-tunedbugra-dunyadar",
+      "vonn-co2",
+      "7even-hophop",
+      "sulga-all-i-got",
+      "bebo-cok-fenasin"
+    ],
+    "sulga-ocean-yalniz": [
+      "d3-sulga-0n3m1-y0k",
+      "skylark-yoksun",
+      "skylark-kgbv",
+      "sulga-goksu-gri-tunedbugra-dunyadar",
+      "kerem-nasil-inanirim",
+      "skylark-gece-boyu",
+      "kerem-astigmat",
+      "21rave-sur-sehere-teref",
+      "kerem-nasil-inanirim-canli"
+    ],
+    "sulga-yuya-packrunnershyt": [
+      "khontkar-tape",
+      "d3-sulga-0n3m1-y0k",
+      "7even-terpener",
+      "sulga-tunedbugra-evine-don"
+    ],
+    "sulga-uyuma": [
+      "se7en-of-34-ft-sulga-origami",
+      "sulga-tunedbugra-80b",
+      "kerem-astigmat",
+      "vonn-co2",
+      "kerem-cevirdin",
+      "kerem-ille-de-sen",
+      "kerem-birak-git",
+      "kerem-denedim-her-ilaci",
+      "sulga-goksu-gri-tunedbugra-dunyadar",
+      "sarach-ghost-ride"
+    ],
+    "sam-ft-sulga-kal": [
+      "vonn-gaz-ea-freestyle",
+      "bebo-sulga-austrian-kids",
+      "sulga-tunedbugra-affet",
+      "7even-he-he",
+      "7even-simdilik-olumune-kadar-hayattasin",
+      "7even-mac",
+      "vonn-beverly-hills",
+      "vonn-maalemusik-remix",
+      "7even-ya-ya"
+    ],
+    "bebo-dance": [
+      "sulga-all-i-got",
+      "skylark-senden-kalan",
+      "sarach-ghost-ride",
+      "sulga-abugat-5",
+      "sulga-tunedbugra-ata-beau-olum-cicekleri",
+      "7even-hophop",
+      "sulga-abugat-genzo-elvan-dalton",
+      "kerem-denedim-her-ilaci",
+      "baby-tjork-notif",
+      "kerem-cevirdin"
+    ],
+    "bebo-pilot": [
+      "vonn-doldur",
+      "bebo-sayilar",
+      "vonn-adidaslarlayim",
+      "vonn-crop",
+      "vonn-aynen",
+      "7even-diri",
+      "7even-xod-ver",
+      "7even-terpener",
+      "vonn-gbdk"
+    ],
+    "bebo-sayilar": [
+      "vonn-aynen",
+      "sulga-tunedbugra-sokaklara-aitsin",
+      "vonn-kollarima-gel",
+      "bebo-pilot",
+      "7even-xod-ver",
+      "vonn-crop",
+      "7even-diri",
+      "vonn-gbdk"
+    ],
+    "bebo-sulga-calkala": [
+      "vonn-gulerim-suratina",
+      "kerem-arsiz",
+      "7even-fulun-fulu",
+      "terskelepce-g3zgin",
+      "kerem-film-gibi-akiyor-zaman",
+      "7even-2-devlet-1-millet",
+      "skylark-bipolar",
+      "sulga-gezgin",
+      "vonn-kirmizi",
+      "azure-wrath-cok-fazla-ucube",
+      "kerem-birak-git"
+    ],
+    "bebo-cok-fenasin": [
+      "kerem-annem-derdi-iyi-ol",
+      "kerem-denedim-her-ilaci",
+      "sulga-all-i-got",
+      "skylark-bipolar",
+      "sarach-ghost-ride",
+      "sulga-goksu-gri-tunedbugra-dunyadar",
+      "kerem-nasil-inanirim-canli",
+      "se7en-of-34-ft-sulga-origami",
+      "vonn-co2",
+      "kerem-cevirdin"
+    ],
+    "d3-sulga-0n3m1-y0k": [
+      "skylark-yoksun",
+      "sulga-ocean-yalniz",
+      "skylark-kgbv",
+      "21rave-sur-sehere-teref",
+      "sulga-yuya-packrunnershyt",
+      "vonn-yuksek",
+      "sulga-hemensimdigel",
+      "skylark-gece-boyu"
+    ],
+    "gri-sulga-yukarda": [
+      "7even-arama",
+      "7even-trafik",
+      "rabona-win-win",
+      "7even-swagybuliler"
+    ],
+    "sarach-ghost-ride": [
+      "kerem-denedim-her-ilaci",
+      "kerem-cevirdin",
+      "sulga-all-i-got",
+      "bebo-dance",
+      "sulga-goksu-gri-tunedbugra-dunyadar",
+      "se7en-of-34-ft-sulga-origami",
+      "bebo-cok-fenasin",
+      "kerem-annem-derdi-iyi-ol",
+      "kerem-astigmat",
+      "sulga-uyuma"
+    ],
+    "terskelepce-g3zgin": [
+      "kerem-arsiz",
+      "azure-wrath-cok-fazla-ucube",
+      "kerem-birak-git",
+      "bebo-sulga-calkala",
+      "kerem-film-gibi-akiyor-zaman",
+      "sulga-gezgin",
+      "sulga-tunedbugra-80b",
       "vonn-durun-dur",
       "7even-padisah",
       "vonn-gulerim-suratina",
       "7even-2-devlet-1-millet"
     ],
-    "kerem-cevirdin": [
-      "skylark-senden-kalan",
+    "sulga-abugat-5": [
+      "baby-tjork-notif",
+      "7even-hophop",
+      "kerem-ille-de-sen",
+      "sulga-tunedbugra-80b",
+      "sulga-tunedbugra-ata-beau-olum-cicekleri",
+      "bebo-dance",
       "kerem-astigmat",
-      "kerem-denedim-her-ilaci",
+      "sulga-abugat-genzo-elvan-dalton"
+    ],
+    "sulga-tunedbugra-80b": [
+      "kerem-birak-git",
+      "sulga-uyuma",
+      "sulga-abugat-5",
+      "se7en-of-34-ft-sulga-origami",
+      "skylark-senden-kalan",
+      "terskelepce-g3zgin",
+      "baby-tjork-notif",
+      "skylark-bipolar",
+      "sulga-tunedbugra-ata-beau-olum-cicekleri",
+      "7even-hophop",
+      "kerem-arsiz"
+    ],
+    "sulga-tunedbugra-affet": [
+      "vonn-beverly-hills",
+      "sulga-ocean-spgk",
+      "bebo-sulga-austrian-kids",
+      "vonn-gaz-ea-freestyle",
+      "sam-ft-sulga-kal",
+      "yuya-sulga-circle",
+      "sulga-sanagorebiridegilim",
+      "vonn-para-var",
+      "7even-mehriban"
+    ],
+    "sulga-all-i-got": [
+      "skylark-bipolar",
+      "bebo-dance",
+      "sarach-ghost-ride",
       "kerem-annem-derdi-iyi-ol",
-      "vonn-co2"
+      "bebo-cok-fenasin",
+      "kerem-ille-de-sen",
+      "vonn-co2",
+      "sulga-abugat-genzo-elvan-dalton",
+      "7even-hophop",
+      "baby-tjork-notif",
+      "se7en-of-34-ft-sulga-origami",
+      "kerem-cevirdin",
+      "bebo-sulga-calkala"
+    ],
+    "sulga-dur": [
+      "skylark-rutin",
+      "kerem-maria",
+      "baby-tjork-ziyech-zelly",
+      "vonn-alacati"
+    ],
+    "sulga-goksu-gri-tunedbugra-dunyadar": [
+      "kerem-astigmat",
+      "kerem-ille-de-sen",
+      "kerem-nasil-inanirim-canli",
+      "kerem-nasil-inanirim",
+      "baby-tjork-notif",
+      "sulga-ocean-yalniz",
+      "sarach-ghost-ride",
+      "kerem-denedim-her-ilaci",
+      "bebo-cok-fenasin",
+      "kerem-cevirdin",
+      "sulga-abugat-genzo-elvan-dalton",
+      "se7en-of-34-ft-sulga-origami",
+      "kerem-annem-derdi-iyi-ol",
+      "sulga-uyuma"
+    ],
+    "sulga-abugat-genzo-elvan-dalton": [
+      "sulga-tunedbugra-ata-beau-olum-cicekleri",
+      "7even-hophop",
+      "kerem-ille-de-sen",
+      "baby-tjork-notif",
+      "kerem-astigmat",
+      "sulga-goksu-gri-tunedbugra-dunyadar",
+      "bebo-dance",
+      "sulga-all-i-got",
+      "sulga-abugat-5"
+    ],
+    "sulga-tunedbugra-evine-don": [
+      "skylark-yoksun",
+      "kerem-kalp-birdir-hep",
+      "skylark-kgbv",
+      "7even-ukala",
+      "sulga-hemensimdigel",
+      "vonn-7pm-in-bornova",
+      "kerem-nasil-inanirim",
+      "khontkar-tape",
+      "sulga-yuya-packrunnershyt"
+    ],
+    "sulga-ender-tunedbugra-hislerin-kaldiysa": [
+      "sulga-tunedbugra-tonga",
+      "vonn-ac-dinle",
+      "skylark-geceler",
+      "alizade-no-one-love-story",
+      "rabona-win-win",
+      "7even-xod-ver",
+      "vonn-maalemusik",
+      "vonn-gbdk",
+      "7even-asirtdi-mansi",
+      "vonn-crop",
+      "vonn-sizim-keder"
+    ],
+    "sulga-tunedbugra-sokaklara-aitsin": [
+      "bebo-sayilar",
+      "skylark-geceler",
+      "vonn-kollarima-gel",
+      "vonn-gbdk",
+      "alizade-no-one-love-story",
+      "vonn-crop",
+      "7even-xod-ver",
+      "vonn-sizim-keder",
+      "7even-diri",
+      "vonn-aynen"
+    ],
+    "sulga-tunedbugra-tonga": [
+      "sulga-ender-tunedbugra-hislerin-kaldiysa",
+      "skylark-geceler",
+      "vonn-ac-dinle",
+      "alizade-no-one-love-story",
+      "7even-asirtdi-mansi",
+      "rabona-win-win"
+    ],
+    "sulga-gezgin": [
+      "skylark-senden-kalan",
+      "kerem-paris-hilton",
+      "kerem-arsiz",
+      "terskelepce-g3zgin",
+      "bebo-sulga-calkala",
+      "kerem-birak-git",
+      "vonn-gulerim-suratina",
+      "kerem-film-gibi-akiyor-zaman",
+      "vonn-durun-dur",
+      "7even-2-devlet-1-millet",
+      "7even-padisah",
+      "vonn-kirmizi"
+    ],
+    "sulga-sanagorebiridegilim": [
+      "yuya-sulga-circle",
+      "kerem-baska-tenlere-kal",
+      "7even-turna",
+      "sulga-ocean-spgk",
+      "vonn-beverly-hills",
+      "7even-ceyrek",
+      "7even-vejetaryen",
+      "sulga-tunedbugra-affet",
+      "skylark-swipeup"
+    ],
+    "sulga-ocean-spgk": [
+      "vonn-beverly-hills",
+      "sulga-tunedbugra-affet",
+      "bebo-sulga-austrian-kids",
+      "sulga-sanagorebiridegilim",
+      "vonn-para-var",
+      "7even-ceyrek",
+      "7even-vejetaryen"
+    ],
+    "sulga-tunedbugra-ata-beau-olum-cicekleri": [
+      "7even-hophop",
+      "sulga-abugat-genzo-elvan-dalton",
+      "baby-tjork-notif",
+      "kerem-ille-de-sen",
+      "sulga-abugat-5",
+      "bebo-dance",
+      "sulga-tunedbugra-80b",
+      "kerem-astigmat",
+      "skylark-senden-kalan"
+    ],
+    "yuya-sulga-circle": [
+      "7even-turna",
+      "sulga-sanagorebiridegilim",
+      "skylark-swipeup",
+      "7even-mehriban",
+      "kerem-baska-tenlere-kal",
+      "7even-ya-ya",
+      "sulga-tunedbugra-affet",
+      "7even-ceyrek"
     ]
   },
   "pairs": {},
