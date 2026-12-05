@@ -124,6 +124,20 @@ Baştaki 2 sn sessizliği scriptler kendisi hesaba katar.
 Şarkı id'si dosya adından otomatik çıkar (`VONN - CROP.mp3` → `vonn-crop`). `1_hazirla.py`'den
 sonra sarkilar.csv'de görürsün. Klip ve kapak dosyalarına bu id'yi ver.
 
+### Kapakları iTunes'tan çekmek
+
+Videodan alınan kare yerine şarkının gerçek kapağı (Apple Music'teki) kullanılsın:
+
+```bash
+python tools/kapak_itunes.py --dene   # önce bak: hangi şarkı neyle eşleşti (hiçbir şey indirmez)
+python tools/kapak_itunes.py          # emin olunanları malzeme/kapaklar/<id>.jpg olarak indirir
+python tools/1_hazirla.py && python tools/5_liste.py && python tools/6_yukle.py
+```
+
+Şarkı adı birebir ve sanatçı tutmazsa dokunmaz. Sonuç `veri/kapak_itunes.csv`'de. Aynı şarkının farklı
+kapaklı sürümleri varsa "şüpheli" der ve indirmez (`--supheliyi-de-al` ya da kapağı elle koy). Elle konmuş
+eski kapak silinmez, `malzeme/kapaklar/_eski/`'ye taşınır. Yayınlanmamış şarkı iTunes'ta olmadığı için bulunmaz.
+
 ### Tablolar (Excel ya da Google Sheets ile açılır)
 
 **veri/sarkilar.csv**
