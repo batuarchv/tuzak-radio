@@ -5,3 +5,5 @@
   Access-Control-Allow-Origin: https://admin.tuzakradio.com
 /sw.js
   Cache-Control: no-cache
+/surum.json
+  Cache-Control: no-store

@@ -386,3 +386,9 @@ body::before { content: ""; position: fixed; inset: 0; background-image: url("da
 .bildirim-btn { flex: 0 0 auto; min-height: 44px; padding: 10px 18px; border: none; background: var(--ink); color: var(--paper); font-weight: 800; font-size: 14px; letter-spacing: .5px; }
 .bildirim-btn.kapat { background: transparent; color: var(--ink); border: 2px solid var(--ink); }
 .bildirim-btn:disabled { opacity: .5; }
+
+/* Yeni sürüm şeridi */
+.surum-serit { display: flex; align-items: center; gap: 12px; padding: 12px 14px; margin-bottom: 16px; background: var(--ink); color: var(--paper); border: 3px solid var(--ink); }
+.surum-serit span { flex: 1; font-size: 14px; line-height: 1.35; }
+.surum-serit button { flex: 0 0 auto; min-height: 40px; padding: 8px 14px; border: none; background: var(--accent); color: var(--paper); font-weight: 900; letter-spacing: .5px; }
+.surum-serit .surum-kapat { background: transparent; padding: 8px; font-size: 18px; }

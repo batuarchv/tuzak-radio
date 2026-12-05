@@ -45,6 +45,18 @@ const BAKIM_GEC = (() => {
   } catch { return false; }
 })();
 
+// Yeni sürüm kontrolü: sitenin kendi sürümü (derlemede gömülü) ile sunucudaki /surum.json karşılaştırılır
+const BU_SURUM = typeof __SURUM__ !== 'undefined' ? __SURUM__ : 'dev';
+async function yeniSurumVarMi() {
+  if (!import.meta.env.PROD) return false;
+  try {
+    const r = await fetch(`/surum.json?_t=${Date.now()}`, { cache: 'no-store' });
+    if (!r.ok) return false;
+    const { surum } = await r.json();
+    return !!surum && surum !== BU_SURUM;
+  } catch { return false; }
+}
+
 async function loadSite() {
   try {
     const res = await fetch(`${MEDIA_BASE}data/site.json`, { cache: 'no-store' });
@@ -76,6 +88,7 @@ export default function App() {
   const [klipAuto] = useState(() => !hasStoredClipPref() && autoClipOff());
   const [, setTick] = useState(0);
   const [bakim, setBakim] = useState(null);
+  const [yeniSurum, setYeniSurum] = useState(false);
   const [ses, setSes] = useState(() => {
     try { const v = parseFloat(localStorage.getItem('tuzak-ses')); return Number.isFinite(v) ? Math.min(1, Math.max(0, v)) : 1; } catch { return 1; }
   });
@@ -121,6 +134,16 @@ export default function App() {
     }, 5 * 60000);
     return () => clearInterval(id);
   }, [playlist]);
+
+  // Yeni sürüm: 5 dakikada bir ve sayfaya geri dönüldüğünde bak
+  useEffect(() => {
+    const bak = () => yeniSurumVarMi().then((v) => { if (v) setYeniSurum(true); });
+    const id = setInterval(bak, 5 * 60000);
+    const gorunur = () => { if (document.visibilityState === 'visible') bak(); };
+    document.addEventListener('visibilitychange', gorunur);
+    const ilk = setTimeout(bak, 15000);
+    return () => { clearInterval(id); clearTimeout(ilk); document.removeEventListener('visibilitychange', gorunur); };
+  }, []);
 
   // Bakım durumu: açılışta ve dakikada bir
   useEffect(() => {
@@ -242,6 +265,14 @@ export default function App() {
             <span className="p35">35</span>CANLI · 7/24<span className="dot" aria-hidden="true" />
           </div>
         </header>
+
+        {yeniSurum && (
+          <div className="surum-serit" role="status">
+            <span><strong>Tuzak güncellendi.</strong> Yeni özellikler için sayfayı yenile.</span>
+            <button type="button" onClick={() => location.reload()}>YENİLE</button>
+            <button type="button" className="surum-kapat" onClick={() => setYeniSurum(false)} aria-label="Kapat">✕</button>
+          </div>
+        )}
 
         <InstallPrompt />
         {testMode && <TestPanel />}

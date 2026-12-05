@@ -40,7 +40,20 @@ function localMedia(dir) {
   };
 }
 
+// Sürüm etiketi: her derlemede değişir. Site /surum.json'a bakıp kendi sürümünden farklıysa
+// "yeni sürüm geldi, yenile" şeridini gösterir.
+const SURUM = (process.env.GITHUB_SHA || '').slice(0, 7) || `yerel-${Date.now().toString(36)}`;
+function surumDosyasi() {
+  return {
+    name: 'tuzak-surum',
+    generateBundle() {
+      this.emitFile({ type: 'asset', fileName: 'surum.json', source: JSON.stringify({ surum: SURUM, zaman: new Date().toISOString() }) });
+    },
+  };
+}
+
 export default defineConfig(({ mode }) => ({
-  plugins: [react(), localMedia(path.resolve(__dirname, mode === 'demo' ? '../demo/hazir' : '../hazir'))],
+  plugins: [react(), surumDosyasi(), localMedia(path.resolve(__dirname, mode === 'demo' ? '../demo/hazir' : '../hazir'))],
+  define: { __SURUM__: JSON.stringify(SURUM) },
   build: { target: 'es2019' },
 }));
