@@ -1,12 +1,13 @@
 // Paylaşım kartı: çalan şarkının Instagram'a hazır görselini telefonda çizer (sunucu yok).
+// Sitenin yeni dili: beyaz zemin, siyah, Owners XWide başlık + Nimbus Sans gövde, kapak üstünde sıvı cam oynatıcı.
 // Biçimler: hikâye 1080×1920 (9:16), gönderi 1080×1440 (3:4, Instagram'ın dikey gönderisi).
 
-const SHADOW = [['#e8891e', '#39b52a'], ['#ec1a6e', '#1fb3d6']]; // sitedeki leopar kareleriyle aynı
-const INK = '#0b0b0b';
-const PAPER = '#efede7';
-const ACCENT = '#d92b1f';
-const TAG = '"Sedgwick Ave Display", "Archivo Black", sans-serif';
-const BODY = 'Inter, system-ui, sans-serif';
+const INK = '#000000';
+const BG = '#ffffff';
+const CIZGI = '#e6e6e4';
+const SOLUK = 'rgba(0,0,0,0.48)';
+const UST = '"owners-xwide", "Arial Black", sans-serif';
+const GOVDE = '"nimbus-sans", "Helvetica Neue", Helvetica, Arial, sans-serif';
 
 export const BICIMLER = {
   hikaye: { w: 1080, h: 1920, ad: 'Hikâye' },
@@ -23,27 +24,29 @@ function resimYukle(src, cors) {
   });
 }
 
-const tagText = (s) => (s || '').replace(/I/g, 'ı');
+function yuvarlak(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
 
-// Başlığı sığdır: kelimeleri satırlara böl, en fazla `maxSatir` satır olacak en büyük yazı boyutu
-function baslikYerlesim(ctx, text, maxW, maxSatir, buyuk, kucuk) {
-  const kelimeler = tagText(text).split(/\s+/).filter(Boolean);
-  for (let size = buyuk; size >= kucuk; size -= 4) {
-    ctx.font = `${size}px ${TAG}`;
-    const satirlar = [];
-    let cur = '';
-    let tasti = false;
-    for (const k of kelimeler) {
-      if (ctx.measureText(k).width > maxW) { tasti = true; break; }
-      const dene = cur ? `${cur} ${k}` : k;
-      if (ctx.measureText(dene).width <= maxW) cur = dene;
-      else { satirlar.push(cur); cur = k; }
-    }
-    if (cur) satirlar.push(cur);
-    if (!tasti && satirlar.length <= maxSatir) return { size, satirlar };
+// Kelimeleri satırlara böl; kelime asla atılmaz, sığmazsa yazı küçülür
+function satirla(ctx, text, maxW) {
+  const kelimeler = String(text || '').split(/\s+/).filter(Boolean);
+  const satirlar = [];
+  let cur = '';
+  for (const k of kelimeler) {
+    if (ctx.measureText(k).width > maxW) return null;
+    const dene = cur ? `${cur} ${k}` : k;
+    if (ctx.measureText(dene).width <= maxW) cur = dene;
+    else { satirlar.push(cur); cur = k; }
   }
-  ctx.font = `${kucuk}px ${TAG}`;
-  return { size: kucuk, satirlar: [tagText(text)] };
+  if (cur) satirlar.push(cur);
+  return satirlar;
 }
 
 function kirp(ctx, text, maxW) {
@@ -62,124 +65,152 @@ export async function kartCiz(track, { bicim = 'hikaye', kapakUrl, canli = false
   const ctx = canvas.getContext('2d');
 
   await Promise.all([
-    document.fonts.load(`120px ${TAG}`, tagText(track.title)),
-    document.fonts.load(`800 40px ${BODY}`),
-    document.fonts.load(`italic 900 60px Archivo`),
+    document.fonts.load(`800 120px ${UST}`, track.title || 'A'),
+    document.fonts.load(`400 40px ${GOVDE}`),
+    document.fonts.load(`700 40px ${GOVDE}`),
   ]).catch(() => {});
 
-  // Arka plan: kâğıt + leopar desenli kareler (sitedeki gibi soluk)
-  const TILE = story ? 640 : 540;
-  ctx.fillStyle = PAPER;
-  ctx.fillRect(0, 0, w, h);
-  const [bg, kapak, logo] = await Promise.all([
-    resimYukle('/bg-dort.jpg', false),
+  const [kapak, logo] = await Promise.all([
     kapakUrl ? resimYukle(`${kapakUrl}${kapakUrl.includes('?') ? '&' : '?'}kart=1`, true) : null,
-    resimYukle('/icons/logo.png', false),
+    resimYukle('/logo.svg', false),
   ]);
-  if (bg) {
-    ctx.globalAlpha = 0.22;
-    for (let y = 0; y < h; y += TILE) for (let x = 0; x < w; x += TILE) ctx.drawImage(bg, x, y, TILE, TILE);
-    ctx.globalAlpha = 1;
-  }
 
-  const M = 80; // kenar boşluğu
-  // Üst: tuzak logosu + canlı plakası
-  const logoH = story ? 74 : 62;
-  if (logo) ctx.drawImage(logo, M, M, (logo.width / logo.height) * logoH, logoH);
-  {
-    const ph = story ? 58 : 50;
-    ctx.font = `900 ${story ? 26 : 22}px ${BODY}`;
-    const yazi = 'CANLI · 7/24';
-    const tw = ctx.measureText(yazi).width;
-    const pw = tw + ph + 34;
-    const px = w - M - pw;
-    const py = M + (logoH - ph) / 2;
-    ctx.fillStyle = '#fff'; ctx.fillRect(px, py, pw, ph);
-    ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.strokeRect(px, py, pw, ph);
-    ctx.fillStyle = '#1e3f9a'; ctx.fillRect(px, py, ph * 0.5, ph);
-    ctx.fillStyle = INK; ctx.textBaseline = 'middle';
-    ctx.fillText(yazi, px + ph * 0.5 + 14, py + ph / 2 + 1);
-    ctx.fillStyle = ACCENT; ctx.beginPath(); ctx.arc(px + pw - 16, py + ph / 2, 7, 0, Math.PI * 2); ctx.fill();
-  }
-
-  // Kapak
-  const kSize = story ? w - 2 * M : 700;
-  const kx = (w - kSize) / 2;
-  const ky = M + logoH + (story ? 70 : 50);
-  ctx.fillStyle = INK;
-  ctx.fillRect(kx - 6, ky - 6, kSize + 12, kSize + 12);
-  if (kapak) {
-    ctx.drawImage(kapak, kx, ky, kSize, kSize);
-  } else {
-    ctx.fillStyle = '#1a1a19'; ctx.fillRect(kx, ky, kSize, kSize);
-    ctx.fillStyle = '#fff'; ctx.font = `${kSize / 6}px ${TAG}`; ctx.textBaseline = 'alphabetic';
-    ctx.fillText('tuzak', kx + kSize * 0.07, ky + kSize * 0.9);
-  }
-
-  // "Şu an çalıyor"
-  let y = ky + kSize + (story ? 90 : 64);
+  ctx.fillStyle = BG;
+  ctx.fillRect(0, 0, w, h);
   ctx.textBaseline = 'alphabetic';
-  ctx.font = `700 ${story ? 34 : 28}px ${BODY}`;
-  ctx.fillStyle = ACCENT; ctx.beginPath(); ctx.arc(M + 11, y - 11, 11, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = INK;
-  ctx.fillText(canli ? "Şu an Tuzak Radio'da · canlı kayıt" : "Şu an Tuzak Radio'da çalıyor", M + 36, y);
 
-  // Başlık: grafiti yazısı, hafif eğik, her harfin gölgesi altındaki leopar karesinin renginde.
-  // Kelime asla atılmaz: başlık + sanatçı, alt şeride kadar olan alana sığana kadar yazı küçülür.
-  const sh = story ? 110 : 92; // alt şerit yüksekliği
-  const seritUst = h - M - sh + (story ? 0 : 20);
-  const sanatciBoy = story ? 50 : 42;
-  const altBosluk = story ? 40 : 30; // sanatçı ile şerit arası
-  const maxW = w - 2 * M - 30;
-  const ustY = y + (story ? 24 : 18); // eyebrow'un altı
-  const alan = seritUst - altBosluk - sanatciBoy - (story ? 34 : 26) - ustY; // başlığa kalan yükseklik
-  const KAT = { satir: 0.98, ust: 0.95, alt: 0.42 }; // satır aralığı, büyük harf yüksekliği, alt uzantı (y, ğ, p)
-  const yukseklik = (size, n) => size * (KAT.ust + KAT.satir * (n - 1) + KAT.alt);
-  let yer = null;
-  for (let size = story ? 170 : 150; size >= 40; size -= 4) {
-    const y1 = baslikYerlesim(ctx, track.title, maxW, 4, size, size);
-    if (y1.size === size && yukseklik(size, y1.satirlar.length) <= alan) { yer = y1; break; }
+  const M = 72; // kenar boşluğu
+
+  // Üst satır: logo + CANLI
+  const logoH = story ? 58 : 50;
+  const logoY = story ? 88 : 64;
+  if (logo) ctx.drawImage(logo, M, logoY, logoH * (1079.27 / 185.71), logoH);
+  ctx.font = `700 ${story ? 28 : 24}px ${GOVDE}`;
+  const canliYazi = 'CANLI';
+  const cw = ctx.measureText(canliYazi).width;
+  const cy = logoY + logoH / 2 + (story ? 10 : 8);
+  ctx.fillStyle = INK;
+  ctx.fillText(canliYazi, w - M - cw, cy);
+  ctx.beginPath();
+  ctx.arc(w - M - cw - 20, cy - (story ? 10 : 8), story ? 7 : 6, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Kapak (kare, köşesiz; sitedeki gibi)
+  const kSize = story ? w - 2 * M : 760;
+  const kx = (w - kSize) / 2;
+  const ky = logoY + logoH + (story ? 72 : 48);
+  ctx.fillStyle = '#f3f3f2';
+  ctx.fillRect(kx, ky, kSize, kSize);
+  if (kapak) {
+    const s = Math.min(kapak.width, kapak.height);
+    ctx.drawImage(kapak, (kapak.width - s) / 2, (kapak.height - s) / 2, s, s, kx, ky, kSize, kSize);
   }
-  if (!yer) yer = baslikYerlesim(ctx, track.title, maxW, 4, 40, 40);
-  const { size, satirlar } = yer;
-  const satirH = size * KAT.satir;
-  y = ustY + size * KAT.ust;
-  ctx.save();
-  ctx.translate(M, y);
-  ctx.rotate((-3 * Math.PI) / 180);
-  ctx.font = `${size}px ${TAG}`;
-  satirlar.forEach((satir, i) => {
-    let x = 0;
-    const sy = i * satirH;
-    for (const ch of Array.from(satir)) {
-      const cw = ctx.measureText(ch).width;
-      // harfin sayfadaki yaklaşık konumu → altındaki kare → gölge rengi
-      const gx = M + x + cw / 2;
-      const gy = y + sy - size * 0.35;
-      const renk = SHADOW[Math.floor(gy / TILE) % 2][Math.floor(gx / TILE) % 2];
-      ctx.fillStyle = renk; ctx.fillText(ch, x + 5, sy + 4);
-      ctx.fillStyle = INK; ctx.fillText(ch, x, sy);
-      x += cw;
-    }
-  });
-  ctx.restore();
-  y += satirH * (satirlar.length - 1);
 
-  // Sanatçı: başlığın alt uzantılarının (y, ğ, p) altında; alan artarsa şeride doğru değil, başlığa yakın durur
-  ctx.font = `800 ${sanatciBoy}px ${BODY}`;
+  // Kapağın üstünde sıvı cam oynatıcı (sitenin imzası)
+  {
+    const ph = story ? 116 : 96;
+    const px = kx + 22;
+    const pw = kSize - 44;
+    const py = ky + kSize - ph - 22;
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,0.18)';
+    ctx.shadowBlur = 30;
+    ctx.shadowOffsetY = 8;
+    yuvarlak(ctx, px, py, pw, ph, ph / 2);
+    ctx.fillStyle = 'rgba(255,255,255,0.82)';
+    ctx.fill();
+    ctx.restore();
+    yuvarlak(ctx, px + 1, py + 1, pw - 2, ph - 2, ph / 2);
+    ctx.strokeStyle = 'rgba(255,255,255,0.9)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    // play
+    const r = ph * 0.38;
+    const pcx = px + ph / 2;
+    const pcy = py + ph / 2;
+    ctx.fillStyle = INK;
+    ctx.beginPath(); ctx.arc(pcx, pcy, r, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fff';
+    ctx.beginPath();
+    ctx.moveTo(pcx - r * 0.3, pcy - r * 0.42);
+    ctx.lineTo(pcx + r * 0.48, pcy);
+    ctx.lineTo(pcx - r * 0.3, pcy + r * 0.42);
+    ctx.closePath(); ctx.fill();
+    // ilerleme çubuğu
+    const bx = px + ph + 18;
+    const bw = pw - ph - 18 - ph * 0.55;
+    const by = pcy - 2;
+    yuvarlak(ctx, bx, by, bw, 5, 2.5); ctx.fillStyle = 'rgba(0,0,0,0.16)'; ctx.fill();
+    yuvarlak(ctx, bx, by, bw * 0.62, 5, 2.5); ctx.fillStyle = INK; ctx.fill();
+    // canlı noktası
+    ctx.fillStyle = INK;
+    ctx.beginPath(); ctx.arc(px + pw - ph * 0.42, pcy, 7, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // Alt şerit: ince çizgi + tuzakradio.com + Dinle
+  const seritH = story ? 92 : 80;
+  const seritY = h - M - seritH + (story ? 0 : 16);
+  ctx.fillStyle = CIZGI;
+  ctx.fillRect(M, seritY - (story ? 36 : 28), w - 2 * M, 2);
   ctx.fillStyle = INK;
-  y += size * KAT.alt + (story ? 34 : 26) + sanatciBoy * 0.8;
-  ctx.fillText(kirp(ctx, track.artist || '', w - 2 * M), M, Math.min(y, seritUst - altBosluk));
+  ctx.font = `800 ${story ? 40 : 34}px ${UST}`;
+  ctx.fillText('tuzakradio.com', M, seritY + seritH / 2 + (story ? 14 : 12));
+  {
+    ctx.font = `700 ${story ? 30 : 26}px ${GOVDE}`;
+    const t = 'Dinle  →';
+    const tw = ctx.measureText(t).width;
+    const bw = tw + 64;
+    const bh = story ? 80 : 68;
+    const bx = w - M - bw;
+    const by = seritY + (seritH - bh) / 2;
+    yuvarlak(ctx, bx, by, bw, bh, bh / 2);
+    ctx.fillStyle = INK; ctx.fill();
+    ctx.fillStyle = '#fff';
+    ctx.fillText(t, bx + 32, by + bh / 2 + (story ? 10 : 9));
+  }
 
-  // Alt şerit: tuzakradio.com
-  const sy = seritUst;
-  ctx.fillStyle = INK; ctx.fillRect(M, sy, w - 2 * M, sh);
-  ctx.fillStyle = ACCENT; ctx.beginPath(); ctx.arc(M + 50, sy + sh / 2, 13, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = PAPER; ctx.font = `italic 900 ${story ? 56 : 46}px Archivo, ${BODY}`; ctx.textBaseline = 'middle';
-  ctx.fillText('tuzakradio.com', M + 84, sy + sh / 2 + 2);
-  ctx.font = `700 ${story ? 26 : 22}px ${BODY}`;
-  const dk = 'DİNLE →';
-  ctx.fillText(dk, w - M - 36 - ctx.measureText(dk).width, sy + sh / 2 + 2);
+  // Şarkı bilgisi: kapak ile alt şerit arasındaki alana ortalı yerleşir
+  const ustSinir = ky + kSize + (story ? 70 : 48);
+  const altSinir = seritY - (story ? 36 : 28) - (story ? 56 : 40);
+  const maxW = w - 2 * M;
+  const ebBoy = story ? 30 : 26;
+  const sanatciBoy = story ? 42 : 36;
+  const bosluk1 = story ? 22 : 16;
+  const bosluk2 = story ? 26 : 18;
+  const alan = altSinir - ustSinir;
+
+  let size = story ? 120 : 96;
+  let satirlar = null;
+  for (; size >= 36; size -= 4) {
+    ctx.font = `800 ${size}px ${UST}`;
+    satirlar = satirla(ctx, track.title, maxW);
+    if (!satirlar) continue;
+    const blok = ebBoy + bosluk1 + size * 1.0 * satirlar.length + bosluk2 + sanatciBoy;
+    if (satirlar.length <= 4 && blok <= alan) break;
+  }
+  if (!satirlar) { ctx.font = `800 36px ${UST}`; satirlar = [kirp(ctx, track.title || '', maxW)]; size = 36; }
+
+  const blok = ebBoy + bosluk1 + size * satirlar.length + bosluk2 + sanatciBoy;
+  let y = ustSinir + Math.max(0, (alan - blok) / (story ? 2.4 : 2));
+
+  ctx.fillStyle = SOLUK;
+  ctx.font = `400 ${ebBoy}px ${GOVDE}`;
+  y += ebBoy;
+  ctx.fillText(canli ? "Şu an Tuzak Radio'da · canlı kayıt" : "Şu an Tuzak Radio'da", M, y);
+
+  ctx.fillStyle = INK;
+  ctx.font = `800 ${size}px ${UST}`;
+  y += bosluk1;
+  for (const s of satirlar) {
+    y += size * 0.86;
+    ctx.fillText(s, M, y);
+    y += size * 0.14;
+  }
+
+  ctx.font = `400 ${sanatciBoy}px ${GOVDE}`;
+  ctx.fillStyle = INK;
+  y += bosluk2 + sanatciBoy * 0.8;
+  ctx.fillText(kirp(ctx, track.artist || '', maxW), M, y);
 
   return new Promise((resolve) => canvas.toBlob((b) => resolve(b), 'image/png'));
 }
