@@ -6,17 +6,19 @@
   (yayında animasyonlu CANLI girişi + konser bloğu).
 - Her şarkının ses seviyesini eşitler (-14 LUFS, hiçbir şarkı diğerinden bağırmaz),
   başına 2 sn sessizlik ekler ve 192k mp3 yapar → hazir/audio/<id>.mp3
-- Kapak: malzeme/kapaklar/<id>.jpg varsa o; yoksa mp3'ün içindeki kapak ya da videodan bir kare
+- Kapak: veri/kapaklar/<id>.jpg varsa o (bulutta iTunes'tan çekilen, tools/kapak_bulut.py; olduğu gibi kopyalanır);
+  yoksa malzeme/kapaklar/<id>.jpg; o da yoksa mp3'ün içindeki kapak ya da videodan bir kare
 - Crew fotoğraflarını küçültür → hazir/crew/<isim>.jpg
 - veri/sarkilar.csv tablosuna yeni şarkıları ekler (var olanlara dokunmaz)
 
 Çalıştır:  python tools/1_hazirla.py
 """
 import json
+import shutil
 import subprocess
 
 from ortak import (
-    FILE_PAD, SARKILAR, CANLI, KAPAKLAR, CREW_FOTO, HAZIR, SONGS_CSV, SONG_COLUMNS, SES_UZANTILARI,
+    FILE_PAD, SARKILAR, CANLI, KAPAKLAR, CREW_FOTO, HAZIR, VERI, SONGS_CSV, SONG_COLUMNS, SES_UZANTILARI,
     VIDEO_UZANTILARI, RESIM_UZANTILARI, slug, csv_oku, csv_yaz, calistir, ffmpeg_var_mi, dosya_bul,
     video_mu, sure, ayarlar, evet, kaynak_yolu,
 )
@@ -151,8 +153,16 @@ def main():
             ses_hazirla(src, dst)
 
         cover_dst = HAZIR / "covers" / f"{sid}.jpg"
+        bulut_kapak = VERI / "kapaklar" / f"{sid}.jpg"
         cover_src = dosya_bul(KAPAKLAR, sid)
-        if cover_src and cover_src.suffix.lower() in RESIM_UZANTILARI:
+        if bulut_kapak.exists():
+            # Bulutta hazırlanıp R2'ye yüklenmiş kapak (800x800). Birebir kopyala: dosya aynı kalsın,
+            # yoksa adresi (?v=) değişir ve 6_yukle aynı kapağı boşuna yeniden yükler.
+            if not cover_dst.exists() or cover_dst.read_bytes() != bulut_kapak.read_bytes():
+                print(f"  kapak: veri/kapaklar/{sid}.jpg")
+                cover_dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(bulut_kapak, cover_dst)
+        elif cover_src and cover_src.suffix.lower() in RESIM_UZANTILARI:
             if not cover_dst.exists() or cover_dst.stat().st_mtime < cover_src.stat().st_mtime:
                 print(f"  kapak: {cover_src.name}")
                 resim_hazirla(cover_src, cover_dst, 800)
