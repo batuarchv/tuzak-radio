@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-05T15:54:29+03:00",
+  "updated": "2026-12-05T16:06:06+03:00",
   "config": {
     "timezoneOffsetMin": 180,
     "jingleEvery": [
@@ -35,7 +35,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.418
+      "energy": 0.422
     },
     {
       "id": "vonn-gaz-ea-freestyle",
@@ -57,7 +57,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.545
+      "energy": 0.55
     },
     {
       "id": "7even-he-he",
@@ -79,7 +79,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.455
+      "energy": 0.459
     },
     {
       "id": "7even-vejetaryen",
@@ -101,7 +101,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.6
+      "energy": 0.596
     },
     {
       "id": "7even-vaaz",
@@ -123,7 +123,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.327
+      "energy": 0.33
     },
     {
       "id": "vonn-maalemusik-remix",
@@ -145,7 +145,7 @@
       "clipOffset": 2.0,
       "live": true,
       "concert": "AYIP Party",
-      "energy": 0.882
+      "energy": 0.881
     },
     {
       "id": "vonn-crop",
@@ -167,7 +167,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.755
+      "energy": 0.752
     },
     {
       "id": "vonn-doldur",
@@ -189,7 +189,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.664
+      "energy": 0.661
     },
     {
       "id": "vonn-kollarima-gel",
@@ -211,7 +211,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.491
+      "energy": 0.495
     },
     {
       "id": "vonn-tdp",
@@ -233,7 +233,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.836
+      "energy": 0.835
     },
     {
       "id": "vonn-gbdk",
@@ -255,7 +255,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.5
+      "energy": 0.505
     },
     {
       "id": "vonn-durun-dur",
@@ -277,7 +277,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.7
+      "energy": 0.697
     },
     {
       "id": "vonn-bic-cebimde",
@@ -299,7 +299,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.255
+      "energy": 0.257
     },
     {
       "id": "vonn-maalemusik",
@@ -321,7 +321,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.627
+      "energy": 0.624
     },
     {
       "id": "sulga-hemensimdigel",
@@ -343,7 +343,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.109
+      "energy": 0.11
     },
     {
       "id": "vonn-aynen",
@@ -365,7 +365,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.8
+      "energy": 0.798
     },
     {
       "id": "khontkar-tape",
@@ -387,7 +387,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.909
+      "energy": 0.908
     },
     {
       "id": "dirty-250domi",
@@ -409,29 +409,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.564
-    },
-    {
-      "id": "7even-vaaz-remix",
-      "title": "Vaaz - Remix",
-      "artist": "7even, VONN, shao",
-      "producer": null,
-      "crew": "Tuzak Radyo",
-      "sulga": false,
-      "duration": 163.773,
-      "bpm": 103.15,
-      "key": "D#m",
-      "camelot": "2A",
-      "cueIn": 1.97,
-      "outroStart": 151.533,
-      "tagEnd": null,
-      "audio": "audio/7even-vaaz-remix.mp3?v=98220c35",
-      "cover": "covers/7even-vaaz-remix.jpg?v=af83e5b3",
-      "clip": null,
-      "clipOffset": 2.0,
-      "live": false,
-      "concert": null,
-      "energy": 0.591
+      "energy": 0.569
     },
     {
       "id": "7even-mehriban",
@@ -453,7 +431,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.891
+      "energy": 0.89
     },
     {
       "id": "vonn-7pm-in-bornova",
@@ -475,7 +453,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.082
+      "energy": 0.083
     },
     {
       "id": "vonn-alacati",
@@ -497,7 +475,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.464
+      "energy": 0.468
     },
     {
       "id": "7even-simdilik-olumune-kadar-hayattasin",
@@ -519,7 +497,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.318
+      "energy": 0.321
     },
     {
       "id": "vonn-diesel",
@@ -541,7 +519,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.9
+      "energy": 0.899
     },
     {
       "id": "vonn-ac-dinle",
@@ -563,7 +541,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.582
+      "energy": 0.587
     },
     {
       "id": "vonn-para-var",
@@ -629,7 +607,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.864
+      "energy": 0.862
     },
     {
       "id": "azure-wrath-cok-fazla-ucube",
@@ -651,7 +629,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.118
+      "energy": 0.119
     },
     {
       "id": "vonn-yuksek",
@@ -673,7 +651,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.818
+      "energy": 0.817
     },
     {
       "id": "vonn-sizim-keder",
@@ -695,7 +673,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.527
+      "energy": 0.532
     },
     {
       "id": "vonn-kirmizi",
@@ -717,7 +695,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.736
+      "energy": 0.734
     },
     {
       "id": "vonn-kos",
@@ -761,7 +739,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.764
+      "energy": 0.761
     },
     {
       "id": "vonn-adidaslarlayim",
@@ -805,7 +783,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.345
+      "energy": 0.349
     },
     {
       "id": "baby-tjork-ziyech-zelly",
@@ -827,7 +805,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.436
+      "energy": 0.44
     },
     {
       "id": "7even-turna",
@@ -849,7 +827,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.964
+      "energy": 0.963
     },
     {
       "id": "7even-arama",
@@ -871,7 +849,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.609
+      "energy": 0.606
     },
     {
       "id": "21rave-sur-sehere-teref",
@@ -893,7 +871,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.3
+      "energy": 0.303
     },
     {
       "id": "7even-ceyrek",
@@ -915,7 +893,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.709
+      "energy": 0.706
     },
     {
       "id": "7even-ukala",
@@ -937,7 +915,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.791
+      "energy": 0.789
     },
     {
       "id": "7even-swagybuliler",
@@ -959,7 +937,7 @@
       "clipOffset": -16.605,
       "live": false,
       "concert": null,
-      "energy": 0.727
+      "energy": 0.725
     },
     {
       "id": "7even-trafik",
@@ -981,7 +959,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.227
+      "energy": 0.229
     },
     {
       "id": "7even-2-devlet-1-millet",
@@ -1025,7 +1003,7 @@
       "clipOffset": -114.241,
       "live": false,
       "concert": null,
-      "energy": 0.855
+      "energy": 0.853
     },
     {
       "id": "7even-diri",
@@ -1047,7 +1025,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.918
+      "energy": 0.917
     },
     {
       "id": "7even-asirtdi-mansi",
@@ -1069,7 +1047,7 @@
       "clipOffset": 1.971,
       "live": false,
       "concert": null,
-      "energy": 0.618
+      "energy": 0.615
     },
     {
       "id": "7even-mac",
@@ -1091,7 +1069,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.482
+      "energy": 0.486
     },
     {
       "id": "7even-ya-ya",
@@ -1113,7 +1091,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.827
+      "energy": 0.826
     },
     {
       "id": "7even-padisah",
@@ -1135,7 +1113,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.573
+      "energy": 0.578
     },
     {
       "id": "alizade-no-one-love-story",
@@ -1157,7 +1135,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.718
+      "energy": 0.716
     },
     {
       "id": "7even-terpener",
@@ -1179,7 +1157,7 @@
       "clipOffset": 2.14,
       "live": false,
       "concert": null,
-      "energy": 0.682
+      "energy": 0.679
     },
     {
       "id": "7even-hophop",
@@ -1201,7 +1179,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.555
+      "energy": 0.56
     },
     {
       "id": "7even-fulun-fulu",
@@ -1223,7 +1201,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.655
+      "energy": 0.651
     },
     {
       "id": "kerem-nasil-inanirim-canli",
@@ -1245,7 +1223,7 @@
       "clipOffset": 2.0,
       "live": true,
       "concert": "AYIP Party",
-      "energy": 0.636
+      "energy": 0.633
     },
     {
       "id": "kerem-astigmat",
@@ -1267,7 +1245,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.155
+      "energy": 0.156
     },
     {
       "id": "kerem-denedim-her-ilaci",
@@ -1289,7 +1267,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.409
+      "energy": 0.413
     },
     {
       "id": "kerem-nasil-inanirim",
@@ -1311,7 +1289,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.373
+      "energy": 0.376
     },
     {
       "id": "kerem-ille-de-sen",
@@ -1333,7 +1311,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.309
+      "energy": 0.312
     },
     {
       "id": "kerem-maria",
@@ -1355,7 +1333,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.391
+      "energy": 0.394
     },
     {
       "id": "kerem-arsiz",
@@ -1377,7 +1355,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.518
+      "energy": 0.523
     },
     {
       "id": "kerem-baska-tenlere-kal",
@@ -1399,7 +1377,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.209
+      "energy": 0.211
     },
     {
       "id": "kerem-kalp-birdir-hep",
@@ -1443,7 +1421,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.273
+      "energy": 0.275
     },
     {
       "id": "kerem-film-gibi-akiyor-zaman",
@@ -1465,7 +1443,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.036
+      "energy": 0.037
     },
     {
       "id": "skylark-senden-kalan",
@@ -1487,7 +1465,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.136
+      "energy": 0.138
     },
     {
       "id": "skylark-swipeup",
@@ -1509,7 +1487,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.291
+      "energy": 0.294
     },
     {
       "id": "skylark-geceler",
@@ -1531,7 +1509,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.164
+      "energy": 0.165
     },
     {
       "id": "skylark-bipolar",
@@ -1553,7 +1531,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.218
+      "energy": 0.22
     },
     {
       "id": "skylark-rutin",
@@ -1619,7 +1597,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.336
+      "energy": 0.339
     },
     {
       "id": "skylark-zamansiz-sorular",
@@ -1641,7 +1619,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.282
+      "energy": 0.284
     },
     {
       "id": "rabona-win-win",
@@ -1663,7 +1641,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.782
+      "energy": 0.78
     },
     {
       "id": "kerem-annem-derdi-iyi-ol",
@@ -1685,7 +1663,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.645
+      "energy": 0.642
     },
     {
       "id": "kerem-paris-hilton",
@@ -1707,7 +1685,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.127
+      "energy": 0.128
     },
     {
       "id": "kerem-birak-git",
@@ -1729,7 +1707,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.1
+      "energy": 0.101
     },
     {
       "id": "kerem-cevirdin",
@@ -1773,7 +1751,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.691
+      "energy": 0.688
     },
     {
       "id": "se7en-of-34-sulga-crash-out",
@@ -1795,7 +1773,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.745
+      "energy": 0.743
     },
     {
       "id": "se7en-of-34-ft-sulga-origami",
@@ -1817,7 +1795,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.364
+      "energy": 0.367
     },
     {
       "id": "sulga-ocean-yalniz",
@@ -1839,7 +1817,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.264
+      "energy": 0.266
     },
     {
       "id": "sulga-yuya-packrunnershyt",
@@ -1883,7 +1861,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.027
+      "energy": 0.028
     },
     {
       "id": "sam-ft-sulga-kal",
@@ -1905,7 +1883,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.4
+      "energy": 0.404
     },
     {
       "id": "bebo-dance",
@@ -1949,7 +1927,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.955
+      "energy": 0.954
     },
     {
       "id": "bebo-sayilar",
@@ -1971,7 +1949,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.873
+      "energy": 0.872
     },
     {
       "id": "bebo-sulga-calkala",
@@ -1993,7 +1971,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.773
+      "energy": 0.771
     },
     {
       "id": "bebo-cok-fenasin",
@@ -2015,7 +1993,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.509
+      "energy": 0.514
     },
     {
       "id": "d3-sulga-0n3m1-y0k",
@@ -2037,7 +2015,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.673
+      "energy": 0.67
     },
     {
       "id": "gri-sulga-yukarda",
@@ -2059,7 +2037,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.536
+      "energy": 0.541
     },
     {
       "id": "sarach-ghost-ride",
@@ -2081,7 +2059,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.382
+      "energy": 0.385
     },
     {
       "id": "terskelepce-g3zgin",
@@ -2103,7 +2081,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.173
+      "energy": 0.174
     },
     {
       "id": "sulga-abugat-5",
@@ -2147,7 +2125,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.182
+      "energy": 0.183
     },
     {
       "id": "sulga-tunedbugra-affet",
@@ -2169,7 +2147,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.355
+      "energy": 0.358
     },
     {
       "id": "sulga-all-i-got",
@@ -2191,7 +2169,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.473
+      "energy": 0.477
     },
     {
       "id": "sulga-dur",
@@ -2213,7 +2191,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.2
+      "energy": 0.202
     },
     {
       "id": "sulga-goksu-gri-tunedbugra-dunyadar",
@@ -2235,7 +2213,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.245
+      "energy": 0.248
     },
     {
       "id": "sulga-abugat-genzo-elvan-dalton",
@@ -2257,7 +2235,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.973
+      "energy": 0.972
     },
     {
       "id": "sulga-tunedbugra-evine-don",
@@ -2279,7 +2257,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.045
+      "energy": 0.046
     },
     {
       "id": "sulga-ender-tunedbugra-hislerin-kaldiysa",
@@ -2301,7 +2279,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.427
+      "energy": 0.431
     },
     {
       "id": "sulga-tunedbugra-sokaklara-aitsin",
@@ -2323,7 +2301,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.191
+      "energy": 0.193
     },
     {
       "id": "sulga-tunedbugra-tonga",
@@ -2345,7 +2323,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.091
+      "energy": 0.092
     },
     {
       "id": "sulga-gezgin",
@@ -2367,7 +2345,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.445
+      "energy": 0.45
     },
     {
       "id": "sulga-sanagorebiridegilim",
@@ -2389,7 +2367,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.236
+      "energy": 0.239
     },
     {
       "id": "sulga-ocean-spgk",
@@ -2411,7 +2389,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.145
+      "energy": 0.147
     },
     {
       "id": "sulga-tunedbugra-ata-beau-olum-cicekleri",
@@ -2433,7 +2411,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.809
+      "energy": 0.807
     },
     {
       "id": "yuya-sulga-circle",
@@ -2455,7 +2433,7 @@
       "clipOffset": 2.0,
       "live": false,
       "concert": null,
-      "energy": 0.845
+      "energy": 0.844
     }
   ],
   "compat": {
@@ -2497,7 +2475,6 @@
       "sulga-ocean-spgk"
     ],
     "7even-vaaz": [
-      "7even-vaaz-remix",
       "kerem-kalp-birdir-hep",
       "vonn-sizim-keder",
       "vonn-gbdk",
@@ -2526,8 +2503,7 @@
       "vonn-aynen",
       "sulga-tunedbugra-sokaklara-aitsin",
       "skylark-geceler",
-      "sulga-ender-tunedbugra-hislerin-kaldiysa",
-      "7even-vaaz-remix"
+      "sulga-ender-tunedbugra-hislerin-kaldiysa"
     ],
     "vonn-doldur": [
       "vonn-tdp",
@@ -2542,7 +2518,6 @@
     ],
     "vonn-kollarima-gel": [
       "bebo-sayilar",
-      "7even-vaaz-remix",
       "vonn-yuksek",
       "7even-vaaz",
       "sulga-tunedbugra-sokaklara-aitsin",
@@ -2568,7 +2543,6 @@
       "sulga-tunedbugra-sokaklara-aitsin",
       "skylark-geceler",
       "sulga-ender-tunedbugra-hislerin-kaldiysa",
-      "7even-vaaz-remix",
       "skylark-zamansiz-sorular",
       "bebo-sayilar",
       "bebo-pilot"
@@ -2642,17 +2616,6 @@
       "alizade-no-one-love-story",
       "vonn-bic-cebimde",
       "vonn-ac-dinle"
-    ],
-    "7even-vaaz-remix": [
-      "7even-vaaz",
-      "kerem-kalp-birdir-hep",
-      "7even-ukala",
-      "vonn-kollarima-gel",
-      "vonn-sizim-keder",
-      "vonn-adidaslarlayim",
-      "vonn-gbdk",
-      "7even-terpener",
-      "vonn-crop"
     ],
     "7even-mehriban": [
       "7even-ceyrek",
@@ -2763,7 +2726,6 @@
       "7even-xod-ver",
       "alizade-no-one-love-story",
       "7even-vaaz",
-      "7even-vaaz-remix",
       "skylark-zamansiz-sorular",
       "sulga-tunedbugra-sokaklara-aitsin",
       "skylark-geceler",
@@ -2793,8 +2755,7 @@
       "7even-terpener",
       "7even-ukala",
       "khontkar-tape",
-      "bebo-pilot",
-      "7even-vaaz-remix"
+      "bebo-pilot"
     ],
     "baby-tjork-notif": [
       "kerem-ille-de-sen",
@@ -2858,7 +2819,6 @@
       "khontkar-tape",
       "vonn-adidaslarlayim",
       "sulga-tunedbugra-evine-don",
-      "7even-vaaz-remix",
       "sulga-hemensimdigel",
       "vonn-yuksek",
       "kerem-kalp-birdir-hep",
@@ -2925,8 +2885,8 @@
       "vonn-tdp",
       "7even-arama",
       "vonn-ac-dinle",
-      "vonn-diesel",
       "sulga-ender-tunedbugra-hislerin-kaldiysa",
+      "vonn-diesel",
       "sulga-tunedbugra-tonga",
       "bebo-pilot"
     ],
@@ -2985,7 +2945,6 @@
       "khontkar-tape",
       "7even-ukala",
       "sulga-yuya-packrunnershyt",
-      "7even-vaaz-remix",
       "bebo-pilot"
     ],
     "7even-hophop": [
@@ -3105,7 +3064,6 @@
       "skylark-kgbv",
       "sulga-tunedbugra-evine-don",
       "skylark-yoksun",
-      "7even-vaaz-remix",
       "7even-vaaz",
       "vonn-bic-cebimde",
       "7even-ukala",
@@ -3203,7 +3161,8 @@
     ],
     "skylark-gece-boyu": [
       "sulga-ocean-yalniz",
-      "vonn-7pm-in-bornova"
+      "vonn-7pm-in-bornova",
+      "d3-sulga-0n3m1-y0k"
     ],
     "skylark-zamansiz-sorular": [
       "dirty-250domi",
@@ -3376,8 +3335,8 @@
       "vonn-kollarima-gel",
       "bebo-pilot",
       "7even-xod-ver",
-      "vonn-crop",
       "7even-diri",
+      "vonn-crop",
       "vonn-gbdk"
     ],
     "bebo-sulga-calkala": [
@@ -3576,8 +3535,8 @@
       "skylark-senden-kalan",
       "kerem-paris-hilton",
       "kerem-arsiz",
-      "terskelepce-g3zgin",
       "bebo-sulga-calkala",
+      "terskelepce-g3zgin",
       "kerem-birak-git",
       "vonn-gulerim-suratina",
       "kerem-film-gibi-akiyor-zaman",
