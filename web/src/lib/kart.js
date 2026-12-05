@@ -124,19 +124,31 @@ export async function kartCiz(track, { bicim = 'hikaye', kapakUrl, canli = false
   ctx.fillStyle = INK;
   ctx.fillText(canli ? "Şu an Tuzak Radio'da · canlı kayıt" : "Şu an Tuzak Radio'da çalıyor", M + 36, y);
 
-  // Başlık: grafiti yazısı, hafif eğik, her harfin gölgesi altındaki leopar karesinin renginde
-  const altAlan = story ? 330 : 230; // sanatçı + alt şerit için ayrılan
+  // Başlık: grafiti yazısı, hafif eğik, her harfin gölgesi altındaki leopar karesinin renginde.
+  // Kelime asla atılmaz: başlık + sanatçı, alt şeride kadar olan alana sığana kadar yazı küçülür.
+  const sh = story ? 110 : 92; // alt şerit yüksekliği
+  const seritUst = h - M - sh + (story ? 0 : 20);
+  const sanatciBoy = story ? 50 : 42;
+  const altBosluk = story ? 40 : 30; // sanatçı ile şerit arası
   const maxW = w - 2 * M - 30;
-  const { size, satirlar } = baslikYerlesim(ctx, track.title, maxW, story ? 3 : 2, story ? 170 : 140, 64);
-  const satirH = size * 0.98;
-  y += size * (story ? 1.05 : 1.0);
-  const sigmaz = y + satirH * (satirlar.length - 1) > h - altAlan;
-  const satirlarSon = sigmaz ? satirlar.slice(0, Math.max(1, Math.floor((h - altAlan - y) / satirH) + 1)) : satirlar;
+  const ustY = y + (story ? 24 : 18); // eyebrow'un altı
+  const alan = seritUst - altBosluk - sanatciBoy - (story ? 34 : 26) - ustY; // başlığa kalan yükseklik
+  const KAT = { satir: 0.98, ust: 0.95, alt: 0.42 }; // satır aralığı, büyük harf yüksekliği, alt uzantı (y, ğ, p)
+  const yukseklik = (size, n) => size * (KAT.ust + KAT.satir * (n - 1) + KAT.alt);
+  let yer = null;
+  for (let size = story ? 170 : 150; size >= 40; size -= 4) {
+    const y1 = baslikYerlesim(ctx, track.title, maxW, 4, size, size);
+    if (y1.size === size && yukseklik(size, y1.satirlar.length) <= alan) { yer = y1; break; }
+  }
+  if (!yer) yer = baslikYerlesim(ctx, track.title, maxW, 4, 40, 40);
+  const { size, satirlar } = yer;
+  const satirH = size * KAT.satir;
+  y = ustY + size * KAT.ust;
   ctx.save();
   ctx.translate(M, y);
   ctx.rotate((-3 * Math.PI) / 180);
   ctx.font = `${size}px ${TAG}`;
-  satirlarSon.forEach((satir, i) => {
+  satirlar.forEach((satir, i) => {
     let x = 0;
     const sy = i * satirH;
     for (const ch of Array.from(satir)) {
@@ -151,17 +163,16 @@ export async function kartCiz(track, { bicim = 'hikaye', kapakUrl, canli = false
     }
   });
   ctx.restore();
-  y += satirH * (satirlarSon.length - 1);
+  y += satirH * (satirlar.length - 1);
 
-  // Sanatçı (başlığın alt uzantıları — p, ğ, y — üstüne binmesin diye yazı boyuna göre boşluk)
-  ctx.font = `800 ${story ? 50 : 42}px ${BODY}`;
+  // Sanatçı: başlığın alt uzantılarının (y, ğ, p) altında; alan artarsa şeride doğru değil, başlığa yakın durur
+  ctx.font = `800 ${sanatciBoy}px ${BODY}`;
   ctx.fillStyle = INK;
-  y += size * 0.42 + (story ? 70 : 56);
-  ctx.fillText(kirp(ctx, track.artist || '', w - 2 * M), M, Math.min(y, h - (story ? 210 : 160)));
+  y += size * KAT.alt + (story ? 34 : 26) + sanatciBoy * 0.8;
+  ctx.fillText(kirp(ctx, track.artist || '', w - 2 * M), M, Math.min(y, seritUst - altBosluk));
 
   // Alt şerit: tuzakradio.com
-  const sh = story ? 110 : 92;
-  const sy = h - M - sh + (story ? 0 : 20);
+  const sy = seritUst;
   ctx.fillStyle = INK; ctx.fillRect(M, sy, w - 2 * M, sh);
   ctx.fillStyle = ACCENT; ctx.beginPath(); ctx.arc(M + 50, sy + sh / 2, 13, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = PAPER; ctx.font = `italic 900 ${story ? 56 : 46}px Archivo, ${BODY}`; ctx.textBaseline = 'middle';

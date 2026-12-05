@@ -9,6 +9,7 @@ import Premiere from './components/Premiere.jsx';
 import Crew from './components/Crew.jsx';
 import InstallPrompt from './components/InstallPrompt.jsx';
 import TestPanel from './components/TestPanel.jsx';
+import Bildirim from './components/Bildirim.jsx';
 import { enabled as testMode, setSyncSource } from './lib/diag.js';
 import { MEDIA_BASE, API_BASE, PLAYLIST_URL } from './lib/config.js';
 
@@ -264,6 +265,8 @@ export default function App() {
         />
 
         {prem && <Premiere prem={prem} />}
+
+        <Bildirim />
 
         <Crew crew={site.crew || []} tagline={site.crewTagline} />
 

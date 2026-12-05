@@ -1,6 +1,7 @@
 // Admin paneli API'si (admin.tuzakradio.com/api/admin/*).
 // Giriş passkey ile (bkz. passkey.js). Giriş yapılmadan sadece /giris/* yolları açık.
 import { sayac } from './dinleyici.js';
+import { bildirimDO } from './push.js';
 import { oturum, girisIstek, cihazlar, cihazSil } from './passkey.js';
 
 const json = (data, status = 200) => new Response(JSON.stringify(data), {
@@ -143,6 +144,32 @@ export async function adminIstek(req, env, url) {
     if (hata) return json({ hata }, 400);
     await medyaYaz(env, 'data/site.json', JSON.stringify(site, null, 2), ben, `Crew kaydedildi (${site.crew.length} kişi)`);
     return json({ ok: true, site });
+  }
+
+  // ---- bildirimler ----
+  if (yol === '/bildirim' && req.method === 'GET') {
+    const r = await bildirimDO(env).fetch('https://do/sayi');
+    return json({ ...(await r.json()), anahtar: env.VAPID_PUBLIC || '', hazir: !!env.VAPID_JWK });
+  }
+  if (yol === '/bildirim/abone' && req.method === 'POST') {
+    // Panel uygulaması kendi cihazını "admin" etiketiyle kaydeder (test bildirimleri buraya gider)
+    const b = await req.json().catch(() => ({}));
+    const r = await bildirimDO(env).fetch('https://do/abone', { method: 'POST', body: JSON.stringify({ abone: b.abone, tag: 'admin' }) });
+    return json(await r.json(), r.status);
+  }
+  if (yol === '/bildirim/gonder' && req.method === 'POST') {
+    if (!sahip) return sadeceSahip(); // herkese mesaj: sadece sahip
+    if (!env.VAPID_JWK) return json({ hata: 'Bildirim anahtarı kurulmamış (VAPID_JWK).' }, 400);
+    const b = await req.json().catch(() => ({}));
+    const baslik = temiz(b.baslik, 60);
+    const mesaj = temiz(b.mesaj, 180);
+    if (!baslik) return json({ hata: 'Başlık boş olamaz.' }, 400);
+    const test = !!b.test;
+    await bildirimDO(env).fetch('https://do/gonder', { method: 'POST', body: JSON.stringify({
+      veri: { baslik, mesaj, url: '/', tag: test ? 'test' : `duyuru-${Date.now()}`, ttl: test ? 300 : 6 * 3600 },
+      tag: test ? 'admin' : 'site', kim: ben.ad,
+    }) });
+    return json({ ok: true });
   }
 
   // ---- sadece sahip ----

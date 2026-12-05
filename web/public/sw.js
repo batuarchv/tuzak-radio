@@ -67,3 +67,28 @@ self.addEventListener('fetch', (e) => {
     }));
   }
 });
+
+// Bildirimler (prömiyer hatırlatması, duyurular)
+self.addEventListener('push', (e) => {
+  let d = {};
+  try { d = e.data ? e.data.json() : {}; } catch { /* boş */ }
+  e.waitUntil(self.registration.showNotification(d.baslik || 'Tuzak Radio', {
+    body: d.mesaj || '',
+    icon: '/icons/icon-192.png',
+    badge: '/icons/favicon-64.png',
+    tag: d.tag || 'tuzak',
+    renotify: true,
+    data: { url: d.url || '/' },
+  }));
+});
+
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  const hedef = new URL(e.notification.data && e.notification.data.url ? e.notification.data.url : '/', self.location.origin).href;
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) => {
+    for (const c of list) {
+      if (new URL(c.url).origin === self.location.origin) { c.focus(); if ('navigate' in c) c.navigate(hedef); return; }
+    }
+    return self.clients.openWindow(hedef);
+  }));
+});

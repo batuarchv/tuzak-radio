@@ -19,6 +19,8 @@ crons = ["* * * * *"]
 ALLOWED_ORIGINS = "https://tuzakradio.com,https://www.tuzakradio.com"
 SITE_HOST = "tuzakradio.com"
 ADMIN_HOST = "admin.tuzakradio.com"
+# Bildirim (Web Push) açık anahtarı; gizli olanı: npx wrangler secret put VAPID_JWK
+VAPID_PUBLIC = "BMlVlF8U2SFRFe4HGO9n9aAuZ1wnRBmgqxjYUHZoq7cNb-a38Jwqfz3qolvLDe-UoYNANiKL1Sw4Yd5X2ggg6jk"
 
 [[r2_buckets]]
 binding = "MEDYA"
@@ -33,6 +35,15 @@ bucket_name = "tuzak-gizli"
 name = "DINLEYICI"
 class_name = "Dinleyiciler"
 
+# Bildirim aboneleri
+[[durable_objects.bindings]]
+name = "BILDIRIM"
+class_name = "Bildirimler"
+
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["Dinleyiciler"]
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["Bildirimler"]

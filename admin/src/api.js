@@ -32,6 +32,9 @@ export const api = {
   kilit: (kilitli) => istek('/kilit', { method: 'POST', body: { kilitli } }),
   gecmis: () => istek('/gecmis'),
   geriAl: (key) => istek('/geri-al', { method: 'POST', body: { key } }),
+  bildirim: () => istek('/bildirim'),
+  bildirimGonder: (baslik, mesaj, test) => istek('/bildirim/gonder', { method: 'POST', body: { baslik, mesaj, test } }),
+  bildirimAbone: (abone) => istek('/bildirim/abone', { method: 'POST', body: { abone } }),
 };
 
 export const sifreIleGir = (ad, sifre) => istek('/giris/sifre', { method: 'POST', body: { ad, sifre } });
@@ -82,4 +85,16 @@ export async function yayinVerisi() {
   const t1 = Date.now();
   const offset = saat && saat.now ? saat.now - (t0 + t1) / 2 : 0;
   return { pl, offset };
+}
+
+// Bu cihazı (panel uygulaması) test bildirimleri için kaydet
+export async function buCihazaBildirim(anahtar) {
+  if (!('serviceWorker' in navigator) || !('PushManager' in window)) throw new Error('Bu tarayıcı bildirim desteklemiyor. iPhone\'da paneli ana ekrana ekleyip oradan aç.');
+  const izin = await Notification.requestPermission();
+  if (izin !== 'granted') throw new Error('Bildirim izni verilmedi.');
+  const reg = (await navigator.serviceWorker.getRegistration()) || (await navigator.serviceWorker.register('/sw.js'));
+  await navigator.serviceWorker.ready;
+  let sub = await reg.pushManager.getSubscription();
+  if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64uDec(anahtar) });
+  await api.bildirimAbone(sub.toJSON());
 }

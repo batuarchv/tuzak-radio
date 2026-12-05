@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { api, yayinVerisi, OturumHatasi, KilitHatasi, parmakIziyleGir, cihazKaydet, passkeyVar, sifreIleGir } from './api.js';
+import { api, yayinVerisi, OturumHatasi, KilitHatasi, parmakIziyleGir, cihazKaydet, passkeyVar, sifreIleGir, buCihazaBildirim } from './api.js';
 import { preparePlaylist, nowPlaying, upcomingTracks } from '../../web/src/lib/schedule.js';
 
 const saat = (ms) => new Date(ms).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' });
@@ -45,12 +45,14 @@ export default function App() {
       <nav className="sekmeler">
         <button className={sekme === 'durum' ? 'on' : ''} onClick={() => setSekme('durum')}>Durum</button>
         <button className={sekme === 'crew' ? 'on' : ''} onClick={() => setSekme('crew')}>Crew</button>
+        <button className={sekme === 'bildirim' ? 'on' : ''} onClick={() => setSekme('bildirim')}>Bildirim</button>
         {sahip && <button className={sekme === 'yonetim' ? 'on' : ''} onClick={() => setSekme('yonetim')}>Yönetim</button>}
       </nav>
       {sahip && ben.kilit && ben.kilit.kilitli && <div className="uyari kilit-serit">🔒 Panel kilitli: yardımcılar şu an bir şey yapamıyor.</div>}
       <main>
         {sekme === 'durum' && <Durum onHata={hata} />}
         {sekme === 'crew' && <Crew onHata={hata} />}
+        {sekme === 'bildirim' && <BildirimSekme onHata={hata} sahip={sahip} />}
         {sekme === 'yonetim' && sahip && <Yonetim onHata={hata} onDegisti={kontrol} kilitli={!!(ben.kilit && ben.kilit.kilitli)} />}
       </main>
       {!sahip && <button className="link cikis" onClick={() => api.cikis().finally(() => setOturum(false))}>Çıkış yap</button>}
@@ -419,6 +421,62 @@ function Yonetim({ onHata, onDegisti, kilitli }) {
         O cihazda paneli açıp &quot;Yeni cihaz kaydet&quot;e basacak. Telefonunu kaybedersen önce yenisini ekle, sonra eskisini sil.
       </div>
       <button className="btn hayalet" onClick={cikis}>Çıkış yap</button>
+    </div>
+  );
+}
+
+function BildirimSekme({ onHata, sahip }) {
+  const [d, setD] = useState(null);
+  const [baslik, setBaslik] = useState('');
+  const [mesaj, setMesaj] = useState('');
+  const [bilgi, setBilgi] = useState('');
+  const [mesgul, setMesgul] = useState(false);
+  const yukle = useCallback(() => api.bildirim().then(setD).catch((e) => { if (e instanceof OturumHatasi || e instanceof KilitHatasi) onHata(e); else setBilgi(e.message); }), [onHata]);
+  useEffect(() => { yukle(); const id = setInterval(yukle, 15000); return () => clearInterval(id); }, [yukle]);
+  const saat = (ms) => new Date(ms).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Istanbul' });
+
+  async function buCihaz() {
+    setBilgi(''); setMesgul(true);
+    try { await buCihazaBildirim(d.anahtar); await yukle(); setBilgi('Bu cihaz kaydedildi ✓ Şimdi test gönderebilirsin.'); } catch (e) { setBilgi(e.message); }
+    setMesgul(false);
+  }
+  async function gonder(test) {
+    if (!baslik.trim()) { setBilgi('Başlık yaz.'); return; }
+    if (!test && !confirm(`${d.site} kişiye gönderilsin mi?\n\n${baslik}\n${mesaj}`)) return;
+    setMesgul(true); setBilgi('');
+    try {
+      await api.bildirimGonder(baslik, mesaj, test);
+      setBilgi(test ? 'Test gönderildi, birkaç saniye içinde bu cihaza gelir.' : 'Gönderim başladı ✓');
+      if (!test) { setBaslik(''); setMesaj(''); }
+      setTimeout(yukle, 3000);
+    } catch (e) { setBilgi(e.message); }
+    setMesgul(false);
+  }
+
+  if (!d) return <div className="kart">{bilgi || 'Yükleniyor…'}</div>;
+  return (
+    <div className="kartlar">
+      {!d.hazir && <div className="uyari">Bildirim anahtarı henüz kurulmamış (Worker'da VAPID_JWK).</div>}
+      <section className="kart dinleyici">
+        <div className="etiket">Bildirim açan dinleyici</div>
+        <div className="buyuk">{d.site}</div>
+        <div className="not">Prömiyerden 10 dk önce ve başladığında otomatik bildirim gider.</div>
+        {d.son && <div className="kucuk">Son gönderim: “{d.son.baslik}” → {d.son.gonderilen} kişi ({saat(d.son.bitti)}){d.son.tag === 'admin' ? ' · test' : ''}</div>}
+      </section>
+
+      <section className="kart">
+        <div className="etiket">Mesaj</div>
+        <input className="giris" placeholder="Başlık (ör. Bu akşam 21:00'de sürpriz var 👀)" maxLength={60} value={baslik} onChange={(e) => setBaslik(e.target.value)} />
+        <input className="giris" placeholder="Açıklama (isteğe bağlı)" maxLength={180} value={mesaj} onChange={(e) => setMesaj(e.target.value)} />
+        <div className="kisi-ust">
+          <button className="btn hayalet" style={{ flex: 1 }} disabled={mesgul || !d.admin} onClick={() => gonder(true)}>Bu cihaza test</button>
+          {sahip && <button className="btn kirmizi" style={{ flex: 1 }} disabled={mesgul || !d.site} onClick={() => gonder(false)}>Herkese gönder</button>}
+        </div>
+        {!d.admin && <button className="link" onClick={buCihaz} disabled={mesgul}>Test için önce bu cihazı kaydet</button>}
+        {d.admin > 0 && <button className="link" onClick={buCihaz} disabled={mesgul}>Bu cihazı tekrar kaydet</button>}
+        {bilgi && <div className="kucuk">{bilgi}</div>}
+        {!sahip && <div className="not">Herkese bildirim göndermeyi sadece sahip yapabilir.</div>}
+      </section>
     </div>
   );
 }

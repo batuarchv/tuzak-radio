@@ -21,3 +21,4 @@ jobs:
           node-version: 22
       - run: node worker/test/admin.test.mjs
       - run: node worker/test/premiyer.test.mjs
+      - run: node worker/test/push.test.mjs

@@ -15,8 +15,9 @@
 
 import { Dinleyiciler, sayac } from './dinleyici.js';
 import { adminIstek } from './admin.js';
+import { Bildirimler, bildirimDO } from './push.js';
 
-export { Dinleyiciler };
+export { Dinleyiciler, Bildirimler };
 
 const RELEASE_EARLY_MS = 90 * 1000; // ses dosyası prömiyerden en geç 90 sn önce açılır (önbelleğe yetişsin)
 const OP_BUDGET = 44;               // 50 sınırının altında kal (manifest okuma/yazma dahil)
@@ -120,6 +121,34 @@ async function lazyCheck(env) {
   }
 }
 
+// Prömiyer bildirimleri: yayın listesini 5 dk'da bir okur; prömiyerin 10 dk öncesi ve başlangıcı
+// yaklaşınca Bildirimler'e iletir (orada her biri bir kez gönderilir).
+let listeCache = { at: 0, premiyerler: [] };
+async function premiyerBildirimleri(env) {
+  if (!env.BILDIRIM || !env.VAPID_JWK) return;
+  const now = Date.now();
+  if (now - listeCache.at > 5 * 60000) {
+    const r = await fetch(`https://${env.SITE_HOST || 'tuzakradio.com'}/data/playlist.json?_t=${now}`);
+    if (!r.ok) return;
+    const pl = await r.json();
+    const byId = Object.fromEntries((pl.tracks || []).map((t) => [t.id, t]));
+    const prevById = Object.fromEntries(((pl.previous && pl.previous.tracks) || []).map((t) => [t.id, t]));
+    const hepsi = [...(pl.premieres || []), ...((pl.previous && pl.previous.premieres) || [])];
+    const gor = new Set();
+    listeCache = {
+      at: now,
+      premiyerler: hepsi.filter((p) => { const k = `${p.trackId}|${p.at}`; if (gor.has(k)) return false; gor.add(k); return true; })
+        .map((p) => { const t = byId[p.trackId] || prevById[p.trackId] || {}; return { trackId: p.trackId, at: p.at, title: t.title || 'Yeni şarkı', artist: t.artist || '' }; }),
+    };
+  }
+  const yakin = listeCache.premiyerler.filter((p) => {
+    const at = Date.parse(p.at);
+    return Number.isFinite(at) && now >= at - 11 * 60000 && now <= at + 6 * 60000;
+  });
+  if (!yakin.length) return;
+  await bildirimDO(env).fetch('https://do/premiyer', { method: 'POST', body: JSON.stringify({ premiyerler: yakin }) });
+}
+
 function cors(req, env) {
   const origin = req.headers.get('Origin');
   const allowed = (env.ALLOWED_ORIGINS || '').split(',').map((s) => s.trim()).filter(Boolean);
@@ -154,6 +183,24 @@ export default {
       const r = await sayac(env).fetch('https://do/ping', { method: 'POST', body });
       return new Response(await r.text(), { headers: { ...headers, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
     }
+    // Bildirim aboneliği (ana site)
+    if (url.pathname === '/api/push/anahtar' && req.method === 'GET') {
+      return new Response(JSON.stringify({ anahtar: env.VAPID_PUBLIC || '' }), {
+        headers: { ...headers, 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=3600' },
+      });
+    }
+    if ((url.pathname === '/api/push/abone' || url.pathname === '/api/push/iptal') && req.method === 'POST') {
+      if (!headers['Access-Control-Allow-Origin'] && req.headers.get('Origin')) return new Response(null, { status: 403 });
+      const body = await req.text();
+      if (body.length > 3000) return new Response(null, { status: 413, headers });
+      let veri;
+      try { veri = JSON.parse(body); } catch { return new Response(null, { status: 400, headers }); }
+      const yol = url.pathname.endsWith('abone') ? '/abone' : '/iptal';
+      // Ana siteden gelen abonelik her zaman "site" etiketli (panel kendi yolundan "admin" ekler)
+      const r = await bildirimDO(env).fetch(`https://do${yol}`, { method: 'POST', body: JSON.stringify({ abone: veri.abone, endpoint: veri.endpoint, tag: 'site' }) });
+      return new Response(await r.text(), { status: r.status, headers: { ...headers, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
+    }
+
     if (url.pathname === '/api/dinleyici' && req.method === 'GET') {
       const r = await sayac(env).fetch('https://do/sayi');
       const { n } = await r.json();
@@ -177,6 +224,7 @@ export default {
 
   async scheduled(event, env, ctx) {
     ctx.waitUntil(releaseDuePremieres(env));
+    ctx.waitUntil(premiyerBildirimleri(env).catch((e) => console.log('bildirim', e)));
   },
 };
 

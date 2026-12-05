@@ -30,5 +30,5 @@ sunucu yayın yapmaz, her telefon şarkıyı CDN'den indirip ortak bir yayın pl
 ## Komutlar
 - Ana site yerelde: `cd web && npm install && npm run dev` (gerçek medyayı medya.tuzakradio.com'dan çeker)
 - Panel yerelde: `cd admin && npm install && npm run dev` (API olmadan sadece arayüz)
-- Testler: `cd web && npm test` · `node worker/test/admin.test.mjs` · `node worker/test/premiyer.test.mjs`
+- Testler: `cd web && npm test` · `node worker/test/admin.test.mjs` · `node worker/test/premiyer.test.mjs` · `node worker/test/push.test.mjs`
 - Deploy: `main`'e birleşince Cloudflare Pages otomatik yayınlar. Worker: `cd worker && npx wrangler deploy` (sadece Mert).

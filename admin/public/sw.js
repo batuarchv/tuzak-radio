@@ -10,3 +10,15 @@ self.addEventListener('fetch', (e) => {
     return res;
   }).catch(() => caches.match('/')));
 });
+
+self.addEventListener('push', (e) => {
+  let d = {};
+  try { d = e.data ? e.data.json() : {}; } catch { /* boş */ }
+  e.waitUntil(self.registration.showNotification(d.baslik || 'Tuzak Radio', {
+    body: d.mesaj || '', icon: '/icons/icon-192.png', tag: d.tag || 'tuzak', renotify: true, data: { url: 'https://tuzakradio.com/' },
+  }));
+});
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  e.waitUntil(self.clients.openWindow((e.notification.data && e.notification.data.url) || '/'));
+});
