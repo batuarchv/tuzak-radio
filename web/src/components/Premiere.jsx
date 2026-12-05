@@ -22,7 +22,7 @@ export default function Premiere({ prem }) {
   return (
     <section id="premiyer" className="premiere">
       <div className="premiere-text">
-        <div className="eyebrow light">PRÖMİYER</div>
+        <div className="eyebrow">Prömiyer</div>
         {prem.phase === 'countdown' && <h2>Spotify'dan 10 dakika önce, ilk burada.</h2>}
         {prem.phase === 'live' && <h2>Şu an ilk kez Tuzak'ta. Başka hiçbir yerde yok.</h2>}
         {prem.phase === 'out' && <h2>Artık her yerde. Ama ilk Tuzak'ta çaldı.</h2>}
@@ -39,7 +39,7 @@ export default function Premiere({ prem }) {
         </div>
       )}
       {prem.phase === 'out' && prem.spotifyUrl && (
-        <a className="spotify-btn light" href={prem.spotifyUrl} target="_blank" rel="noreferrer">ŞİMDİ SPOTIFY'DA</a>
+        <a className="spotify-btn" href={prem.spotifyUrl} target="_blank" rel="noreferrer">Şimdi Spotify'da</a>
       )}
     </section>
   );

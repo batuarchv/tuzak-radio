@@ -22,7 +22,7 @@ export default function Bildirim() {
   return (
     <section className={`bildirim ${acik ? 'acik' : ''}`}>
       <div className="bildirim-metin">
-        <strong>{acik ? '🔔 Prömiyer bildirimleri açık' : '🔔 Prömiyerlerden haber al'}</strong>
+        <strong>{acik ? 'Prömiyer bildirimleri açık' : 'Prömiyerlerden haber al'}</strong>
         <span>
           {durum === 'reddedildi' ? 'Bildirim izni kapalı. Tarayıcı ayarlarından tuzakradio.com için izin ver.'
             : acik ? 'Yeni şarkı Tuzak\'a düşmeden 10 dakika önce telefonuna gelir.'
@@ -45,7 +45,7 @@ export default function Bildirim() {
               <li><strong>Ana Ekrana Ekle</strong>'yi seç, sonra <strong>Ekle</strong></li>
               <li>Ana ekrandaki <strong>Tuzak</strong> ikonundan aç ve burada <strong>Haber ver</strong>'e bas</li>
             </ol>
-            <button type="button" className="install-btn" onClick={() => setIosSheet(false)}>TAMAM</button>
+            <button type="button" className="install-btn" onClick={() => setIosSheet(false)}>Tamam</button>
           </div>
         </div>
       )}

@@ -4,9 +4,10 @@ import { now } from '../lib/clock.js';
 import { resolveMedia } from '../lib/engine.js';
 import { MEDIA_BASE } from '../lib/config.js';
 import LiveIntro from './LiveIntro.jsx';
-import ConcertSpin from './ConcertSpin.jsx';
+import Logo from './Logo.jsx';
 import ShareCard from './ShareCard.jsx';
 import * as diag from '../lib/diag.js';
+import { useCam } from '../lib/cam.js';
 
 function fmt(sec) {
   if (!Number.isFinite(sec) || sec < 0) sec = 0;
@@ -108,24 +109,10 @@ function ClipLayer({ item, enabled, onReady, videoRef, audioPos }) {
   return <video ref={videoRef} className="clip" muted playsInline preload="auto" aria-hidden="true" />;
 }
 
-// Tag fontunda büyük "I" noktalı çiziliyor (İ gibi görünüyor); Türkçe doğru okunsun diye noktasız ı.
-export function tagText(str) {
-  return (str || '').replace(/I/g, 'ı');
-}
-
-// Başlık harf harf: her harfin gölgesi altındaki leopar deseninin rengini alır.
-// Kelimeler bölünmesin diye her kelime kendi kutusunda (nowrap).
+// Başlık: kelimeler bölünmesin diye her kelime kendi kutusunda (nowrap).
 function TitleText({ text }) {
-  const words = tagText(text).split(/(\s+)/);
-  return words.map((w, i) => (/^\s+$/.test(w) ? ' ' : (
-    <span className="w" key={i}>
-      {Array.from(w).map((ch, j) => <span className="ch" key={j}>{ch}</span>)}
-    </span>
-  )));
+  return (text || '').split(/(\s+)/).map((w, i) => (/^\s+$/.test(w) ? ' ' : <span className="w" key={i}>{w}</span>));
 }
-
-// Arka plandaki 2x2 leopar karesinin rengi: sol üst turuncu, sağ üst yeşil, sol alt pembe, sağ alt mavi
-const SHADOW = [['#e8891e', '#39b52a'], ['#ec1a6e', '#1fb3d6']];
 
 function useTitleFx(ref, text) {
   // Uzun ad kelime ortasından bölünmesin: sığana kadar küçült
@@ -147,45 +134,6 @@ function useTitleFx(ref, text) {
     if (document.fonts) document.fonts.ready.then(fit);
     window.addEventListener('resize', fit);
     return () => window.removeEventListener('resize', fit);
-  }, [text]);
-
-  // Gölge rengi: her harfin altındaki leopar karesinin rengi (kaydırınca, boyut değişince güncellenir)
-  useEffect(() => {
-    const h = ref.current;
-    if (!h) return undefined;
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const bg = document.querySelector('.bgs');
-      const tile = (bg && parseFloat(getComputedStyle(bg).backgroundSize)) || 760;
-      const half = tile / 2;
-      const colorAt = (x, y) => {
-        const col = ((x % tile) + tile) % tile < half ? 0 : 1;
-        const row = ((y % tile) + tile) % tile < half ? 0 : 1;
-        return SHADOW[row][col];
-      };
-      const chars = h.querySelectorAll('.ch');
-      if (!chars.length) {
-        const r = h.getBoundingClientRect();
-        h.style.setProperty('--sh', colorAt(r.left + r.width / 2, r.top + r.height / 2));
-        return;
-      }
-      for (const c of chars) {
-        const r = c.getBoundingClientRect();
-        const col = colorAt(r.left + r.width / 2, r.top + r.height / 2);
-        if (c.style.getPropertyValue('--sh') !== col) c.style.setProperty('--sh', col);
-      }
-    };
-    const queue = () => { if (!raf) raf = requestAnimationFrame(update); };
-    update();
-    if (document.fonts) document.fonts.ready.then(queue); // font yüklenip başlık küçülünce harfler yer değiştirir
-    window.addEventListener('scroll', queue, { passive: true });
-    window.addEventListener('resize', queue);
-    return () => {
-      window.removeEventListener('scroll', queue);
-      window.removeEventListener('resize', queue);
-      if (raf) cancelAnimationFrame(raf);
-    };
   }, [text]);
 }
 
@@ -233,109 +181,166 @@ function SesAyari({ ses, onSes }) {
   );
 }
 
+function OynatDugmesi({ playing, opening, onClick, className = 'play' }) {
+  return (
+    <button type="button" className={className} onClick={onClick} aria-label={playing || opening ? 'Durdur' : 'Dinle'}>
+      {playing || opening ? (
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="3.6" height="14" rx="0.6" /><rect x="13.9" y="5" width="3.6" height="14" rx="0.6" /></svg>
+      ) : (
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a.6.6 0 0 0 .9.5l10.6-6.8a.6.6 0 0 0 0-1L8.9 4.7a.6.6 0 0 0-.9.5z" /></svg>
+      )}
+    </button>
+  );
+}
+
+// Kapak görünmez olunca altta beliren küçük cam oynatıcı
+function Dok({ gorunur, tr, cover, playing, opening, onTogglePlay }) {
+  const ref = useRef(null);
+  useCam(ref, { kenar: 18, guc: 40 });
+  return (
+    <div className={`dok-yer ${gorunur ? 'gorunur' : ''}`} aria-hidden={!gorunur}>
+      <div className="cam dok" ref={ref}>
+        <a href="#yayin" className="dok-sarki" tabIndex={gorunur ? 0 : -1}>
+          {cover ? <img src={cover} alt="" className="dok-kapak" /> : <span className="dok-kapak" />}
+          <span className="dok-yazi">
+            <strong>{tr ? tr.title : 'Tuzak Radio'}</strong>
+            <span>{tr ? tr.artist : ''}</span>
+          </span>
+        </a>
+        <OynatDugmesi playing={playing} opening={opening} onClick={onTogglePlay} className="play kucuk" />
+      </div>
+    </div>
+  );
+}
+
+// Kapağın alt şeridi koyu mu? Cam oynatıcı ona göre açık ya da koyu olur (yazılar okunsun diye).
+function useKoyuAlt(src) {
+  const [koyu, setKoyu] = useState(false);
+  useEffect(() => {
+    if (!src) { setKoyu(false); return undefined; }
+    let iptal = false;
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => {
+      try {
+        const c = document.createElement('canvas');
+        c.width = 24; c.height = 24;
+        const ctx = c.getContext('2d', { willReadFrequently: true });
+        ctx.drawImage(img, 0, 0, 24, 24);
+        const d = ctx.getImageData(0, 17, 24, 7).data; // alttaki şerit: oynatıcının durduğu yer
+        let l = 0;
+        for (let i = 0; i < d.length; i += 4) l += 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2];
+        if (!iptal) setKoyu(l / (d.length / 4) < 128);
+      } catch { /* CORS yoksa açık cam kalır */ }
+    };
+    img.src = src;
+    return () => { iptal = true; };
+  }, [src]);
+  return koyu;
+}
+
 export default function NowPlaying({
   np, t, progress, playing, opening, jingleOn, klip, klipNote, net = 'ok', audioPos, onTogglePlay, onToggleKlip, premiere,
   ses = 1, onSes,
 }) {
   const [clipReady, setClipReady] = useState(false);
   const [paylasim, setPaylasim] = useState(null); // açıldığı andaki şarkı (pencere açıkken şarkı değişse de kart aynı kalır)
+  const [dok, setDok] = useState(false);
   const videoRef = useRef(null);
   const titleRef = useRef(null);
+  const camRef = useRef(null);
+  const artRef = useRef(null);
+  useCam(camRef);
   const tr = np ? np.track : null;
   useTitleFx(titleRef, tr ? tr.title : '');
   const cover = tr ? resolveMedia(MEDIA_BASE, tr.cover) : null;
+  const koyu = useKoyuAlt(cover) || (klip && clipReady);
   const isPremiere = premiere && premiere.phase !== 'countdown' && np && np.premiere;
   const showSpotify = np && np.premiere && np.premiere.spotifyUrl && t >= Date.parse(np.premiere.at) + 10 * 60000;
 
-  let status = 'Dinlemek için bas';
-  let sub = 'Canlı yayın: bastığında tam şu ana bağlanırsın';
-  if (opening) status = 'Tuzak kuruluyor…';
-  else if (playing && net === 'offline') { status = 'İnternet yok'; sub = 'Gelince yayının o anına bağlanır'; }
-  else if (playing && net === 'bekliyor') { status = 'Bağlanıyor…'; sub = 'İnternet yavaş, yayın bekleniyor'; }
-  else if (playing) { status = 'Tuzağa düştün'; sub = 'Herkes aynı anı duyuyor'; }
-  // Ses kısılınca alt satır laf atar (yerleşim kaymasın diye ayrı satır değil, aynı satırın yerine)
-  const laf = ses === 0 ? 'Sakın kısmaya çalışma demiştik 👀' : ses < 0.3 ? 'Müzik sesini sakın kısmaya çalışma.' : null;
-  if (laf && !opening && net === 'ok') sub = laf;
+  // Kapak ekrandan çıkınca alttaki küçük oynatıcı görünür
+  useEffect(() => {
+    const el = artRef.current;
+    if (!el) return undefined;
+    const io = new IntersectionObserver(([g]) => setDok(!g.isIntersecting && g.boundingClientRect.top < 0));
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  // Sadece bir şey ters gidince ya da bağlanırken yazı çıkar; normalde oynatıcı kendini anlatır
+  let durum = null;
+  if (opening) durum = 'Tuzak kuruluyor…';
+  else if (playing && net === 'offline') durum = 'İnternet yok · gelince yayının o anına bağlanır';
+  else if (playing && net === 'bekliyor') durum = 'Bağlanıyor…';
+  const laf = ses === 0 ? 'Sakın kısmaya çalışma demiştik.' : ses < 0.3 ? 'Müzik sesini sakın kısmaya çalışma.' : null;
+  const yuzde = progress ? Math.min(100, (progress.pos / progress.len) * 100) : 0;
 
   return (
     <section id="yayin" className="now">
-      <div className="art">
+      <div className="art" ref={artRef}>
         {cover ? (
           <img key={tr.id} src={cover} alt={`${tr.title} kapağı`} className="cover fade-in" />
         ) : (
-          <div className="cover placeholder"><span>{tr ? tagText(tr.title) : 'tuzak'}</span></div>
+          <div className="cover placeholder"><Logo /></div>
         )}
         <div className={`clip-wrap ${clipReady ? 'on' : ''}`}>
           <ClipLayer item={np} enabled={klip && playing} onReady={setClipReady} videoRef={videoRef} audioPos={audioPos} />
         </div>
-        {tr && tr.live ? (
-          <ConcertSpin text={tr.concert || 'CANLI'} bpm={tr.bpm} />
-        ) : (
-          klip && clipReady && <div className="badge">KLİP OYNUYOR</div>
-        )}
+        {tr && tr.live && <div className="konser">{(tr.concert || 'Canlı').split('·')[0].trim()}</div>}
+        {isPremiere && <div className="badge">İlk kez Tuzak'ta</div>}
         {clipReady && pipSupported(videoRef.current) && (
           <button type="button" className="pip-btn" onClick={() => togglePip(videoRef.current)} aria-label="Küçük pencerede oynat">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-              <rect x="3" y="5" width="18" height="14" rx="1" /><rect x="12" y="12" width="7" height="5" fill="currentColor" stroke="none" />
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2" /><rect x="12" y="12" width="7" height="5" rx="1" fill="currentColor" stroke="none" />
             </svg>
           </button>
         )}
         <LiveIntro item={np} t={t} />
-        {isPremiere && <div className="badge red">İLK KEZ TUZAK'TA</div>}
+
+        {/* Sıvı cam oynatıcı: kapağın üstünde yüzer */}
+        <div className={`cam oynatici ${koyu ? 'koyu' : ''}`} ref={camRef}>
+          <OynatDugmesi playing={playing} opening={opening} onClick={onTogglePlay} />
+          <div className="ilerleme" aria-hidden={!progress}>
+            <div className="bar"><div className="fill" style={{ width: `${yuzde}%` }} /></div>
+            <div className="times">
+              <span>{progress ? fmt(progress.pos) : '0:00'}</span>
+              <span>{progress ? fmt(progress.len) : ''}</span>
+            </div>
+          </div>
+          {onSes && <SesAyari ses={ses} onSes={onSes} />}
+          <button
+            type="button" className={`ikon-btn klip-btn ${klip ? 'on' : ''}`} onClick={onToggleKlip} aria-pressed={klip}
+            aria-label={klip ? 'Klibi kapat' : 'Klibi aç'} title={klipNote || (klip ? 'Klip açık' : 'Klip kapalı')}
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+              <rect x="3" y="6" width="13" height="12" rx="2.5" /><path d="M16 10.5l5-3v9l-5-3" strokeLinejoin="round" />
+              {!klip && <path d="M3 3l18 18" />}
+            </svg>
+          </button>
+          {tr && !jingleOn && (
+            <button type="button" className="ikon-btn" onClick={() => setPaylasim({ track: tr, cover, live: !!tr.live })} aria-label="Kartı paylaş">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M12 3.5v11M7.5 8 12 3.5 16.5 8" strokeLinecap="round" strokeLinejoin="round" /><path d="M6 12.5v6.5a1.5 1.5 0 0 0 1.5 1.5h9a1.5 1.5 0 0 0 1.5-1.5v-6.5" strokeLinecap="round" /></svg>
+            </button>
+          )}
+        </div>
       </div>
 
       <div className="info">
-        <div>
-          <div className="eyebrow">{jingleOn ? 'Tuzak Radio' : np && np.substituteFor ? 'Yedek şarkı' : tr && tr.live ? 'Şu an canlı kayıt' : 'Şu an çalıyor'}</div>
-          <h1 className="title" ref={titleRef}>{tr ? <TitleText text={tr.title} /> : '—'}</h1>
-          <div className="artist">{tr ? tr.artist : ''}</div>
-          {tr && !jingleOn && (
-            <button type="button" className="paylas-btn" onClick={() => setPaylasim({ track: tr, cover, live: !!tr.live })}>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5" /><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" /></svg>
-              Kartı paylaş
-            </button>
-          )}
-          {np && np.substituteFor && !jingleOn && (
-            <div className="meta">“{np.substituteFor.title}” şu an yüklenemedi, yerine bu çalıyor</div>
-          )}
-          {tr && tr.producer && (
-            <div className="meta">Prod. <strong>{tr.producer}</strong></div>
-          )}
-        </div>
-
-        {progress && (
-          <div className="progress">
-            <div className="bar">
-              <div className="fill" style={{ width: `${Math.min(100, (progress.pos / progress.len) * 100)}%` }} />
-            </div>
-            <div className="times"><span>{fmt(progress.pos)}</span><span>{fmt(progress.len)}</span></div>
-          </div>
+        <h1 className="title" ref={titleRef}>{tr ? <TitleText text={tr.title} /> : 'Tuzak Radio'}</h1>
+        <div className="artist">{jingleOn ? 'Tuzak Radio' : tr ? tr.artist : ''}</div>
+        {tr && tr.producer && <div className="meta">Prod. {tr.producer}</div>}
+        {np && np.substituteFor && !jingleOn && (
+          <div className="meta">“{np.substituteFor.title}” yüklenemedi, yerine bu çalıyor</div>
         )}
-
-        <div className="controls">
-          <button type="button" className="play" onClick={onTogglePlay} aria-label={playing ? 'Durdur' : 'Dinle'}>
-            {playing || opening ? (
-              <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" /><rect x="14" y="5" width="4" height="14" /></svg>
-            ) : (
-              <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
-            )}
-          </button>
-          <div className="status">
-            <div className={`status-main ${playing && net !== 'ok' ? 'net-bad' : ''}`}>{status}</div>
-            <div className={`status-sub ${sub === laf ? 'laf' : ''}`}>{sub}</div>
-          </div>
-          {onSes && <SesAyari ses={ses} onSes={onSes} />}
-          <button type="button" className={`klip-btn ${klip ? 'on' : ''}`} onClick={onToggleKlip} aria-pressed={klip}>
-            KLİP MODU: {klip ? 'AÇIK' : 'KAPALI'}
-            {klipNote && <small className="klip-note">{klipNote}</small>}
-          </button>
-        </div>
-
+        {(durum || laf) && (
+          <div className={`durum-yazi ${durum && playing && net !== 'ok' ? 'net-bad' : ''}`} role="status">{durum || laf}</div>
+        )}
         {showSpotify && (
-          <a className="spotify-btn" href={np.premiere.spotifyUrl} target="_blank" rel="noreferrer">ŞİMDİ SPOTIFY'DA</a>
+          <a className="spotify-btn" href={np.premiere.spotifyUrl} target="_blank" rel="noreferrer">Şimdi Spotify'da</a>
         )}
-
       </div>
+
+      <Dok gorunur={dok} tr={tr} cover={cover} playing={playing} opening={opening} onTogglePlay={onTogglePlay} />
       {paylasim && <ShareCard track={paylasim.track} kapakUrl={paylasim.cover} canli={paylasim.live} onClose={() => setPaylasim(null)} />}
     </section>
   );
