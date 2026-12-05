@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-04T18:12:31+03:00",
+  "updated": "2026-12-05T15:03:44+03:00",
   "config": {
     "timezoneOffsetMin": 180,
     "jingleEvery": [
@@ -2384,7 +2384,7 @@
     {
       "id": "muzik-sesini",
       "text": "Müzik sesini sakın kısmaya çalışma",
-      "url": "jingles/muzik-sesini.mp3?v=27f5bdb5",
+      "url": "jingles/muzik-sesini.mp3?v=eb9450fc",
       "duration": 5.094,
       "pad": 2.0,
       "owner": "tuzak",
@@ -2398,7 +2398,7 @@
     {
       "id": "tuzak-radyo",
       "text": "Tuzak Radyo",
-      "url": "jingles/tuzak-radyo.mp3?v=0ea35c4d",
+      "url": "jingles/tuzak-radyo.mp3?v=b1e9de11",
       "duration": 3.788,
       "pad": 2.0,
       "owner": "tuzak",
@@ -2412,7 +2412,7 @@
     {
       "id": "muzik-sesini-duyuyor-musun",
       "text": "Müzik sesini duyuyor musun? (dinleyip kontrol et)",
-      "url": "jingles/muzik-sesini-duyuyor-musun.mp3?v=0ceeeee2",
+      "url": "jingles/muzik-sesini-duyuyor-musun.mp3?v=fa8b58db",
       "duration": 3.291,
       "pad": 2.0,
       "owner": "tuzak",
@@ -2425,7 +2425,7 @@
     {
       "id": "tuzak-radyo-2",
       "text": "Tuzak Radyo (2. versiyon)",
-      "url": "jingles/tuzak-radyo-2.mp3?v=a1728e23",
+      "url": "jingles/tuzak-radyo-2.mp3?v=50c49a64",
       "duration": 3.135,
       "pad": 2.0,
       "owner": "tuzak",
@@ -2438,7 +2438,7 @@
     {
       "id": "tuzak-radyoyu-arayabilirsin",
       "text": "Tuzak Radyo'yu arayabilirsin",
-      "url": "jingles/tuzak-radyoyu-arayabilirsin.mp3?v=9bda3f49",
+      "url": "jingles/tuzak-radyoyu-arayabilirsin.mp3?v=60c24cd6",
       "duration": 4.441,
       "pad": 2.0,
       "owner": "tuzak",
@@ -2451,7 +2451,7 @@
     {
       "id": "mahalle-muzik",
       "text": "Mahalle, mahalle, mahalle müzik he",
-      "url": "jingles/mahalle-muzik.mp3?v=e2d6b7ff",
+      "url": "jingles/mahalle-muzik.mp3?v=883b92b9",
       "duration": 5.46,
       "pad": 2.0,
       "owner": "mahalle",
@@ -2464,7 +2464,7 @@
     {
       "id": "muzik-sesini-duyuyor-musunuz",
       "text": "Müzik sesini duyuyor musunuz?",
-      "url": "jingles/muzik-sesini-duyuyor-musunuz.mp3?v=a193ca45",
+      "url": "jingles/muzik-sesini-duyuyor-musunuz.mp3?v=75bba51f",
       "duration": 3.579,
       "pad": 2.0,
       "owner": "tuzak",
@@ -2477,7 +2477,7 @@
     {
       "id": "mahalle-muzik-uzun",
       "text": "Mahalle müzik ×4 + Müzik sesini duyuyor musunuz? (uzun)",
-      "url": "jingles/mahalle-muzik-uzun.mp3?v=ae85926c",
+      "url": "jingles/mahalle-muzik-uzun.mp3?v=02385bf8",
       "duration": 10.893,
       "pad": 2.0,
       "owner": "mahalle",
@@ -2490,7 +2490,7 @@
     {
       "id": "bu-dinledigin-tuzak",
       "text": "Bu dinlediğin tuzak, Tuzak Radyo",
-      "url": "jingles/bu-dinledigin-tuzak.mp3?v=f9767d57",
+      "url": "jingles/bu-dinledigin-tuzak.mp3?v=d3b4eaca",
       "duration": 5.512,
       "pad": 2.0,
       "owner": "tuzak",
@@ -2504,7 +2504,7 @@
     {
       "id": "tuzak-gibi-radyo",
       "text": "Tuzak gibi radyo",
-      "url": "jingles/tuzak-gibi-radyo.mp3?v=f50eec67",
+      "url": "jingles/tuzak-gibi-radyo.mp3?v=0870bb64",
       "duration": 4.571,
       "pad": 2.0,
       "owner": "tuzak",
@@ -2517,7 +2517,7 @@
     {
       "id": "duydun-bizi-dinlicen",
       "text": "Duydun, bizi dinlicen",
-      "url": "jingles/duydun-bizi-dinlicen.mp3?v=42f0544e",
+      "url": "jingles/duydun-bizi-dinlicen.mp3?v=b48a7ad7",
       "duration": 4.441,
       "pad": 2.0,
       "owner": "tuzak",
@@ -2525,6 +2525,32 @@
         "general"
       ],
       "source": "vonn-kollarima-gel",
+      "openWhenSourceNear": false
+    },
+    {
+      "id": "dj-sulga",
+      "text": "Şimdi alkolünü yudumla ve kendini DJ Sulga'ya bırak",
+      "url": "jingles/dj-sulga.mp3?v=0afc0c07",
+      "duration": 6.348,
+      "pad": 2.0,
+      "owner": "sulga",
+      "use": [
+        "general"
+      ],
+      "source": "vonn-crop",
+      "openWhenSourceNear": false
+    },
+    {
+      "id": "yeter-sulga-ver",
+      "text": "Yeter Sulga ver",
+      "url": "jingles/yeter-sulga-ver.mp3?v=619e065a",
+      "duration": 3.657,
+      "pad": 2.0,
+      "owner": "sulga",
+      "use": [
+        "general"
+      ],
+      "source": "vonn-maalemusik",
       "openWhenSourceNear": false
     }
   ],
@@ -4994,8 +5020,8 @@
       {
         "id": "muzik-sesini-duyuyor-musunuz",
         "text": "Müzik sesini duyuyor musunuz?",
-        "url": "jingles/muzik-sesini-duyuyor-musunuz.mp3?v=45a6a793",
-        "duration": 4.049,
+        "url": "jingles/muzik-sesini-duyuyor-musunuz.mp3?v=a193ca45",
+        "duration": 3.579,
         "pad": 2.0,
         "owner": "tuzak",
         "use": [
@@ -5059,5 +5085,5 @@
       }
     ]
   },
-  "effectiveFrom": "2026-12-05T00:00:00+03:00"
+  "effectiveFrom": "2026-12-06T00:00:00+03:00"
 }

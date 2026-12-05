@@ -10,3 +10,5 @@ mahalle-muzik-uzun;Mahalle müzik ×4 + Müzik sesini duyuyor musunuz? (uzun);vo
 bu-dinledigin-tuzak;Bu dinlediğin tuzak, Tuzak Radyo;vonn-tdp;;;tuzak;open+general;evet;hayir;150
 tuzak-gibi-radyo;Tuzak gibi radyo;vonn-diesel;;;tuzak;general;evet;hayir;150
 duydun-bizi-dinlicen;Duydun, bizi dinlicen;vonn-kollarima-gel;;;tuzak;general;evet;hayir;150
+dj-sulga;Şimdi alkolünü yudumla ve kendini DJ Sulga'ya bırak;vonn-crop;;;sulga;general;evet;hayir;150
+yeter-sulga-ver;Yeter Sulga ver;vonn-maalemusik;;;sulga;general;evet;hayir;150
