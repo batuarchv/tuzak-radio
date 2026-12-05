@@ -6,10 +6,13 @@ import { now, syncClock } from './lib/clock.js';
 import { RadioEngine } from './lib/engine.js';
 import NowPlaying from './components/NowPlaying.jsx';
 import Premiere from './components/Premiere.jsx';
-import Crew from './components/Crew.jsx';
+import Tuzak from './components/Tuzak.jsx';
+import Ust from './components/Ust.jsx';
+import Logo3D from './components/Logo3D.jsx';
 import InstallPrompt from './components/InstallPrompt.jsx';
 import TestPanel from './components/TestPanel.jsx';
 import Bildirim from './components/Bildirim.jsx';
+import Logo from './components/Logo.jsx';
 import { enabled as testMode, setSyncSource } from './lib/diag.js';
 import { MEDIA_BASE, API_BASE, PLAYLIST_URL } from './lib/config.js';
 
@@ -171,9 +174,8 @@ export default function App() {
   if (bakimda) {
     return (
       <div className="page">
-        <div className="bgs" aria-hidden="true" />
         <div className="bakim">
-          <div className="logo" lang="en">TUZAK<span>.</span>RADIO</div>
+          <div className="logo"><Logo /></div>
           <div className="bakim-baslik">Bakımdayız</div>
           <p>{bakim.mesaj || 'Tuzak kısa bir bakımda. Az sonra buradayız.'}</p>
           <small>Sayfa kendini yeniler, açık bırakabilirsin.</small>
@@ -248,33 +250,27 @@ export default function App() {
       }
     : null;
 
+  const linkler = [
+    { href: '#yayin', ad: 'Yayın' },
+    ...(prem ? [{ href: '#premiyer', ad: 'Prömiyer' }] : []),
+    { href: '#tuzak', ad: 'Tuzak' },
+  ];
+
   return (
     <div className="page">
-      <div className="bgs" aria-hidden="true" />
       <div className="wrap">
-        <header className="top">
-          <a href="#yayin" className="logo" lang="en">TUZAK<span>.</span>RADIO</a>
-          <nav className="nav">
-            <a href="#yayin">Yayın</a>
-            {prem && <a href="#premiyer" className="accent">Prömiyer</a>}
-            <a href="#crew">Crew</a>
-          </nav>
-          {/* İzmir plakası: TR | 35 CANLI · 7/24 */}
-          <div className="live-pill">
-            <span className="plate-tr" aria-hidden="true">TR</span>
-            <span className="p35">35</span>CANLI · 7/24<span className="dot" aria-hidden="true" />
-          </div>
-        </header>
+        <Ust linkler={linkler} />
 
         {yeniSurum && (
           <div className="surum-serit" role="status">
-            <span><strong>Tuzak güncellendi.</strong> Yeni özellikler için sayfayı yenile.</span>
-            <button type="button" onClick={() => location.reload()}>YENİLE</button>
-            <button type="button" className="surum-kapat" onClick={() => setYeniSurum(false)} aria-label="Kapat">✕</button>
+            <span>Tuzak güncellendi.</span>
+            <button type="button" onClick={() => location.reload()}>Yenile</button>
+            <button type="button" className="surum-kapat" onClick={() => setYeniSurum(false)} aria-label="Kapat">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+            </button>
           </div>
         )}
 
-        <InstallPrompt />
         {testMode && <TestPanel />}
 
         <NowPlaying
@@ -295,27 +291,22 @@ export default function App() {
           premiere={prem}
         />
 
+        <InstallPrompt />
+
         {prem && <Premiere prem={prem} />}
 
         <Bildirim />
 
-        <Crew crew={site.crew || []} tagline={site.crewTagline} />
-
-        <footer className="foot">
-          <span className="foot-line">{site.footerLine || 'Müzik sesini sakın kısmaya çalışma.'}</span>
-          <div className="foot-row">
-            <span>{site.domain || 'tuzakradio.com'}</span>
-            {site.instagram && (
-              <a className="foot-ig" href={site.instagram} target="_blank" rel="noreferrer">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                  <rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-                </svg>
-                Instagram
-              </a>
-            )}
-          </div>
-        </footer>
+        <Tuzak kisiler={site.crew || []} />
       </div>
+
+      <Logo3D>
+        <footer className="foot">
+          <span>© Tuzak Radio</span>
+          {site.instagram && <a href={site.instagram} target="_blank" rel="noreferrer">Instagram</a>}
+          <span>7/24 canlı</span>
+        </footer>
+      </Logo3D>
     </div>
   );
 }

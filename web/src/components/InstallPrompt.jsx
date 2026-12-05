@@ -59,7 +59,7 @@ export default function InstallPrompt() {
           <strong>Tuzak Radio'yu telefonuna yükle</strong>
           <span>Ana ekranda ikon, tek dokunuşla canlı yayın</span>
         </div>
-        <button type="button" className="install-btn" onClick={install}>YÜKLE</button>
+        <button type="button" className="install-btn" onClick={install}>Yükle</button>
         <button type="button" className="install-close" onClick={close} aria-label="Kapat">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
         </button>
@@ -77,7 +77,7 @@ export default function InstallPrompt() {
               <li>Sağ üstten <strong>Ekle</strong>'ye bas</li>
             </ol>
             <p>Safari'de açtığından emin ol. Tuzak ikonu uygulamaların arasına gelir.</p>
-            <button type="button" className="install-btn" onClick={() => setSheet(false)}>TAMAM</button>
+            <button type="button" className="install-btn" onClick={() => setSheet(false)}>Tamam</button>
           </div>
         </div>
       )}
