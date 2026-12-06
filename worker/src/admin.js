@@ -157,6 +157,13 @@ export async function adminIstek(req, env, url) {
     const r = await bildirimDO(env).fetch('https://do/abone', { method: 'POST', body: JSON.stringify({ abone: b.abone, tag: 'admin' }) });
     return json(await r.json(), r.status);
   }
+  if (yol === '/bildirim/disa-aktar' && req.method === 'GET') {
+    // Sunucu taşıması için: abonelerin listesi (sadece sahip). Sunucuda sunucu/araclar/abone-aktar.mjs ile yüklenir.
+    if (!sahip) return sadeceSahip();
+    const r = await bildirimDO(env).fetch('https://do/disa-aktar');
+    return new Response(await r.text(), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store',
+      'Content-Disposition': 'attachment; filename="tuzak-aboneler.json"' } });
+  }
   if (yol === '/bildirim/gonder' && req.method === 'POST') {
     if (!sahip) return sadeceSahip(); // herkese mesaj: sadece sahip
     if (!env.VAPID_JWK) return json({ hata: 'Bildirim anahtarı kurulmamış (VAPID_JWK).' }, 400);

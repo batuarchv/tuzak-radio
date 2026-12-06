@@ -1,0 +1,58 @@
+# Tuzak Radio — Caddy (DigitalOcean sunucusu). Yeri: /etc/caddy/Caddyfile
+#
+# Önde Cloudflare durur (turuncu bulut, SSL modu "Full (strict)"). HTTPS sertifikası Cloudflare'in
+# "Origin Certificate"ı: 15 yıl geçerli, yenileme derdi yok. Dosyalar /etc/caddy/cf-origin.pem ve
+# /etc/caddy/cf-origin.key (bkz. sunucu/README.md → "Sertifika").
+#
+# _headers dosyalarındaki (Cloudflare Pages) önbellek ve güvenlik başlıkları burada aynen var.
+
+(cf_tls) {
+	tls /etc/caddy/cf-origin.pem /etc/caddy/cf-origin.key
+}
+
+(api) {
+	handle /api/* {
+		reverse_proxy 127.0.0.1:8787
+	}
+}
+
+tuzakradio.com, www.tuzakradio.com {
+	import cf_tls
+	encode zstd gzip
+	import api
+
+	handle {
+		root * /srv/tuzak/site
+		# web/public/_headers
+		header /assets/* Cache-Control "public, max-age=31536000, immutable"
+		@data path /data/*
+		header @data Cache-Control "no-cache"
+		header @data Access-Control-Allow-Origin "https://admin.tuzakradio.com"
+		header /sw.js Cache-Control "no-cache"
+		header /surum.json Cache-Control "no-store"
+		@sayfa path / /index.html
+		header @sayfa Cache-Control "no-cache"
+		try_files {path} /index.html
+		file_server
+	}
+}
+
+admin.tuzakradio.com {
+	import cf_tls
+	encode zstd gzip
+	import api
+
+	handle {
+		root * /srv/tuzak/admin
+		# admin/public/_headers
+		header X-Robots-Tag "noindex"
+		header X-Frame-Options "DENY"
+		header Referrer-Policy "no-referrer"
+		header /assets/* Cache-Control "public, max-age=31536000, immutable"
+		header /sw.js Cache-Control "no-cache"
+		@sayfa path / /index.html
+		header @sayfa Cache-Control "no-cache"
+		try_files {path} /index.html
+		file_server
+	}
+}

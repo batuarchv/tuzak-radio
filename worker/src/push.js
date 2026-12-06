@@ -128,6 +128,10 @@ export class Bildirimler {
       for (const a of hepsi.values()) say[a.tag === 'admin' ? 'admin' : 'site']++;
       return Response.json({ ...say, son: (await st.get('son')) || null, suren: (await st.get('is')) ? true : false });
     }
+    if (url.pathname === '/disa-aktar') {
+      const hepsi = await st.list({ prefix: 'abone:' });
+      return Response.json({ aboneler: [...hepsi.values()], gonderildi: (await st.get('premiyer-gonderildi')) || {} });
+    }
     if (url.pathname === '/gonder') {
       await this.isEkle({ veri: body.veri, tag: body.tag === 'admin' ? 'admin' : 'site', kim: body.kim || '' });
       return Response.json({ ok: true });
