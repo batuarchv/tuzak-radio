@@ -1,5 +1,8 @@
 # Tuzak Radyo
 
+> **Not (Aralık 2026):** Site, panel ve API artık DigitalOcean sunucusunda çalışıyor; aşağıdaki Cloudflare Pages/Worker
+> deploy adımları eski. Güncel kurulum ve deploy: [`sunucu/README.md`](sunucu/README.md). Medya hâlâ R2'de.
+
 Vonn'un crew'u için 7/24 web radyosu. Herkes aynı anı duyar, geçişler beat'e oturur,
 klipli şarkılarda klip oynar, prömiyerler Spotify'dan 10 dakika önce ilk burada çalar.
 
