@@ -157,16 +157,13 @@ img { -webkit-user-drag: none; }
 .surum-serit button { flex: none; min-height: 36px; padding: 0 16px; border: 0; border-radius: 999px; background: #fff; color: var(--ink); font-size: 13px; font-weight: 700; }
 .surum-serit .surum-kapat { width: 36px; padding: 0; background: none; color: #fff; display: flex; align-items: center; justify-content: center; }
 
-/* ---------- Bildirim / yükle ---------- */
-.bildirim, .install-bar { display: flex; align-items: center; gap: 16px; padding: 20px 0; border-top: 1px solid var(--cizgi); }
-.bildirim-metin, .install-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
-.bildirim-metin strong, .install-text strong { font-size: 15px; font-weight: 700; }
-.bildirim-metin span, .install-text span { font-size: 13px; color: var(--muted); }
-.bildirim-hata { color: var(--ink) !important; }
+/* ---------- Yükle ---------- */
+.install-bar { display: flex; align-items: center; gap: 16px; padding: 20px 0; border-top: 1px solid var(--cizgi); }
+.install-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.install-text strong { font-size: 15px; font-weight: 700; }
+.install-text span { font-size: 13px; color: var(--muted); }
 .install-icon { width: 40px; height: 40px; flex: none; border-radius: 10px; }
-.bildirim-btn, .install-btn { flex: none; min-height: 40px; padding: 0 18px; border: 1px solid var(--ink); border-radius: 999px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 700; }
-.bildirim-btn.kapat { background: none; color: var(--ink); }
-.bildirim-btn:disabled { opacity: 0.4; }
+.install-btn { flex: none; min-height: 40px; padding: 0 18px; border: 1px solid var(--ink); border-radius: 999px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 700; }
 .install-close { width: 40px; height: 40px; flex: none; border: none; background: transparent; display: flex; align-items: center; justify-content: center; margin-right: -10px; }
 
 /* ---------- Tuzak (ekip) ---------- */

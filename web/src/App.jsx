@@ -11,7 +11,6 @@ import Ust from './components/Ust.jsx';
 import Logo3D from './components/Logo3D.jsx';
 import InstallPrompt from './components/InstallPrompt.jsx';
 import TestPanel from './components/TestPanel.jsx';
-import Bildirim from './components/Bildirim.jsx';
 import Logo from './components/Logo.jsx';
 import { enabled as testMode, setSyncSource } from './lib/diag.js';
 import { MEDIA_BASE, API_BASE, PLAYLIST_URL } from './lib/config.js';
@@ -294,8 +293,6 @@ export default function App() {
         <InstallPrompt />
 
         {prem && <Premiere prem={prem} />}
-
-        <Bildirim />
 
         <Tuzak kisiler={site.crew || []} />
       </div>
