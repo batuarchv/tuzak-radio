@@ -180,16 +180,18 @@ img { -webkit-user-drag: none; }
 .install-close { width: 40px; height: 40px; flex: none; border: none; background: transparent; display: flex; align-items: center; justify-content: center; margin-right: -10px; }
 
 /* ---------- Tuzak (ekip) ---------- */
-.tuzak { padding: 72px 0 40px; }
+.tuzak { padding: 56px 0 40px; }
 .bolum { margin: 0 0 20px; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
-.tuzak-liste { list-style: none; margin: 0; padding: 0; }
-.kisi { display: grid; grid-template-columns: 34px 1fr; align-items: baseline; gap: 6px 10px; padding: 20px 0; border-top: 1px solid var(--cizgi); transition: opacity 0.35s ease; }
-.kisi:last-child { border-bottom: 1px solid var(--cizgi); }
-.kisi-no { font-size: 12px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
-.kisi-ad { font-family: var(--ust); font-weight: 800; font-size: clamp(26px, 7.4vw, 72px); line-height: 1; letter-spacing: -0.01em; white-space: nowrap; }
-.kisi-rol { grid-column: 2; font-size: 14px; color: var(--muted); }
-.kisi-linkler { grid-column: 2; display: flex; gap: 18px; }
-.kisi-linkler a { display: inline-flex; align-items: center; min-height: 32px; font-size: 13px; font-weight: 700; }
+.tuzak-liste { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--cizgi); }
+.kisi { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; padding: 16px 12px 14px 0; border-bottom: 1px solid var(--cizgi); }
+.kisi:nth-child(2n) { padding-left: 14px; border-left: 1px solid var(--cizgi); }
+.kisi-ad { max-width: 100%; font-family: var(--ust); font-weight: 800; font-size: 20px; line-height: 1.1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kisi-simdi { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; }
+.kisi-simdi::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); }
+.kisi-rol { font-size: 13px; color: var(--muted); }
+.kisi-linkler { display: flex; gap: 4px; margin-left: -9px; }
+.kisi-linkler a { width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; color: var(--muted); transition: color 0.2s, background 0.2s; }
+@media (hover: hover) { .kisi-linkler a:hover { color: var(--ink); background: #f1f1f0; } }
 
 /* ---------- En alt: tam ekran 3D logo ---------- */
 .son { position: relative; height: 100vh; height: 100svh; min-height: 480px; overflow: hidden; }
@@ -267,13 +269,11 @@ img { -webkit-user-drag: none; }
 
   .premiere { grid-template-columns: 1fr auto; align-items: end; padding: 56px 0; }
 
-  .tuzak { padding: 120px 0 80px; }
-  .kisi { grid-template-columns: 64px minmax(0, 1fr) minmax(0, 0.55fr) auto; align-items: center; padding: 26px 0; }
-  .kisi-rol { grid-column: 3; }
-  .kisi-linkler { grid-column: 4; justify-content: flex-end; }
-  .kisi-linkler a { opacity: 0.5; transition: opacity 0.25s; }
-  .kisi:hover .kisi-linkler a { opacity: 1; }
-  .tuzak-liste:hover .kisi:not(:hover) { opacity: 0.32; }
+  .tuzak { padding: 96px 0 80px; }
+  .tuzak-liste { grid-template-columns: repeat(4, 1fr); }
+  .kisi, .kisi:nth-child(2n) { padding: 22px 18px 18px; border-left: 1px solid var(--cizgi); }
+  .kisi:nth-child(4n+1) { padding-left: 0; border-left: 0; }
+  .kisi-ad { font-size: 26px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -298,7 +298,7 @@ export default function App() {
 
         {prem && <Premiere prem={prem} />}
 
-        <Tuzak kisiler={site.crew || []} />
+        <Tuzak kisiler={site.crew || []} sanatci={np && !jingleOn ? np.track.artist : ''} />
       </div>
 
       <Logo3D>
