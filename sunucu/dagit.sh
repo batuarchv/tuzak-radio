@@ -33,6 +33,8 @@ if [ "$NE" = hepsi ] || [ "$NE" = site ]; then
   rsync -az web/dist/index.html "$SUNUCU:/srv/tuzak/site/"
   rsync -az --exclude index.html admin/dist/ "$SUNUCU:/srv/tuzak/admin/"
   rsync -az admin/dist/index.html "$SUNUCU:/srv/tuzak/admin/"
+  # Otomatik dağıtım (GitHub Actions) dagitici kullanıcısıyla yazar: dosyalar ona ait kalmalı, yoksa bir dahakine yazamaz
+  ssh "$SUNUCU" 'if id dagitici >/dev/null 2>&1; then chown -R dagitici:dagitici /srv/tuzak/site /srv/tuzak/admin; fi'
 fi
 
 if [ "$NE" = hepsi ] || [ "$NE" = api ]; then
