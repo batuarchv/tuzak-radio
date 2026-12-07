@@ -6,6 +6,16 @@
     <title>Tuzak Radio · 7/24 canlı</title>
     <meta name="description" content="Vonn ve Tuzak crew'unun 7/24 radyosu. Herkes aynı anda aynı şarkıyı duyar, yeni şarkılar Spotify'dan önce burada çalar." />
     <meta name="theme-color" content="#ffffff" />
+    <!-- Tema: ilk boyamadan önce açık/koyu seçilir (beyaz parlama olmasın). Mantık src/lib/tema.js ile aynı. -->
+    <script>
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem('tuzak-tema'); } catch (e) {}
+        if (t !== 'acik' && t !== 'koyu') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'koyu' : 'acik';
+        document.documentElement.dataset.tema = t;
+        if (t === 'koyu') document.querySelector('meta[name=theme-color]').content = '#0c0c0c';
+      })();
+    </script>
     <link rel="canonical" href="https://tuzakradio.com/" />
     <!-- Paylaşım önizlemesi (WhatsApp, Instagram, X, iMessage). Görsel adresi tam olmalı, yoksa çoğu uygulama göstermez. -->
     <meta property="og:type" content="website" />
