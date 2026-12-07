@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   generateDay, itemsInWindow, nowPlaying, upcomingTracks, gainAt, pickOpener,
-  dayIndexOf, getConfig, bpmRelation, pickSubstitute,
+  dayIndexOf, getConfig, bpmRelation, pickSubstitute, hiddenOnDay,
 } from '../src/lib/schedule.js';
 
 function makePlaylist(extra = {}) {
@@ -246,5 +246,64 @@ test('gece yarısı: aynı şarkı günün sonunda ve ertesi günün başında �
     const mid = ds + d * 86400000;
     const tr = itemsInWindow(pl, mid - 3600000, mid + 3600000).filter((i) => i.kind === 'track').sort((a, b) => a.start - b.start);
     for (let i = 1; i < tr.length; i++) assert.notEqual(tr[i].id, tr[i - 1].id, 'gece yarısında aynı şarkı üst üste');
+  }
+});
+
+// ---- Panelden çıkarılan / gizlenen şarkılar (data/liste-ayar.json) ----
+const gunIdx = (gun) => Date.parse(`${gun}T00:00:00Z`) / 86400000;
+const gunSarkilari = (pl, gun) => new Set(generateDay(pl, gunIdx(gun)).filter((x) => x.kind === 'track').map((x) => x.id));
+
+test('liste ayarı yokken ya da boşken sıra hiç değişmez', () => {
+  const d = gunIdx('2026-12-09');
+  const a = generateDay(makePlaylist(), d).map((x) => x.id + x.start);
+  const b = generateDay(makePlaylist({ listeAyar: { surumler: [] } }), d).map((x) => x.id + x.start);
+  const c = generateDay(makePlaylist({ listeAyar: { surumler: [{ gun: '2026-12-01', cikan: [], gizli: {} }] } }), d).map((x) => x.id + x.start);
+  assert.deepEqual(a, b);
+  assert.deepEqual(a, c);
+});
+
+test('çıkarılan şarkı başladığı günden itibaren çalmaz, öncesi değişmez', () => {
+  const ayar = { surumler: [{ gun: '2026-12-09', cikan: ['t4', 't9'], gizli: {} }] };
+  const pl = makePlaylist({ listeAyar: ayar });
+  const once = generateDay(makePlaylist(), gunIdx('2026-12-08')).map((x) => x.id + x.start);
+  assert.deepEqual(generateDay(pl, gunIdx('2026-12-08')).map((x) => x.id + x.start), once, 'değişiklikten önceki gün aynı kalmalı');
+  for (const g of ['2026-12-09', '2026-12-10', '2026-12-20']) {
+    const s = gunSarkilari(pl, g);
+    assert.ok(!s.has('t4') && !s.has('t9'), `${g}: çıkarılan şarkı çaldı`);
+  }
+  assert.ok(gunSarkilari(pl, '2026-12-08').has('t4') || gunSarkilari(pl, '2026-12-08').has('t9'));
+});
+
+test('gizlenen şarkı bitiş gününe kadar çalmaz, sonra geri gelir; sabit sonraki de atlanır', () => {
+  const ayar = { surumler: [{ gun: '2026-12-09', cikan: [], gizli: { t6: '2026-12-11' } }] };
+  const pl = makePlaylist({ listeAyar: ayar });
+  assert.ok(!gunSarkilari(pl, '2026-12-09').has('t6'));
+  assert.ok(!gunSarkilari(pl, '2026-12-10').has('t6'));
+  const sonra = new Set();
+  for (let g = gunIdx('2026-12-11'); g < gunIdx('2026-12-14'); g++) {
+    for (const x of generateDay(pl, g)) if (x.kind === 'track') sonra.add(x.id);
+  }
+  assert.ok(sonra.has('t6'), 'gizleme bitince geri gelmeli');
+  assert.deepEqual([...hiddenOnDay(ayar, gunIdx('2026-12-10'))], ['t6']);
+  assert.equal(hiddenOnDay(ayar, gunIdx('2026-12-11')).size, 0);
+  assert.equal(hiddenOnDay(ayar, gunIdx('2026-12-08')).size, 0);
+});
+
+test('yeni sürüm eskisinin yerine geçer: geri eklenen şarkı tekrar çalar', () => {
+  const ayar = { surumler: [
+    { gun: '2026-12-09', cikan: ['t4'], gizli: {} },
+    { gun: '2026-12-11', cikan: [], gizli: {} },
+  ] };
+  assert.ok(hiddenOnDay(ayar, gunIdx('2026-12-10')).has('t4'));
+  assert.equal(hiddenOnDay(ayar, gunIdx('2026-12-11')).size, 0);
+});
+
+test('yedek şarkı da çıkarılanlardan seçilmez', () => {
+  const pl = makePlaylist({ listeAyar: { surumler: [{ gun: '2026-12-01', cikan: Array.from({ length: 30 }, (_, i) => `t${i}`), gizli: {} }] } });
+  const t = Date.parse('2026-12-09T15:00:00+03:00');
+  const np = nowPlaying(pl, t);
+  for (let i = 0; i < 5; i++) {
+    const sub = pickSubstitute(pl, np, t, [String(i)]);
+    assert.ok(sub && Number(sub.id.slice(1)) >= 30, `yedek çıkarılan şarkı: ${sub && sub.id}`);
   }
 });

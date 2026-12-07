@@ -71,6 +71,41 @@ export function dayStartOf(dayIndex, cfg) {
   return dayIndex * DAY_MS - cfg.timezoneOffsetMin * 60000;
 }
 
+// ---------- Panelden çıkarılan / gizlenen şarkılar ----------
+// Panel medya sunucusuna data/liste-ayar.json yazar (bkz. worker/src/sarkilar.js):
+//   { surumler: [{ gun: '2026-12-08', cikan: ['id', ...], gizli: { id: '2026-12-15' } }] }
+// Bir gün, o güne kadar başlamış en son sürüme göre hesaplanır. 'cikan' süresiz yayından çıkar,
+// 'gizli' yazan tarihe kadar (o gün geri gelir). Tarihler Türkiye günüdür; gün numarasına çevirmek
+// için UTC gece yarısı yeterli (dayIndexOf da günü Türkiye saatine kaydırıp sayıyor).
+const gunNo = (gun) => Math.floor(Date.parse(`${gun}T00:00:00Z`) / DAY_MS);
+
+export function hiddenOnDay(listeAyar, dayIndex) {
+  let surum = null;
+  let surumGun = -Infinity;
+  for (const v of (listeAyar && listeAyar.surumler) || []) {
+    const g = gunNo(v && v.gun);
+    if (Number.isFinite(g) && g <= dayIndex && g >= surumGun) { surum = v; surumGun = g; }
+  }
+  const out = new Set();
+  if (!surum) return out;
+  for (const id of surum.cikan || []) out.add(id);
+  for (const [id, bitis] of Object.entries(surum.gizli || {})) {
+    const b = gunNo(bitis);
+    if (!Number.isFinite(b) || dayIndex < b) out.add(id);
+  }
+  return out;
+}
+
+// O gün yayına girebilecek şarkılar. Panelden hiçbir şey çıkarılmadıysa listenin kendisi (aynı dizi:
+// sıra hesabı panel yokken nasılsa öyle kalır). Bozuk bir ayar yüzünden havuz boşalmasın diye
+// 2 şarkıdan az kalırsa ayar yok sayılır.
+function dayPool(playlist, dayIndex) {
+  const gizli = hiddenOnDay(playlist.listeAyar, dayIndex);
+  if (!gizli.size) return playlist.tracks;
+  const havuz = playlist.tracks.filter((tr) => !gizli.has(tr.id));
+  return havuz.length >= 2 ? havuz : playlist.tracks;
+}
+
 // İki BPM arasındaki oran: yarı/çift tempo da aynı vuruşa oturur (140 ~ 70).
 export function bpmRelation(bpmA, bpmB) {
   if (!bpmA || !bpmB) return null;
@@ -129,7 +164,7 @@ function songFamily(tr) {
     .replace(/[^\p{L}\p{N}]+/gu, '');
 }
 
-function chooseNextTrack(playlist, cfg, rng, prevTrack, recent, t, premieres, liveRun, sinceLive, counts) {
+function chooseNextTrack(playlist, cfg, rng, prevTrack, recent, t, premieres, liveRun, sinceLive, counts, tracks = playlist.tracks) {
   const byId = playlist._byId;
   const prevFam = prevTrack ? songFamily(prevTrack) : null;
   const baseOk = (tr) => tr && !recent.includes(tr.id) && !isPremiereLocked(tr, t, premieres) &&
@@ -139,14 +174,14 @@ function chooseNextTrack(playlist, cfg, rng, prevTrack, recent, t, premieres, li
 
   // Konser bloğu: canlı kayıttan sonra aynı konserden bir kayıt daha (en fazla liveBlockMax)
   if (prevTrack && prevTrack.live && liveRun < cfg.liveBlockMax) {
-    const same = playlist.tracks.filter((tr) => tr.live && tr.id !== prevTrack.id &&
+    const same = tracks.filter((tr) => tr.live && tr.id !== prevTrack.id &&
       (tr.concert || '') === (prevTrack.concert || '') && baseOk(tr));
     if (same.length) return pick(rng, same);
   }
 
   if (prevTrack) {
     const pinned = playlist.pairs && playlist.pairs[prevTrack.id];
-    if (pinned && byId[pinned] && !isPremiereLocked(byId[pinned], t, premieres) &&
+    if (pinned && byId[pinned] && tracks.includes(byId[pinned]) && !isPremiereLocked(byId[pinned], t, premieres) &&
         !recent.slice(-5).includes(pinned)) {
       return byId[pinned];
     }
@@ -155,7 +190,7 @@ function chooseNextTrack(playlist, cfg, rng, prevTrack, recent, t, premieres, li
   // çalmış şarkı uyumsuz olsa da öne geçer. (Eskiden %80 sadece uyumlulardan seçiliyordu: temposu
   // diğerlerinden farklı şarkılar (Rutin 163, Koş 153 BPM) kimsenin uyum listesine girmediği için
   // neredeyse hiç çalmıyordu.) Uyumsuz geçişte de bas kesme devrede, kulağı tırmalamaz.
-  let pool = playlist.tracks.filter(eligible);
+  let pool = tracks.filter(eligible);
   if (prevTrack && prevTrack.live) {
     const studio = pool.filter((tr) => !tr.live);
     if (studio.length) pool = studio; // blok bittiyse canlıdan stüdyoya dön
@@ -168,10 +203,10 @@ function chooseNextTrack(playlist, cfg, rng, prevTrack, recent, t, premieres, li
     return pool[pool.length - 1];
   }
   if (!pool.length) {
-    pool = playlist.tracks.filter((tr) => !tr.live && !isPremiereLocked(tr, t, premieres) && (!prevTrack || tr.id !== prevTrack.id));
+    pool = tracks.filter((tr) => !tr.live && !isPremiereLocked(tr, t, premieres) && (!prevTrack || tr.id !== prevTrack.id));
   }
-  if (!pool.length) pool = playlist.tracks.filter((tr) => !isPremiereLocked(tr, t, premieres));
-  if (!pool.length) pool = playlist.tracks;
+  if (!pool.length) pool = tracks.filter((tr) => !isPremiereLocked(tr, t, premieres));
+  if (!pool.length) pool = tracks;
   return pick(rng, pool);
 }
 
@@ -292,7 +327,7 @@ export function preparePlaylist(playlist, extraTracks = []) {
   // Prömiyerler her iki listede de güncel olandan gelir.
   playlist._effMs = Date.parse(playlist.effectiveFrom || '');
   if (playlist.previous && Number.isFinite(playlist._effMs)) {
-    playlist._prev = preparePlaylist({ ...playlist.previous, premieres: playlist.premieres }, playlist.tracks);
+    playlist._prev = preparePlaylist({ ...playlist.previous, premieres: playlist.premieres, listeAyar: playlist.listeAyar }, playlist.tracks);
     playlist._prev._root = playlist;
   }
   return playlist;
@@ -310,6 +345,7 @@ export function generateDay(playlist, dayIndex) {
   const dayStart = dayStartOf(dayIndex, cfg);
   const dayEnd = dayStart + DAY_MS;
   const premieres = playlist._premieres;
+  const havuz = dayPool(playlist, dayIndex);
   const items = [];
   const recent = [];
   const counts = new Map(); // bugün kaç kez çaldı (adil dağılım)
@@ -361,7 +397,7 @@ export function generateDay(playlist, dayIndex) {
   };
 
   while (cursor < dayEnd) {
-    let nextTrack = chooseNextTrack(playlist, cfg, rng, prevTrack, recent, cursor, premieres, liveRun, sinceLive, counts);
+    let nextTrack = chooseNextTrack(playlist, cfg, rng, prevTrack, recent, cursor, premieres, liveRun, sinceLive, counts, havuz);
     const inBlock = !!(prevTrack && prevTrack.live && nextTrack.live);
 
     // Jenerik zamanı mı? (canlı kayıttan hemen önce çalmaz: girişte zaten Tuzak Radio yazıyor)
@@ -615,7 +651,7 @@ export function pickSubstitute(playlist, item, t, exclude = []) {
   preparePlaylist(playlist);
   const remaining = (item.end - Math.max(t, item.start)) / 1000;
   const lockedIds = new Set(playlist._premieres.filter((p) => p.atMs > t).map((p) => p.trackId));
-  const ok = playlist.tracks.filter((tr) => tr.audio && !tr.live && tr.id !== item.track.id &&
+  const ok = dayPool(playlist, dayIndexOf(t, getConfig(playlist))).filter((tr) => tr.audio && !tr.live && tr.id !== item.track.id &&
     !exclude.includes(tr.id) && !lockedIds.has(tr.id));
   if (!ok.length) return null;
   const elapsed = Math.max(0, (t - item.start) / 1000);

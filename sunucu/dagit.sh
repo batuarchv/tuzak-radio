@@ -24,6 +24,7 @@ if [ "$NE" = hepsi ] || [ "$NE" = api ]; then
   (cd sunucu && npm ci --silent && npm test)
   node worker/test/premiyer.test.mjs
   node worker/test/push.test.mjs
+  node worker/test/sarkilar.test.mjs
 fi
 
 if [ "$NE" = hepsi ] || [ "$NE" = site ]; then

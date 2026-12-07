@@ -169,6 +169,37 @@ assert.equal(s.n, 0); assert.equal(s.bugunEnCok, 2);
 Date.now = realNow;
 console.log('passkey + admin + sayaç testleri geçti');
 
+// ---- şarkılar: ekle / çıkar / gizle ----
+{
+  const gercekFetch = globalThis.fetch;
+  const pl = { tracks: Array.from({ length: 40 }, (_, i) => ({ id: `s${i}`, title: `Şarkı ${i}`, artist: 'VONN', cover: `covers/s${i}.jpg` })),
+    premieres: [{ trackId: 's39', at: new Date(Date.now() + 864e5).toISOString() }] };
+  globalThis.fetch = async (u) => (String(u).includes('/data/playlist.json') ? Response.json(pl) : new Response('yok', { status: 404 }));
+  let x = await api('/sarkilar', { method: 'GET', cookie });
+  assert.equal(x.status, 200, JSON.stringify(x.data));
+  assert.equal(x.data.sarkilar.length, 40);
+  assert.equal(x.data.sarkilar.find((t) => t.id === 's39').kilitli, true);
+  assert.equal(x.data.bekliyor, false);
+  const sonra = new Date(Date.now() + 7 * 864e5 + 3 * 3600e3).toISOString().slice(0, 10);
+  x = await api('/sarkilar', { method: 'PUT', cookie, body: { cikan: ['s1'], gizli: { s2: sonra } } });
+  assert.equal(x.status, 200, JSON.stringify(x.data));
+  const ayar = JSON.parse(env.MEDYA.m.get('data/liste-ayar.json'));
+  assert.equal(ayar.surumler.length, 1);
+  assert.deepEqual(ayar.surumler[0].cikan, ['s1']);
+  x = await api('/sarkilar', { method: 'GET', cookie });
+  assert.equal(x.data.bekliyor, true);
+  assert.deepEqual(x.data.istenen.cikan, ['s1']);
+  assert.deepEqual(x.data.simdi.cikan, []);
+  assert.equal((await api('/sarkilar', { method: 'PUT', cookie, body: { cikan: ['s39'] } })).status, 400, 'prömiyerli şarkı çıkmaz');
+  // geri al: önceki hâl (boş) yeni değişiklik olarak yazılır → bekleyen sürüm kalkar
+  const g = (await api('/gecmis', { method: 'GET', cookie })).data.gecmis.find((y) => y.dosya === 'data/liste-ayar.json');
+  assert.ok(g && /Şarkılar/.test(g.baslik), JSON.stringify(g));
+  assert.equal((await api('/geri-al', { cookie, body: { key: g.key } })).status, 200);
+  assert.deepEqual(JSON.parse(env.MEDYA.m.get('data/liste-ayar.json')).surumler, []);
+  globalThis.fetch = gercekFetch;
+  console.log('şarkı API testleri geçti');
+}
+
 // ---- şifreyle giriş (panel_sifre.py'nin yazdığı biçimde) ----
 {
   const { createHash, pbkdf2Sync, randomBytes } = await import('node:crypto');

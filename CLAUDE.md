@@ -37,7 +37,7 @@ Caddy + Node). Medya Cloudflare R2'de (`medya.tuzakradio.com`). Alan adı, DNS v
 ## Komutlar
 - Ana site yerelde: `cd web && npm install && npm run dev` (gerçek medyayı medya.tuzakradio.com'dan çeker)
 - Panel yerelde: `cd admin && npm install && npm run dev` (API olmadan sadece arayüz)
-- Testler: `cd sunucu && npm test` · `cd web && npm test` · `node worker/test/admin.test.mjs` · `node worker/test/premiyer.test.mjs` · `node worker/test/push.test.mjs`
+- Testler: `cd sunucu && npm test` · `cd web && npm test` · `node worker/test/admin.test.mjs` · `node worker/test/premiyer.test.mjs` · `node worker/test/push.test.mjs` · `node worker/test/sarkilar.test.mjs`
 - Deploy: `main`'e birleşmek yayınlamaz. Birleşince: `SUNUCU=tuzak bash sunucu/dagit.sh` (test eder, derler, rsync ile gönderir).
   `tuzak` = `~/.ssh/config`'teki takma ad (root@165.232.74.20, anahtar `~/.ssh/tuzak_do`). SSH 22. portta;
   bazı ağlar (okul Wi-Fi'ı) 22'yi kapatıyor, o zaman telefon hotspot'u gerekir.
