@@ -291,9 +291,6 @@ export default function App() {
 
         {testMode && <TestPanel />}
 
-        {/* İlk kez gelen biri burasının ne olduğunu anlasın. Panelden site.json'a "tanitim" yazılırsa o görünür. */}
-        <p className="tanitim">{site.tanitim || 'Vonn ve Tuzak crew\'unun 7/24 radyosu. Herkes aynı anda aynı şarkıyı duyar.'}</p>
-
         <NowPlaying
           np={np}
           t={t}

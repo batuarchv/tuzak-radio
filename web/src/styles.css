@@ -99,9 +99,6 @@ img { -webkit-user-drag: none; }
 .menu nav { display: flex; flex-direction: column; }
 .menu a { font-family: var(--ust); font-stretch: var(--ust-gen); font-weight: 800; font-size: clamp(40px, 13vw, 64px); line-height: 1; padding: 14px 0; border-top: 1px solid var(--cizgi); }
 
-/* ---------- Tanıtım satırı ---------- */
-.tanitim { max-width: 34em; margin: -4px 0 18px; font-size: 14px; line-height: 1.45; color: var(--muted); }
-
 /* ---------- Şu an çalıyor ---------- */
 .now { display: grid; grid-template-columns: 1fr; gap: 22px; padding: 4px 0 56px; }
 .art { position: relative; aspect-ratio: 1 / 1; background: var(--yuzey); overflow: hidden; }
@@ -278,7 +275,6 @@ img { -webkit-user-drag: none; }
   .logo svg { width: 184px; }
   .ust-nav { display: flex; }
   .tema-btn { margin: 0 -12px 0 -4px; }
-  .tanitim { margin: -8px 0 24px; font-size: 15px; }
   .menu-btn, .menu { display: none; }
   .akis { grid-template-columns: 1fr 1fr; gap: 48px; padding: 0 0 96px; }
 
