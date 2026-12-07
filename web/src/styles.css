@@ -1,8 +1,8 @@
 /* =====================================================================
    TUZAK RADIO — beyaz, minimal, premium
    Renkler logodan: siyah ("tuzak"), #cccccb ("radio"), beyaz zemin.
-   Yazı: Owners XWide (başlık) + Nimbus Sans (gövde) — Adobe Fonts kiti yvq5ilh.
-   Tek efekt sıvı cam (oynatıcı); parlama, gradyan, glow yok.
+   Yazı: Archivo — başlıklar dar ve kalın (font-stretch), gövde normal genişlik. Google Fonts.
+   Tek efekt sıvı cam (oynatıcı); parlama, gradyan, glow, 3D yok. Etiketler büyük harf + harf aralığı değil, düz yazı.
    ===================================================================== */
 :root {
   --bg: #ffffff;
@@ -10,8 +10,9 @@
   --gri: #cccccb;                      /* logodaki "radio" */
   --cizgi: #e6e6e4;                    /* ince ayraçlar */
   --muted: rgba(0, 0, 0, 0.48);
-  --ust: 'owners-xwide', 'Arial Black', sans-serif;
-  --govde: 'nimbus-sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --ust: 'Archivo', 'Arial Narrow', 'Arial Black', sans-serif;
+  --ust-gen: 78%;                     /* başlık genişliği: Archivo dar kesim */
+  --govde: 'Archivo', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --pad: 20px;
   --yumusak: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -58,9 +59,8 @@ img { -webkit-user-drag: none; }
 .ust { position: relative; display: flex; align-items: center; gap: 18px; height: calc(76px + env(safe-area-inset-top)); padding-top: env(safe-area-inset-top); }
 .logo { position: relative; z-index: 61; display: block; line-height: 0; }
 .logo svg { display: block; width: 148px; height: auto; }
-.canli { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
-.canli i { width: 6px; height: 6px; border-radius: 50%; background: var(--ink); animation: nabiz 2.4s ease-in-out infinite; }
-@keyframes nabiz { 50% { opacity: 0.25; } }
+.canli { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 600; }
+.canli i { width: 7px; height: 7px; border-radius: 50%; background: #e0241b; }
 .ust-nav { display: none; margin-left: auto; gap: 36px; }
 .ust-nav a { font-size: 14px; font-weight: 700; letter-spacing: 0.02em; transition: opacity 0.2s; }
 @media (hover: hover) { .ust-nav a:hover { opacity: 0.45; } }
@@ -75,8 +75,7 @@ img { -webkit-user-drag: none; }
 .menu { position: fixed; inset: 0; z-index: 60; background: var(--bg); display: flex; flex-direction: column; justify-content: flex-end; padding: 0 var(--pad) calc(40px + env(safe-area-inset-bottom)); opacity: 0; visibility: hidden; transition: opacity 0.35s ease, visibility 0s linear 0.35s; }
 .menu.acik { opacity: 1; visibility: visible; transition: opacity 0.35s ease; }
 .menu nav { display: flex; flex-direction: column; }
-.menu a { font-family: var(--ust); font-weight: 800; font-size: clamp(34px, 11vw, 56px); line-height: 1; letter-spacing: -0.01em; padding: 14px 0; border-top: 1px solid var(--cizgi); opacity: 0; transform: translateY(14px); transition: opacity 0.5s var(--yumusak), transform 0.6s var(--yumusak); transition-delay: calc(var(--i) * 50ms + 60ms); }
-.menu.acik a { opacity: 1; transform: none; }
+.menu a { font-family: var(--ust); font-stretch: var(--ust-gen); font-weight: 800; font-size: clamp(40px, 13vw, 64px); line-height: 1; padding: 14px 0; border-top: 1px solid var(--cizgi); }
 
 /* ---------- Tanıtım satırı ---------- */
 .tanitim { max-width: 34em; margin: -4px 0 18px; font-size: 14px; line-height: 1.45; color: var(--muted); }
@@ -95,7 +94,7 @@ img { -webkit-user-drag: none; }
 
 /* Kapak üstündeki küçük etiketler */
 .badge, .konser { position: absolute; left: 12px; top: 12px; z-index: 4; padding: 7px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.82); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: var(--ink); font-size: 12px; font-weight: 700; letter-spacing: 0.01em; line-height: 1; }
-.konser { font-family: var(--ust); font-weight: 800; font-size: 13px; }
+.konser { font-family: var(--ust); font-stretch: var(--ust-gen); font-weight: 800; font-size: 13px; }
 .pip-btn { position: absolute; right: 12px; top: 12px; z-index: 4; width: 38px; height: 38px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.82); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: var(--ink); display: flex; align-items: center; justify-content: center; }
 
 /* Cam oynatıcı: kapağın altında yüzer */
@@ -120,7 +119,7 @@ img { -webkit-user-drag: none; }
 .ses input[type=range]::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: var(--ink); border: 0; cursor: pointer; }
 
 .info { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
-.title { width: 100%; margin: 0; font-family: var(--ust); font-weight: 800; font-size: clamp(30px, 8.6vw, 46px); line-height: 1.02; letter-spacing: -0.01em; overflow-wrap: normal; word-break: keep-all; }
+.title { width: 100%; margin: 0; font-family: var(--ust); font-stretch: var(--ust-gen); font-weight: 800; font-size: clamp(38px, 11.5vw, 62px); line-height: 0.98; letter-spacing: -0.005em; overflow-wrap: normal; word-break: keep-all; }
 .title .w { white-space: nowrap; }
 .artist { margin-top: 10px; font-size: 17px; }
 .meta { margin-top: 6px; font-size: 13px; color: var(--muted); }
@@ -139,20 +138,20 @@ img { -webkit-user-drag: none; }
 .dok-kapak { flex: none; width: 48px; height: 48px; border-radius: 50%; object-fit: cover; background: #eee; }
 .dok-yazi { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
 .dok-yazi strong, .dok-yazi span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.dok-yazi strong { font-family: var(--ust); font-weight: 800; font-size: 13px; letter-spacing: 0; }
+.dok-yazi strong { font-family: var(--ust); font-stretch: var(--ust-gen); font-weight: 800; font-size: 13px; letter-spacing: 0; }
 .dok-yazi span { font-size: 12px; color: rgba(0, 0, 0, 0.6); }
 
 /* ---------- Prömiyer ---------- */
 .premiere { display: grid; gap: 24px; padding: 40px 0; border-top: 1px solid var(--cizgi); }
-.premiere .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
-.premiere h2 { margin: 14px 0 12px; font-family: var(--ust); font-weight: 800; font-size: clamp(24px, 6vw, 44px); line-height: 1.05; letter-spacing: -0.01em; max-width: 16em; }
+.premiere .eyebrow { font-size: 15px; font-weight: 700; }
+.premiere h2 { margin: 14px 0 12px; font-family: var(--ust); font-stretch: var(--ust-gen); font-weight: 800; font-size: clamp(24px, 6vw, 44px); line-height: 1.05; letter-spacing: -0.01em; max-width: 16em; }
 .premiere p { margin: 0; font-size: 14px; color: var(--muted); }
 .premiere .spotify-btn { margin-top: 0; justify-self: start; }
 .countdown { display: flex; }
 .cd-box { padding: 0 18px; border-left: 1px solid var(--cizgi); }
 .cd-box:first-child { padding-left: 0; border-left: 0; }
-.cd-v { font-family: var(--ust); font-weight: 800; font-size: clamp(30px, 8vw, 56px); line-height: 1; font-variant-numeric: tabular-nums; }
-.cd-l { margin-top: 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: var(--muted); }
+.cd-v { font-family: var(--ust); font-stretch: var(--ust-gen); font-weight: 800; font-size: clamp(30px, 8vw, 56px); line-height: 1; font-variant-numeric: tabular-nums; }
+.cd-l { margin-top: 6px; font-size: 13px; color: var(--muted); }
 
 /* ---------- Yeni sürüm şeridi ---------- */
 .surum-serit { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; padding: 8px 8px 8px 18px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 14px; }
@@ -196,17 +195,16 @@ img { -webkit-user-drag: none; }
 .kisi-linkler a { width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; color: var(--muted); transition: color 0.2s, background 0.2s; }
 @media (hover: hover) { .kisi-linkler a:hover { color: var(--ink); background: #f1f1f0; } }
 
-/* ---------- En alt: tam ekran 3D logo ---------- */
-.son { position: relative; height: 100vh; height: 100svh; min-height: 480px; overflow: hidden; }
-.son-tuval { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1.4s ease; }
-.son.hazir .son-tuval { opacity: 1; }
-.foot { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 var(--pad) calc(100px + env(safe-area-inset-bottom)); font-size: 12px; font-weight: 700; color: var(--muted); }
-.foot a { color: var(--ink); }
+/* ---------- Alt bilgi ---------- */
+.foot { max-width: 1320px; margin: 0 auto; padding: 56px var(--pad) calc(110px + env(safe-area-inset-bottom)); border-top: 1px solid var(--cizgi); }
+.foot-laf { margin: 0 0 28px; font-family: var(--ust); font-stretch: var(--ust-gen); font-weight: 800; font-size: clamp(32px, 9vw, 72px); line-height: 1; max-width: 12em; }
+.foot-alt { display: flex; gap: 20px; font-size: 14px; color: var(--muted); }
+.foot-alt a { color: var(--ink); font-weight: 600; }
 
 /* ---------- Alttan açılan pencereler ---------- */
 .sheet-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.35); display: flex; align-items: flex-end; justify-content: center; z-index: 70; }
 .sheet { width: 100%; max-width: 480px; background: #fff; border-radius: 22px 22px 0 0; padding: 26px var(--pad) calc(24px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 14px; }
-.sheet h3 { margin: 0; font-family: var(--ust); font-weight: 800; font-size: 22px; }
+.sheet h3 { margin: 0; font-family: var(--ust); font-stretch: var(--ust-gen); font-weight: 800; font-size: 22px; }
 .sheet ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.4; }
 .sheet svg { vertical-align: -3px; }
 .sheet p { margin: 0; font-size: 14px; color: var(--muted); }
@@ -247,7 +245,7 @@ img { -webkit-user-drag: none; }
 /* ---------- Bakım ---------- */
 .bakim { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 32px; text-align: center; }
 .bakim .logo svg { width: 200px; }
-.bakim-baslik { margin-top: 24px; font-family: var(--ust); font-weight: 800; font-size: clamp(30px, 9vw, 56px); line-height: 1; }
+.bakim-baslik { margin-top: 24px; font-family: var(--ust); font-stretch: var(--ust-gen); font-weight: 800; font-size: clamp(30px, 9vw, 56px); line-height: 1; }
 .bakim p { max-width: 380px; margin: 0; font-size: 16px; }
 .bakim small { color: var(--muted); }
 
@@ -267,7 +265,7 @@ img { -webkit-user-drag: none; }
   .play { width: 52px; height: 52px; }
   .ses { display: flex; }
   .info { padding-bottom: 6px; }
-  .title { font-size: clamp(40px, 4.4vw, 76px); }
+  .title { font-size: clamp(52px, 5.8vw, 104px); }
   .artist { margin-top: 16px; font-size: 20px; }
   .meta { font-size: 14px; }
 
@@ -281,10 +279,14 @@ img { -webkit-user-drag: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fade-in, .li-half, .li-logo, .durum-yazi.net-bad::before, .canli i { animation: none; }
+  .fade-in, .li-half, .li-logo, .durum-yazi.net-bad::before { animation: none; }
   .li-logo { opacity: 1; }
-  .clip-wrap, .fill, .dok-yer, .menu, .menu a, .son-tuval { transition: none; }
+  .clip-wrap, .fill, .dok-yer, .menu { transition: none; }
 }
+
+/* ---------- Bölüm başlıkları: büyük harf + harf aralığı yerine dar, kalın başlık ---------- */
+.bolum { margin: 0 0 16px; font-family: var(--ust); font-stretch: var(--ust-gen); font-size: 28px; font-weight: 800; line-height: 1; letter-spacing: 0; text-transform: none; }
+.kisi-ad { font-stretch: var(--ust-gen); }
 
 /* ---------- Beta test paneli (?test) — tasarımın dışında, olduğu gibi ---------- */
 .testpanel-btn, .testpanel { position: fixed; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 90;

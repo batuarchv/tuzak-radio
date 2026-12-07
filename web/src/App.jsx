@@ -9,7 +9,6 @@ import Premiere from './components/Premiere.jsx';
 import Tuzak from './components/Tuzak.jsx';
 import Akis from './components/Akis.jsx';
 import Ust from './components/Ust.jsx';
-import Logo3D from './components/Logo3D.jsx';
 import InstallPrompt from './components/InstallPrompt.jsx';
 import TestPanel from './components/TestPanel.jsx';
 import Logo from './components/Logo.jsx';
@@ -304,13 +303,13 @@ export default function App() {
         <Tuzak kisiler={site.crew || []} sanatci={np && !jingleOn ? np.track.artist : ''} />
       </div>
 
-      <Logo3D>
-        <footer className="foot">
+      <footer className="foot">
+        {site.footerLine && <p className="foot-laf">{site.footerLine}</p>}
+        <div className="foot-alt">
           <span>© Tuzak Radio</span>
           {site.instagram && <a href={site.instagram} target="_blank" rel="noreferrer">Instagram</a>}
-          <span>7/24 canlı</span>
-        </footer>
-      </Logo3D>
+        </div>
+      </footer>
     </div>
   );
 }
