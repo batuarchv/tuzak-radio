@@ -7,6 +7,7 @@ import { RadioEngine } from './lib/engine.js';
 import NowPlaying from './components/NowPlaying.jsx';
 import Premiere from './components/Premiere.jsx';
 import Tuzak from './components/Tuzak.jsx';
+import Akis from './components/Akis.jsx';
 import Ust from './components/Ust.jsx';
 import Logo3D from './components/Logo3D.jsx';
 import InstallPrompt from './components/InstallPrompt.jsx';
@@ -251,6 +252,7 @@ export default function App() {
 
   const linkler = [
     { href: '#yayin', ad: 'Yayın' },
+    { href: '#akis', ad: 'Akış' },
     ...(prem ? [{ href: '#premiyer', ad: 'Prömiyer' }] : []),
     { href: '#tuzak', ad: 'Tuzak' },
   ];
@@ -289,6 +291,8 @@ export default function App() {
           onSes={sesDegis}
           premiere={prem}
         />
+
+        <Akis playlist={playlist} np={np} t={t} />
 
         <InstallPrompt />
 
