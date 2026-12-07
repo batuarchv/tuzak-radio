@@ -8,8 +8,7 @@
     "demo": "vite --host --mode demo",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node --test test/*.test.mjs",
-    "deploy": "vite build && npx wrangler pages deploy dist --project-name tuzak-radyo"
+    "test": "node --test test/*.test.mjs"
   },
   "dependencies": {
     "hls.js": "^1.5.0",

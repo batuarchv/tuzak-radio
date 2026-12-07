@@ -5,8 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host",
-    "build": "vite build",
-    "deploy": "vite build && npx wrangler pages deploy dist --project-name tuzak-admin"
+    "build": "vite build"
   },
   "dependencies": {
     "react": "^18.3.1",
