@@ -1,13 +1,13 @@
 // Paylaşım kartı: çalan şarkının Instagram'a hazır görselini telefonda çizer (sunucu yok).
-// Sitenin yeni dili: beyaz zemin, siyah, Owners XWide başlık + Nimbus Sans gövde, kapak üstünde sıvı cam oynatıcı.
+// Sitenin yeni dili: beyaz zemin, siyah, Archivo (başlık kalın, gövde normal), kapak üstünde sıvı cam oynatıcı.
 // Biçimler: hikâye 1080×1920 (9:16), gönderi 1080×1440 (3:4, Instagram'ın dikey gönderisi).
 
 const INK = '#000000';
 const BG = '#ffffff';
 const CIZGI = '#e6e6e4';
 const SOLUK = 'rgba(0,0,0,0.48)';
-const UST = '"owners-xwide", "Arial Black", sans-serif';
-const GOVDE = '"nimbus-sans", "Helvetica Neue", Helvetica, Arial, sans-serif';
+const UST = 'Archivo, "Arial Black", sans-serif';
+const GOVDE = 'Archivo, "Helvetica Neue", Helvetica, Arial, sans-serif';
 
 export const BICIMLER = {
   hikaye: { w: 1080, h: 1920, ad: 'Hikâye' },

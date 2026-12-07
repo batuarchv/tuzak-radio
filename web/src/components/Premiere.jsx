@@ -11,10 +11,10 @@ function when(iso) {
 export default function Premiere({ prem }) {
   const s = Math.floor(prem.msLeft / 1000);
   const parts = [
-    { v: Math.floor(s / 86400), l: 'GÜN' },
-    { v: Math.floor((s % 86400) / 3600), l: 'SAAT' },
-    { v: Math.floor((s % 3600) / 60), l: 'DAKİKA' },
-    { v: s % 60, l: 'SANİYE' },
+    { v: Math.floor(s / 86400), l: 'gün' },
+    { v: Math.floor((s % 86400) / 3600), l: 'saat' },
+    { v: Math.floor((s % 3600) / 60), l: 'dakika' },
+    { v: s % 60, l: 'saniye' },
   ];
   const title = prem.track ? prem.track.title : 'Yeni şarkı';
   const artist = prem.track ? prem.track.artist : '';
