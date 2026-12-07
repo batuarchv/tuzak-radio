@@ -67,6 +67,23 @@ async function loadSite() {
   return loadJson('/data/site.json');
 }
 
+// Panelden çıkarılan / gizlenen şarkılar (bkz. schedule.js → hiddenOnDay). Değişiklikler gece yarısı
+// başladığı için dosya o zamana kadar herkese ulaşır. Okunamazsa son bilinen hâl kullanılır: herkes
+// aynı havuzu hesaplasın diye.
+async function loadListeAyar() {
+  try {
+    const res = await fetch(`${MEDIA_BASE}data/liste-ayar.json`, { cache: 'no-store' });
+    if (res.ok || res.status === 404) {
+      const d = res.ok ? await res.json() : { surumler: [] };
+      if (d && Array.isArray(d.surumler)) {
+        try { localStorage.setItem('tuzak-liste-ayar', JSON.stringify(d)); } catch { /* depolama yok */ }
+        return d;
+      }
+    }
+  } catch { /* son bilinen */ }
+  try { return JSON.parse(localStorage.getItem('tuzak-liste-ayar')) || null; } catch { return null; }
+}
+
 async function loadDurum() {
   try {
     const res = await fetch(`${MEDIA_BASE}durum.json`, { cache: 'no-store' });
@@ -102,13 +119,14 @@ export default function App() {
     (async () => {
       try {
         // Crew vs. panelden düzenlenir (medya sunucusunda); yoksa sitenin içindeki ilk sürüm
-        const [pl, st] = await Promise.all([
+        const [pl, st, ayar] = await Promise.all([
           loadJson(PLAYLIST_URL),
           loadSite(),
+          loadListeAyar(),
         ]);
         await syncClock(API_BASE);
-        versionRef.current = pl.updated || pl.version;
-        setPlaylist(preparePlaylist(pl));
+        versionRef.current = `${pl.updated || pl.version}|${JSON.stringify(ayar)}`;
+        setPlaylist(preparePlaylist({ ...pl, listeAyar: ayar }));
         setSite(st);
       } catch (e) {
         setError(e.message);
@@ -116,17 +134,17 @@ export default function App() {
     })();
   }, []);
 
-  // Liste güncellendiyse 5 dakikada bir yenile, saati de tazele
+  // Liste ya da panelden şarkı ayarı değiştiyse 5 dakikada bir yenile, saati de tazele
   useEffect(() => {
     if (!playlist) return;
     let clockTicks = 0;
     const id = setInterval(async () => {
       try {
-        const pl = await loadJson(PLAYLIST_URL);
-        const v = pl.updated || pl.version;
+        const [pl, ayar] = await Promise.all([loadJson(PLAYLIST_URL), loadListeAyar()]);
+        const v = `${pl.updated || pl.version}|${JSON.stringify(ayar)}`;
         if (v !== versionRef.current) {
           versionRef.current = v;
-          const prepared = preparePlaylist(pl);
+          const prepared = preparePlaylist({ ...pl, listeAyar: ayar });
           setPlaylist(prepared);
           engine.current && engine.current.setPlaylist(prepared);
         }

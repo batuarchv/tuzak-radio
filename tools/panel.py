@@ -103,6 +103,10 @@ def main():
         if not 1 <= n <= len(liste):
             sys.exit("Numara ver: python tools/panel.py gecmis → sonra geri-al <numara>")
         g = json.loads(s3.get_object(Bucket=gizli, Key=liste[n - 1]["key"])["Body"].read())
+        if g["dosya"] not in DOSYALAR:
+            # Şarkı ayarı (data/liste-ayar.json) olduğu gibi geri yazılırsa başlamış bir sürüm silinir ve
+            # o an çalan şarkı herkeste değişir. Panel bunu gece yarısına erteleyerek geri alır.
+            sys.exit("Bunu panelden geri al: Yönetim → Son değişiklikler → Geri al")
         yaz(s3, medya, gizli, g["dosya"], g["onceki"], f"{DOSYALAR.get(g['dosya'])} geri alındı (bilgisayar)")
         print(f"✓ Geri alındı: {liste[n - 1].get('ozet')}  (sitede ~1 dk içinde)")
     elif komut == "acil":

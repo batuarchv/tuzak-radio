@@ -4,7 +4,7 @@ export default function Logo({ className, parca, title = 'Tuzak Radio' }) {
   const tuzak = parca !== 'radio';
   const radio = parca !== 'tuzak';
   return (
-    <svg className={className} viewBox="0 0 1079.27 185.71" role="img" aria-label={title} xmlns="http://www.w3.org/2000/svg">
+    <svg className={className} viewBox="0 0 1079.27 185.71" role="img" aria-label={title} fill="currentColor" xmlns="http://www.w3.org/2000/svg">
       {tuzak && (
         <g className="logo-tuzak">
           <path d="M28.35,19.23l-6.83,39.52S1.16,56.76,0,86.9l15.74-.04-10.4,57.8s-8.74,30.97,19.64,38.65c0,0,28.17,7.25,48.99-7.42l-3.93-25.99s-24.06,6.51-19.59-11.99l9.56-50.75,22.36-.04,5.1-28.38-21.71.05,7.44-39.62-44.85.09v-.03Z" />

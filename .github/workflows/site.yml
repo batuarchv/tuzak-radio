@@ -1,0 +1,79 @@
+# Site ve panel: her PR'da test + derleme; main'e birleşince tuzakradio.com ve admin.tuzakradio.com'a dağıtır.
+# API (worker/, sunucu/) burada DAĞITILMAZ: o hâlâ elle, `SUNUCU=tuzak bash sunucu/dagit.sh api`.
+#
+# Sunucuya root olarak değil, "dagitici" kullanıcısıyla girer. O kullanıcının anahtarı sunucuda rrsync'e
+# kilitli: sadece /srv/tuzak altına dosya yazabilir (komut çalıştıramaz, dosya okuyamaz), dosya izinleri
+# de sadece site/ ve admin/'e yazmasına izin verir. Kurulum: sunucu/kurulum/dagitici-kur.sh
+#
+# Gereken repo secret'ları:
+#   DAGITIM_SSH_ANAHTARI  dagitici'nin özel anahtarı (ed25519)
+#   DAGITIM_KNOWN_HOSTS   sunucunun host anahtarı satırı (dagitici-kur.sh sonunda yazdırır)
+name: Site ve panel
+
+on:
+  pull_request:
+    paths: ['web/**', 'admin/**', '.github/workflows/site.yml']
+  push:
+    branches: [main]
+    paths: ['web/**', 'admin/**', '.github/workflows/site.yml']
+  workflow_dispatch: # Actions sekmesinden "Run workflow" ile elle yeniden dağıtmak için (main seçili olmalı)
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.ref }}
+  # PR'da eskisini iptal et; main'de yarım kalmış dağıtım olmasın, sıraya girsin
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Site testleri (yayın planı)
+        working-directory: web
+        run: npm ci && npm test
+      - name: Site derleniyor
+        working-directory: web
+        run: npm run build
+      - name: Panel derleniyor
+        working-directory: admin
+        run: npm ci && npm run build
+
+      - name: Sunucuya gönder
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          ANAHTAR: ${{ secrets.DAGITIM_SSH_ANAHTARI }}
+          KNOWN_HOSTS: ${{ secrets.DAGITIM_KNOWN_HOSTS }}
+          HEDEF: dagitici@165.232.74.20
+        run: |
+          set -euo pipefail
+          if [ -z "$ANAHTAR" ] || [ -z "$KNOWN_HOSTS" ]; then
+            echo "::error::DAGITIM_SSH_ANAHTARI / DAGITIM_KNOWN_HOSTS secret'ı yok (bkz. sunucu/README.md → Otomatik dağıtım)"
+            exit 1
+          fi
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$ANAHTAR" > ~/.ssh/dagitim && chmod 600 ~/.ssh/dagitim
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          export RSYNC_RSH="ssh -i $HOME/.ssh/dagitim -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=20"
+          # Caddy okuyabilsin diye izinler sabit; sahibi dagitici kalır.
+          R="rsync -rtz --chmod=D755,F644"
+          # dagit.sh ile aynı sıra: önce yeni dosyalar, en son index.html (yarım güncellemede eski sayfa bozulmasın)
+          $R --exclude index.html web/dist/ "$HEDEF:site/"
+          $R web/dist/index.html "$HEDEF:site/"
+          $R --exclude index.html admin/dist/ "$HEDEF:admin/"
+          $R admin/dist/index.html "$HEDEF:admin/"
+          rm -f ~/.ssh/dagitim
+
+      - name: Canlı kontrol
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          sleep 3
+          curl -fsS -o /dev/null https://tuzakradio.com/ && echo "tuzakradio.com açılıyor"
+          curl -fsS -o /dev/null https://admin.tuzakradio.com/ && echo "admin.tuzakradio.com açılıyor"

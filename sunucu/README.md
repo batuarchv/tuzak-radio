@@ -63,10 +63,27 @@ Worker ve Pages projeleri bir hafta silinmeden bekler; aynı R2 kovalarını kul
 Taşımadan sonra yeni abone olanlar sadece sunucuda olur.
 
 ## Günlük işler
-- Güncelleme: `main`'e birleşen değişikliği gönder: `SUNUCU=root@IP bash sunucu/dagit.sh`
-  (ileride GitHub Actions'a bağlanabilir; sunucunun SSH anahtarı repo secret'ı olarak eklenir).
+- Site ve panel: `main`'e birleşince GitHub Actions kendisi gönderir (`.github/workflows/site.yml`, aşağıya bak).
+  Elle göndermek gerekirse: `SUNUCU=tuzak bash sunucu/dagit.sh site`.
+- API: hâlâ elle: `SUNUCU=tuzak bash sunucu/dagit.sh api` (otomatik değil, bilerek).
 - Kayıtlar: `journalctl -u tuzak-api -f`
 - Yeniden başlat: `systemctl restart tuzak-api`
 - Yedek: DigitalOcean → Droplet → Backups (haftalık). Asıl veri R2'de; sunucuda sadece aboneler ve
   günün zirvesi var (`/var/lib/tuzak`).
 - `tools/` (şarkı yükleme, panel kodu) aynen çalışır: hepsi R2'ye yazar, sunucuyla işi yok.
+
+## Otomatik dağıtım (site + panel)
+GitHub Actions sunucuya root olarak girmez. Ayrı bir `dagitici` kullanıcısı var; anahtarı `rrsync -wo /srv/tuzak`'a
+kilitli (sadece dosya yazar, komut çalıştıramaz, okuyamaz) ve dosya izinleri sadece `site/` ve `admin/`'e yazmasına
+izin verir. Root anahtarı GitHub'a hiç gitmez.
+
+Bir kere kurmak (kendi bilgisayarından, 22. portun açık olduğu bir ağda):
+1. `ssh-keygen -t ed25519 -N "" -C github-actions -f ~/.ssh/tuzak_gha`
+2. `ssh tuzak "bash -s -- '$(cat ~/.ssh/tuzak_gha.pub)'" < sunucu/kurulum/dagitici-kur.sh`
+   (sonunda `DAGITIM_KNOWN_HOSTS` satırını yazdırır)
+3. GitHub → repo → Settings → Secrets and variables → Actions:
+   `DAGITIM_SSH_ANAHTARI` = `~/.ssh/tuzak_gha` dosyasının tamamı, `DAGITIM_KNOWN_HOSTS` = 2. adımdaki satır.
+   (`gh secret set DAGITIM_SSH_ANAHTARI < ~/.ssh/tuzak_gha` da olur.)
+4. Actions → "Site ve panel" → Run workflow (main) ile dene.
+
+Anahtarı iptal etmek: `ssh tuzak 'rm /home/dagitici/.ssh/authorized_keys'` ve secret'ı sil.

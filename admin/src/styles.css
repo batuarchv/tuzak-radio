@@ -81,3 +81,18 @@ code { background: var(--kart); padding: 1px 6px; font-size: 13px; }
 .rozet.gri { background: var(--cizgi); color: var(--yazi); }
 .kilit-serit { margin-bottom: 12px; }
 .link.cikis { display: block; margin: 16px auto 0; }
+
+.sarkilar { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.sarki { border-top: 1px solid var(--cizgi); padding: 10px 0; display: flex; flex-direction: column; gap: 8px; }
+.sarki:first-child { border-top: none; padding-top: 0; }
+.sarki-ust { display: flex; align-items: center; gap: 10px; }
+.sarki-ust img, .kapak-yok { flex: 0 0 40px; width: 40px; height: 40px; object-fit: cover; background: var(--cizgi); }
+.sarki-ad { flex: 1; min-width: 0; font-size: 14px; }
+.sarki-ad b, .sarki-ad .kucuk { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sarki-ad .kucuk { font-size: 13px; }
+.sarki.cikti .sarki-ad, .sarki.gizli .sarki-ad, .sarki.cikti img, .sarki.gizli img { opacity: .55; }
+.sarki-dugme { display: flex; gap: 6px; }
+.mini.ekle { border-color: var(--yesil); color: var(--yesil); }
+.gizle-tarih { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.gizle-tarih .giris { width: auto; flex: 1; min-width: 150px; padding: 8px; }
+.bolum { font-size: 15px; }
