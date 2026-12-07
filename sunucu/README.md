@@ -79,7 +79,7 @@ izin verir. Root anahtarı GitHub'a hiç gitmez.
 
 Bir kere kurmak (kendi bilgisayarından, 22. portun açık olduğu bir ağda):
 1. `ssh-keygen -t ed25519 -N "" -C github-actions -f ~/.ssh/tuzak_gha`
-2. `ssh tuzak 'bash -s' -- "$(cat ~/.ssh/tuzak_gha.pub)" < sunucu/kurulum/dagitici-kur.sh`
+2. `ssh tuzak "bash -s -- '$(cat ~/.ssh/tuzak_gha.pub)'" < sunucu/kurulum/dagitici-kur.sh`
    (sonunda `DAGITIM_KNOWN_HOSTS` satırını yazdırır)
 3. GitHub → repo → Settings → Secrets and variables → Actions:
    `DAGITIM_SSH_ANAHTARI` = `~/.ssh/tuzak_gha` dosyasının tamamı, `DAGITIM_KNOWN_HOSTS` = 2. adımdaki satır.

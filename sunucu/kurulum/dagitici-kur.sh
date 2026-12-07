@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # GitHub Actions'ın siteyi ve paneli gönderebilmesi için kısıtlı "dagitici" kullanıcısını kurar (root olarak, bir kere).
 # Tekrar çalıştırmak zararsız; yeni anahtar verirsen eskisinin yerine geçer.
-#   ssh tuzak 'bash -s' -- "$(cat ~/.ssh/tuzak_gha.pub)" < sunucu/kurulum/dagitici-kur.sh
+#   ssh tuzak "bash -s -- '$(cat ~/.ssh/tuzak_gha.pub)'" < sunucu/kurulum/dagitici-kur.sh
+#   (anahtar tek tırnak içinde: ssh komutu uzak kabukta yeniden böler)
 #
 # Bu anahtarla girilince:
 #   - kabuk yok, komut yok, port yönlendirme yok (authorized_keys'te restrict + rrsync)
