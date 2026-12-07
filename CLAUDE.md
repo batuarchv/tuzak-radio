@@ -11,6 +11,8 @@ sunucu yayın yapmaz, her telefon şarkıyı CDN'den indirip ortak bir yayın pl
 - `admin/` — yönetim paneli PWA (admin.tuzakradio.com, Pages projesi `tuzak-admin`). Passkey + şifre girişi.
 - `worker/` — Cloudflare Worker (`tuzakradio.com/api/*`, `admin.tuzakradio.com/api/*`):
   saat, dinleyici sayacı (Durable Object), prömiyer açma (cron), admin API, passkey doğrulama.
+- `sunucu/` — DigitalOcean sunucusu (Frankfurt): `worker/src`'yi DEĞİŞTİRMEDEN Node'da çalıştıran adaptör
+  (R2 → S3 API, Durable Objects → SQLite, cron → zamanlayıcı) + Caddy/systemd kurulumu. Medya R2'de kalır. Bkz. `sunucu/README.md`.
 - `tools/` — Python araçları (şarkı hazırlama, klip, liste, R2 yükleme, bakım, panel kodları). Sadece Mert çalıştırır.
 - `veri/` — şarkı/jenerik tabloları (CSV, `;` ayraçlı), ayarlar.
 
@@ -30,5 +32,5 @@ sunucu yayın yapmaz, her telefon şarkıyı CDN'den indirip ortak bir yayın pl
 ## Komutlar
 - Ana site yerelde: `cd web && npm install && npm run dev` (gerçek medyayı medya.tuzakradio.com'dan çeker)
 - Panel yerelde: `cd admin && npm install && npm run dev` (API olmadan sadece arayüz)
-- Testler: `cd web && npm test` · `node worker/test/admin.test.mjs` · `node worker/test/premiyer.test.mjs` · `node worker/test/push.test.mjs`
+- Testler: `cd sunucu && npm test` · `cd web && npm test` · `node worker/test/admin.test.mjs` · `node worker/test/premiyer.test.mjs` · `node worker/test/push.test.mjs`
 - Deploy: `main`'e birleşince Cloudflare Pages otomatik yayınlar. Worker: `cd worker && npx wrangler deploy` (sadece Mert).

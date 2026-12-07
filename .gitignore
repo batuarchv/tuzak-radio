@@ -24,3 +24,6 @@ __pycache__/
 *.tmp
 web/public/media
 web/public/data/playlist.demo.json
+
+# Sunucu (DigitalOcean): yerel kalıcı veri
+sunucu/veri/

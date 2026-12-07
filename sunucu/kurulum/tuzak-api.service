@@ -1,0 +1,28 @@
+# Tuzak Radio API (Worker kodu, Node'da). Yeri: /etc/systemd/system/tuzak-api.service
+[Unit]
+Description=Tuzak Radio API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=tuzak
+Group=tuzak
+WorkingDirectory=/srv/tuzak/kod/sunucu
+ExecStart=/usr/bin/node --disable-warning=ExperimentalWarning src/sunucu.js
+Environment=NODE_ENV=production
+Environment=TUZAK_ENV=/etc/tuzak/api.env
+Environment=TUZAK_VERI=/var/lib/tuzak
+Restart=always
+RestartSec=2
+# 1 GB RAM'li sunucu: API 256 MB'ı geçerse yeniden başlasın (normalde ~100 MB)
+MemoryMax=256M
+
+# Sertleştirme: sadece kendi veri klasörüne yazabilir
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/tuzak
+
+[Install]
+WantedBy=multi-user.target
