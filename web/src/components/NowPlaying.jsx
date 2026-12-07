@@ -214,10 +214,12 @@ function Dok({ gorunur, tr, cover, playing, opening, onTogglePlay }) {
 }
 
 // Kapağın alt şeridi koyu mu? Cam oynatıcı ona göre açık ya da koyu olur (yazılar okunsun diye).
+// Bilinmiyorsa (kapak yok, yüklenmedi, CORS) null: cam sayfa temasına uyar (CSS'te .belirsiz).
 function useKoyuAlt(src) {
-  const [koyu, setKoyu] = useState(false);
+  const [koyu, setKoyu] = useState(null);
   useEffect(() => {
-    if (!src) { setKoyu(false); return undefined; }
+    setKoyu(null);
+    if (!src) return undefined;
     let iptal = false;
     const img = new Image();
     img.crossOrigin = 'anonymous';
@@ -231,7 +233,7 @@ function useKoyuAlt(src) {
         let l = 0;
         for (let i = 0; i < d.length; i += 4) l += 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2];
         if (!iptal) setKoyu(l / (d.length / 4) < 128);
-      } catch { /* CORS yoksa açık cam kalır */ }
+      } catch { /* CORS yoksa bilinmiyor kalır */ }
     };
     img.src = src;
     return () => { iptal = true; };
@@ -254,7 +256,8 @@ export default function NowPlaying({
   const tr = np ? np.track : null;
   useTitleFx(titleRef, tr ? tr.title : '');
   const cover = tr ? resolveMedia(MEDIA_BASE, tr.cover) : null;
-  const koyu = useKoyuAlt(cover) || (klip && clipReady);
+  const koyuAlt = useKoyuAlt(cover);
+  const koyu = koyuAlt || (klip && clipReady);
   const isPremiere = premiere && premiere.phase !== 'countdown' && np && np.premiere;
   const showSpotify = np && np.premiere && np.premiere.spotifyUrl && t >= Date.parse(np.premiere.at) + 10 * 60000;
 
@@ -298,7 +301,7 @@ export default function NowPlaying({
         <LiveIntro item={np} t={t} />
 
         {/* Sıvı cam oynatıcı: kapağın üstünde yüzer */}
-        <div className={`cam oynatici ${koyu ? 'koyu' : ''}`} ref={camRef}>
+        <div className={`cam oynatici ${koyu ? 'koyu' : ''} ${!koyu && koyuAlt === null ? 'belirsiz' : ''}`} ref={camRef}>
           <OynatDugmesi playing={playing} opening={opening} onClick={onTogglePlay} />
           <div className="ilerleme" aria-hidden={!progress}>
             <div className="bar"><div className="fill" style={{ width: `${yuzde}%` }} /></div>
