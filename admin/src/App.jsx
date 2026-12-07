@@ -44,6 +44,7 @@ export default function App() {
       </header>
       <nav className="sekmeler">
         <button className={sekme === 'durum' ? 'on' : ''} onClick={() => setSekme('durum')}>Durum</button>
+        <button className={sekme === 'sarkilar' ? 'on' : ''} onClick={() => setSekme('sarkilar')}>Şarkılar</button>
         <button className={sekme === 'crew' ? 'on' : ''} onClick={() => setSekme('crew')}>Crew</button>
         <button className={sekme === 'bildirim' ? 'on' : ''} onClick={() => setSekme('bildirim')}>Bildirim</button>
         {sahip && <button className={sekme === 'yonetim' ? 'on' : ''} onClick={() => setSekme('yonetim')}>Yönetim</button>}
@@ -51,6 +52,7 @@ export default function App() {
       {sahip && ben.kilit && ben.kilit.kilitli && <div className="uyari kilit-serit">🔒 Panel kilitli: yardımcılar şu an bir şey yapamıyor.</div>}
       <main>
         {sekme === 'durum' && <Durum onHata={hata} />}
+        {sekme === 'sarkilar' && <Sarkilar onHata={hata} />}
         {sekme === 'crew' && <Crew onHata={hata} />}
         {sekme === 'bildirim' && <BildirimSekme onHata={hata} sahip={sahip} />}
         {sekme === 'yonetim' && sahip && <Yonetim onHata={hata} onDegisti={kontrol} kilitli={!!(ben.kilit && ben.kilit.kilitli)} />}
@@ -88,7 +90,8 @@ function Durum({ onHata }) {
   }, [yukle]);
 
   useEffect(() => {
-    const al = () => yayinVerisi().then(({ pl, offset }) => setYayin({ pl: preparePlaylist(pl), offset })).catch(() => {});
+    const al = () => Promise.all([yayinVerisi(), api.sarkilar().catch(() => null)])
+      .then(([{ pl, offset }, s]) => setYayin({ pl: preparePlaylist({ ...pl, listeAyar: s ? s.ayar : null }), offset })).catch(() => {});
     al();
     const id = setInterval(al, 5 * 60000);
     const tik = setInterval(() => setTik((x) => x + 1), 5000);
@@ -250,6 +253,149 @@ function Crew({ onHata }) {
         </section>
       ))}
       <button className="btn hayalet" onClick={ekle}>+ Kişi ekle</button>
+      <div className="kaydet-cubuk">
+        {bilgi && <span className="kucuk">{bilgi}</span>}
+        <button className="btn kirmizi" disabled={!degisti || mesgul} onClick={kaydet}>{mesgul ? 'Kaydediliyor…' : 'Kaydet'}</button>
+      </div>
+    </div>
+  );
+}
+
+const MEDYA = 'https://medya.tuzakradio.com/';
+const gunYaz = (gun) => new Date(`${gun}T12:00:00Z`).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+const gunSonra = (gun, n) => new Date(Date.parse(`${gun}T00:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
+const kucult = (s) => (s || '').toLocaleLowerCase('tr');
+
+// Şarkı ekle / çıkar / gizle. Liste bilgisayarda (5_liste.py) üretilir; burada sadece hangi şarkıların
+// yayına gireceği seçilir. Değişiklik bu gece 00:00'da başlar (bkz. worker/src/sarkilar.js).
+function Sarkilar({ onHata }) {
+  const [veri, setVeri] = useState(null);
+  const [cikan, setCikan] = useState([]);
+  const [gizli, setGizli] = useState({});
+  const [ara, setAra] = useState('');
+  const [acik, setAcik] = useState(null); // gizleme tarihi seçilen şarkı
+  const [tarih, setTarih] = useState('');
+  const [mesgul, setMesgul] = useState(false);
+  const [bilgi, setBilgi] = useState('');
+
+  const yukle = useCallback(() => api.sarkilar().then((x) => {
+    setVeri(x); setCikan(x.istenen.cikan); setGizli(x.istenen.gizli); setAcik(null);
+  }).catch((e) => { if (e instanceof OturumHatasi || e instanceof KilitHatasi) onHata(e); else setBilgi(e.message); }), [onHata]);
+  useEffect(() => { yukle(); }, [yukle]);
+
+  if (!veri) return <div className="kart">{bilgi || 'Yükleniyor…'}</div>;
+  const { yarin } = veri;
+  const byId = Object.fromEntries(veri.sarkilar.map((t) => [t.id, t]));
+  const gizliYarin = Object.fromEntries(Object.entries(gizli).filter(([id, b]) => b > yarin && byId[id]));
+  const cikanVar = cikan.filter((id) => byId[id]);
+  const durum = (id) => (cikanVar.includes(id) ? 'cikti' : gizliYarin[id] ? 'gizli' : 'yayinda');
+  const degisti = JSON.stringify([[...cikanVar].sort(), Object.entries(gizliYarin).sort()])
+    !== JSON.stringify([[...veri.istenen.cikan].filter((id) => byId[id]).sort(), Object.entries(veri.istenen.gizli).filter(([id, b]) => b > yarin && byId[id]).sort()]);
+  const yayinda = veri.sarkilar.filter((t) => durum(t.id) === 'yayinda');
+  const q = kucult(ara.trim());
+  const uyan = (t) => !q || kucult(`${t.title} ${t.artist}`).includes(q);
+
+  function ekle(id) {
+    setCikan(cikanVar.filter((x) => x !== id));
+    const g = { ...gizliYarin }; delete g[id]; setGizli(g);
+    setBilgi('');
+  }
+  function cikar(id) {
+    if (yayinda.length - 1 < veri.enAz) { setBilgi(`Yayında en az ${veri.enAz} şarkı kalmalı.`); return; }
+    const g = { ...gizliYarin }; delete g[id]; setGizli(g);
+    setCikan([...cikanVar, id]);
+    setBilgi('');
+  }
+  function gizleAc(id) {
+    setAcik(acik === id ? null : id);
+    setTarih(gizliYarin[id] || gunSonra(yarin, 7));
+  }
+  function gizle(id) {
+    if (!tarih || tarih <= yarin) { setBilgi(`Dönüş tarihi ${gunYaz(gunSonra(yarin, 1))} ya da sonrası olmalı.`); return; }
+    if (durum(id) === 'yayinda' && yayinda.length - 1 < veri.enAz) { setBilgi(`Yayında en az ${veri.enAz} şarkı kalmalı.`); return; }
+    setCikan(cikanVar.filter((x) => x !== id));
+    setGizli({ ...gizliYarin, [id]: tarih });
+    setAcik(null);
+    setBilgi('');
+  }
+  async function kaydet() {
+    if (!confirm(`Değişiklikler bu gece 00:00'da yayına geçsin mi?\n\nYarın yayında ${yayinda.length} şarkı olacak.`)) return;
+    setMesgul(true);
+    try {
+      await api.sarkilarKaydet(cikanVar, gizliYarin);
+      await yukle();
+      setBilgi('Kaydedildi ✓ Bu gece 00:00\'da başlar.');
+    } catch (e) {
+      if (e instanceof OturumHatasi || e instanceof KilitHatasi) onHata(e); else setBilgi(e.message);
+    }
+    setMesgul(false);
+  }
+
+  const satir = (t) => {
+    const d = durum(t.id);
+    return (
+      <li key={t.id} className={`sarki ${d}`}>
+        <div className="sarki-ust">
+          {t.cover ? <img src={MEDYA + t.cover} alt="" loading="lazy" /> : <span className="kapak-yok" />}
+          <div className="sarki-ad">
+            <b>{t.title}</b>
+            <div className="kucuk">{t.artist}{t.live ? ' · canlı' : ''}</div>
+            {d === 'gizli' && <div className="kucuk">Dönüş: {gunYaz(gizliYarin[t.id])}</div>}
+          </div>
+          {t.kilitli ? <span className="rozet gri">prömiyer</span> : d === 'yayinda' ? (
+            <div className="sarki-dugme">
+              <button className="mini" onClick={() => gizleAc(t.id)}>Gizle</button>
+              <button className="mini" onClick={() => cikar(t.id)}>Çıkar</button>
+            </div>
+          ) : (
+            <div className="sarki-dugme">
+              {d === 'gizli' && <button className="mini" onClick={() => gizleAc(t.id)}>Tarih</button>}
+              <button className="mini ekle" onClick={() => ekle(t.id)}>Ekle</button>
+            </div>
+          )}
+        </div>
+        {acik === t.id && (
+          <div className="gizle-tarih">
+            <span className="kucuk">Şu tarihte geri gelsin:</span>
+            <input type="date" className="giris" value={tarih} min={gunSonra(yarin, 1)} max={gunSonra(yarin, 365)} onChange={(e) => setTarih(e.target.value)} />
+            <button className="mini" onClick={() => gizle(t.id)}>Tamam</button>
+          </div>
+        )}
+      </li>
+    );
+  };
+
+  const disarida = veri.sarkilar.filter((t) => durum(t.id) !== 'yayinda');
+  return (
+    <div className="kartlar">
+      <section className="kart">
+        <div className="durum-satir">{yayinda.length} şarkı yayında</div>
+        <div className="kucuk">
+          Gizlenen şarkı seçtiğin tarihte kendiliğinden geri gelir, çıkarılan sen ekleyene kadar çalmaz.
+          Değişiklikler bu gece 00:00'da başlar; o ana kadar herkes şu anki sırayı duyar.
+        </div>
+        {veri.bekliyor && !degisti && <div className="kucuk">Kaydedilmiş bir değişiklik bu gece başlayacak.</div>}
+        <input className="giris" placeholder="Şarkı ya da sanatçı ara" value={ara} onChange={(e) => setAra(e.target.value)} />
+      </section>
+
+      {disarida.length > 0 && (
+        <section className="kart">
+          <b className="bolum">Yayında olmayanlar</b>
+          <ul className="sarkilar">{disarida.filter(uyan).map(satir)}</ul>
+        </section>
+      )}
+
+      <section className="kart">
+        <b className="bolum">Yayında</b>
+        <ul className="sarkilar">{yayinda.filter(uyan).map(satir)}</ul>
+        {q && !yayinda.some(uyan) && <div className="kucuk">Bulunamadı.</div>}
+      </section>
+
+      <div className="uyari bilgi">
+        Listede olmayan yeni bir şarkı hâlâ bilgisayardan eklenir: dosyayı <code>malzeme/sarkilar</code>'a koy,
+        <code>1_hazirla</code>, <code>2_analiz</code>, <code>5_liste</code>, <code>6_yukle</code> çalıştır ve siteyi dağıt. Sonra burada görünür.
+      </div>
+
       <div className="kaydet-cubuk">
         {bilgi && <span className="kucuk">{bilgi}</span>}
         <button className="btn kirmizi" disabled={!degisti || mesgul} onClick={kaydet}>{mesgul ? 'Kaydediliyor…' : 'Kaydet'}</button>
