@@ -217,8 +217,13 @@ img { -webkit-user-drag: none; }
 /* ---------- Alt bilgi ---------- */
 .foot { max-width: 1320px; margin: 0 auto; padding: 56px var(--pad) calc(110px + env(safe-area-inset-bottom)); border-top: 1px solid var(--cizgi); }
 .foot-laf { margin: 0 0 28px; font-family: var(--ust); font-stretch: var(--ust-gen); font-weight: 800; font-size: clamp(32px, 9vw, 72px); line-height: 1; max-width: 12em; }
-.foot-alt { display: flex; gap: 20px; font-size: 14px; color: var(--muted); }
+.foot-alt { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 20px; font-size: 14px; color: var(--muted); }
 .foot-alt a { color: var(--ink); font-weight: 600; }
+/* Teşekkür: telefonda alttaki cam oynatıcının üstüne binmesin diye altbilginin sağında durur;
+   geniş ekranda sağ alt köşeye sabitlenir (oynatıcı ortada kalır, çakışmaz). */
+.tesekkur { margin: 0 0 0 auto; font-size: 11px; color: var(--muted); }
+.foot-alt .tesekkur a { color: var(--muted); font-weight: 500; }
+@media (hover: hover) { .foot-alt .tesekkur a:hover { color: var(--ink); } }
 
 /* ---------- Alttan açılan pencereler ---------- */
 .sheet-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.35); display: flex; align-items: flex-end; justify-content: center; z-index: 70; }
@@ -270,6 +275,7 @@ img { -webkit-user-drag: none; }
 
 /* ---------- Geniş ekran ---------- */
 @media (min-width: 900px) {
+  .tesekkur { position: fixed; right: 14px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 20; margin: 0; padding: 3px 8px; border-radius: 999px; background: var(--bg); }
   :root { --pad: 48px; }
   .ust { height: 96px; gap: 24px; }
   .logo svg { width: 184px; }

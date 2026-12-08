@@ -323,6 +323,11 @@ export default function App() {
         <div className="foot-alt">
           <span>© Tuzak Radio</span>
           {site.instagram && <a href={site.instagram} target="_blank" rel="noreferrer">Instagram</a>}
+          <p className="tesekkur">
+            thx{' '}
+            <a href="https://www.instagram.com/yigitemrecay/" target="_blank" rel="noopener noreferrer">@yigitemrecay</a>,{' '}
+            <a href="https://www.instagram.com/m4rtctn/" target="_blank" rel="noopener noreferrer">@m4rtctn</a>
+          </p>
         </div>
       </footer>
     </div>
