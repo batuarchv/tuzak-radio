@@ -3,7 +3,7 @@
 import { sayac } from './dinleyici.js';
 import { bildirimDO } from './push.js';
 import { oturum, girisIstek, cihazlar, cihazSil } from './passkey.js';
-import { LISTE_AYAR, EN_AZ_SARKI, ayarHazirla, kilitliSarkilar, surumBul, gunTR, gunEkle } from './sarkilar.js';
+import { LISTE_AYAR, EN_AZ_SARKI, ayarHazirla, kilitliSarkilar, surumBul, surumBas, gunTR } from './sarkilar.js';
 
 const json = (data, status = 200) => new Response(JSON.stringify(data), {
   status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' },
@@ -29,7 +29,8 @@ async function medyaYaz(env, dosya, icerik, ben, ozet) {
     // S3 başlıkları ASCII olmalı (bilgisayardaki panel.py de okuyor): Türkçe karakterler kodlanır
     customMetadata: { dosya, kim: encodeURIComponent(ben.ad), rol: ben.rol, zaman: String(zaman), ozet: encodeURIComponent(String(ozet || '').slice(0, 120)) },
   });
-  const cache = dosya === 'durum.json' ? 'public, max-age=30' : 'public, max-age=60';
+  // Şarkı ayarı 2 dk sonra başlıyor: site dakikada bir okuyor, önbellek 15 sn'yi geçmemeli
+  const cache = dosya === 'durum.json' ? 'public, max-age=30' : dosya === LISTE_AYAR ? 'public, max-age=15' : 'public, max-age=60';
   if (icerik == null) await env.MEDYA.delete(dosya);
   else await env.MEDYA.put(dosya, icerik, { httpMetadata: { contentType: 'application/json; charset=utf-8', cacheControl: cache } });
 }
@@ -169,19 +170,18 @@ export async function adminIstek(req, env, url) {
     let pl;
     try { pl = await yayinListesi(env); } catch (e) { return json({ hata: e.message }, 502); }
     const ayar = (await r2Json(env, LISTE_AYAR)) || { surumler: [] };
-    const bugun = gunTR();
-    const yarin = gunEkle(bugun, 1);
+    const simdi = Date.now();
     const kilitli = kilitliSarkilar(pl);
-    const bugunku = surumBul(ayar, bugun);
-    const yarinki = surumBul(ayar, yarin);
+    const suanki = surumBul(ayar, simdi);
+    const son = surumBul(ayar, Infinity);
     return json({
       sarkilar: (pl.tracks || []).map((t) => ({ id: t.id, title: t.title, artist: t.artist, cover: t.cover || null,
         live: !!t.live, clip: !!t.clip, kilitli: kilitli.has(t.id) || undefined })),
-      bugun, yarin, enAz: EN_AZ_SARKI,
-      simdi: { cikan: (bugunku && bugunku.cikan) || [], gizli: (bugunku && bugunku.gizli) || {} },
-      istenen: { cikan: (yarinki && yarinki.cikan) || [], gizli: (yarinki && yarinki.gizli) || {} },
-      // Henüz başlamamış değişiklik var mı (bu gece başlayacak)
-      bekliyor: !!(yarinki && yarinki.gun === yarin),
+      bugun: gunTR(simdi), enAz: EN_AZ_SARKI,
+      simdi: { cikan: (suanki && suanki.cikan) || [], gizli: (suanki && suanki.gizli) || {} },
+      istenen: { cikan: (son && son.cikan) || [], gizli: (son && son.gizli) || {} },
+      // Kaydedilmiş ama henüz başlamamış değişiklik (birkaç dakika içinde başlayacak)
+      bekliyor: son && surumBas(son) > simdi ? new Date(surumBas(son)).toISOString() : null,
       ayar,
     });
   }
@@ -189,7 +189,7 @@ export async function adminIstek(req, env, url) {
     let sonuc;
     try { sonuc = await sarkilariKaydet(env, ben, await req.json().catch(() => null)); } catch (e) { return json({ hata: e.message }, 502); }
     if (sonuc.hata) return json({ hata: sonuc.hata }, 400);
-    return json({ ok: true, ozet: sonuc.ozet, yarin: sonuc.yarin });
+    return json({ ok: true, ozet: sonuc.ozet, bas: sonuc.bas });
   }
 
   // ---- bildirimler ----
@@ -246,11 +246,11 @@ export async function adminIstek(req, env, url) {
     const g = await o.json();
     if (!DOSYALAR[g.dosya]) return json({ hata: 'geçersiz' }, 400);
     if (g.dosya === LISTE_AYAR) {
-      // Şarkı ayarı dosyası olduğu gibi geri yazılmaz: arada gece yarısı geçtiyse başlamış bir sürüm
-      // silinir ve bugünün sırası herkeste değişir. Önceki hâl yeni bir değişiklik olarak (bu gece) kaydedilir.
+      // Şarkı ayarı dosyası olduğu gibi geri yazılmaz: başlamış bir sürüm silinirse geçmişin sırası
+      // değişir ve çalan şarkı herkeste atlar. Önceki hâl yeni bir değişiklik olarak kaydedilir.
       let onceki = null;
       try { onceki = g.onceki ? JSON.parse(g.onceki) : null; } catch { /* boş say */ }
-      const v = surumBul(onceki, '9999-12-31');
+      const v = surumBul(onceki, Infinity);
       let sonuc;
       try { sonuc = await sarkilariKaydet(env, ben, { cikan: (v && v.cikan) || [], gizli: (v && v.gizli) || {} }); } catch (e) { return json({ hata: e.message }, 502); }
       if (sonuc.hata) return json({ hata: sonuc.hata }, 400);

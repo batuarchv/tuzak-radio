@@ -105,7 +105,7 @@ def main():
         g = json.loads(s3.get_object(Bucket=gizli, Key=liste[n - 1]["key"])["Body"].read())
         if g["dosya"] not in DOSYALAR:
             # Şarkı ayarı (data/liste-ayar.json) olduğu gibi geri yazılırsa başlamış bir sürüm silinir ve
-            # o an çalan şarkı herkeste değişir. Panel bunu gece yarısına erteleyerek geri alır.
+            # geçmişin sırası değişir ve çalan şarkı herkeste atlar. Panel bunu yeni bir değişiklik olarak geri alır.
             sys.exit("Bunu panelden geri al: Yönetim → Son değişiklikler → Geri al")
         yaz(s3, medya, gizli, g["dosya"], g["onceki"], f"{DOSYALAR.get(g['dosya'])} geri alındı (bilgisayar)")
         print(f"✓ Geri alındı: {liste[n - 1].get('ozet')}  (sitede ~1 dk içinde)")

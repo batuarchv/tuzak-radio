@@ -267,7 +267,7 @@ const gunSonra = (gun, n) => new Date(Date.parse(`${gun}T00:00:00Z`) + n * 864e5
 const kucult = (s) => (s || '').toLocaleLowerCase('tr');
 
 // Şarkı ekle / çıkar / gizle. Liste bilgisayarda (5_liste.py) üretilir; burada sadece hangi şarkıların
-// yayına gireceği seçilir. Değişiklik bu gece 00:00'da başlar (bkz. worker/src/sarkilar.js).
+// yayına gireceği seçilir. Değişiklik kaydedildikten 2 dk sonra herkeste başlar (bkz. worker/src/sarkilar.js).
 function Sarkilar({ onHata }) {
   const [veri, setVeri] = useState(null);
   const [cikan, setCikan] = useState([]);
@@ -284,47 +284,47 @@ function Sarkilar({ onHata }) {
   useEffect(() => { yukle(); }, [yukle]);
 
   if (!veri) return <div className="kart">{bilgi || 'Yükleniyor…'}</div>;
-  const { yarin } = veri;
+  const { bugun } = veri;
   const byId = Object.fromEntries(veri.sarkilar.map((t) => [t.id, t]));
-  const gizliYarin = Object.fromEntries(Object.entries(gizli).filter(([id, b]) => b > yarin && byId[id]));
+  const gizliSon = Object.fromEntries(Object.entries(gizli).filter(([id, b]) => b > bugun && byId[id]));
   const cikanVar = cikan.filter((id) => byId[id]);
-  const durum = (id) => (cikanVar.includes(id) ? 'cikti' : gizliYarin[id] ? 'gizli' : 'yayinda');
-  const degisti = JSON.stringify([[...cikanVar].sort(), Object.entries(gizliYarin).sort()])
-    !== JSON.stringify([[...veri.istenen.cikan].filter((id) => byId[id]).sort(), Object.entries(veri.istenen.gizli).filter(([id, b]) => b > yarin && byId[id]).sort()]);
+  const durum = (id) => (cikanVar.includes(id) ? 'cikti' : gizliSon[id] ? 'gizli' : 'yayinda');
+  const degisti = JSON.stringify([[...cikanVar].sort(), Object.entries(gizliSon).sort()])
+    !== JSON.stringify([[...veri.istenen.cikan].filter((id) => byId[id]).sort(), Object.entries(veri.istenen.gizli).filter(([id, b]) => b > bugun && byId[id]).sort()]);
   const yayinda = veri.sarkilar.filter((t) => durum(t.id) === 'yayinda');
   const q = kucult(ara.trim());
   const uyan = (t) => !q || kucult(`${t.title} ${t.artist}`).includes(q);
 
   function ekle(id) {
     setCikan(cikanVar.filter((x) => x !== id));
-    const g = { ...gizliYarin }; delete g[id]; setGizli(g);
+    const g = { ...gizliSon }; delete g[id]; setGizli(g);
     setBilgi('');
   }
   function cikar(id) {
     if (yayinda.length - 1 < veri.enAz) { setBilgi(`Yayında en az ${veri.enAz} şarkı kalmalı.`); return; }
-    const g = { ...gizliYarin }; delete g[id]; setGizli(g);
+    const g = { ...gizliSon }; delete g[id]; setGizli(g);
     setCikan([...cikanVar, id]);
     setBilgi('');
   }
   function gizleAc(id) {
     setAcik(acik === id ? null : id);
-    setTarih(gizliYarin[id] || gunSonra(yarin, 7));
+    setTarih(gizliSon[id] || gunSonra(bugun, 7));
   }
   function gizle(id) {
-    if (!tarih || tarih <= yarin) { setBilgi(`Dönüş tarihi ${gunYaz(gunSonra(yarin, 1))} ya da sonrası olmalı.`); return; }
+    if (!tarih || tarih <= bugun) { setBilgi(`Dönüş tarihi ${gunYaz(gunSonra(bugun, 1))} ya da sonrası olmalı.`); return; }
     if (durum(id) === 'yayinda' && yayinda.length - 1 < veri.enAz) { setBilgi(`Yayında en az ${veri.enAz} şarkı kalmalı.`); return; }
     setCikan(cikanVar.filter((x) => x !== id));
-    setGizli({ ...gizliYarin, [id]: tarih });
+    setGizli({ ...gizliSon, [id]: tarih });
     setAcik(null);
     setBilgi('');
   }
   async function kaydet() {
-    if (!confirm(`Değişiklikler bu gece 00:00'da yayına geçsin mi?\n\nYarın yayında ${yayinda.length} şarkı olacak.`)) return;
+    if (!confirm(`Değişiklikler 2 dakika içinde herkeste başlasın mı? Çalan şarkı sonuna kadar çalar.\n\nYayında ${yayinda.length} şarkı olacak.`)) return;
     setMesgul(true);
     try {
-      await api.sarkilarKaydet(cikanVar, gizliYarin);
+      await api.sarkilarKaydet(cikanVar, gizliSon);
       await yukle();
-      setBilgi('Kaydedildi ✓ Bu gece 00:00\'da başlar.');
+      setBilgi('Kaydedildi ✓ 2 dakika içinde başlar.');
     } catch (e) {
       if (e instanceof OturumHatasi || e instanceof KilitHatasi) onHata(e); else setBilgi(e.message);
     }
@@ -340,7 +340,7 @@ function Sarkilar({ onHata }) {
           <div className="sarki-ad">
             <b>{t.title}</b>
             <div className="kucuk">{t.artist}{t.live ? ' · canlı' : ''}</div>
-            {d === 'gizli' && <div className="kucuk">Dönüş: {gunYaz(gizliYarin[t.id])}</div>}
+            {d === 'gizli' && <div className="kucuk">Dönüş: {gunYaz(gizliSon[t.id])}</div>}
           </div>
           {t.kilitli ? <span className="rozet gri">prömiyer</span> : d === 'yayinda' ? (
             <div className="sarki-dugme">
@@ -357,7 +357,7 @@ function Sarkilar({ onHata }) {
         {acik === t.id && (
           <div className="gizle-tarih">
             <span className="kucuk">Şu tarihte geri gelsin:</span>
-            <input type="date" className="giris" value={tarih} min={gunSonra(yarin, 1)} max={gunSonra(yarin, 365)} onChange={(e) => setTarih(e.target.value)} />
+            <input type="date" className="giris" value={tarih} min={gunSonra(bugun, 1)} max={gunSonra(bugun, 365)} onChange={(e) => setTarih(e.target.value)} />
             <button className="mini" onClick={() => gizle(t.id)}>Tamam</button>
           </div>
         )}
@@ -372,9 +372,9 @@ function Sarkilar({ onHata }) {
         <div className="durum-satir">{yayinda.length} şarkı yayında</div>
         <div className="kucuk">
           Gizlenen şarkı seçtiğin tarihte kendiliğinden geri gelir, çıkarılan sen ekleyene kadar çalmaz.
-          Değişiklikler bu gece 00:00'da başlar; o ana kadar herkes şu anki sırayı duyar.
+          Kaydettikten 2 dakika sonra herkeste başlar; çalan şarkı sonuna kadar çalar.
         </div>
-        {veri.bekliyor && !degisti && <div className="kucuk">Kaydedilmiş bir değişiklik bu gece başlayacak.</div>}
+        {veri.bekliyor && !degisti && <div className="kucuk">Son değişikliğin başlama saati: {saat(Date.parse(veri.bekliyor))}</div>}
         <input className="giris" placeholder="Şarkı ya da sanatçı ara" value={ara} onChange={(e) => setAra(e.target.value)} />
       </section>
 
