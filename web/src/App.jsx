@@ -67,9 +67,9 @@ async function loadSite() {
   return loadJson('/data/site.json');
 }
 
-// Panelden çıkarılan / gizlenen şarkılar (bkz. schedule.js → hiddenOnDay). Değişiklikler gece yarısı
-// başladığı için dosya o zamana kadar herkese ulaşır. Okunamazsa son bilinen hâl kullanılır: herkes
-// aynı havuzu hesaplasın diye.
+// Panelden çıkarılan / gizlenen şarkılar (bkz. schedule.js → hiddenAt). Değişiklik kaydedildikten
+// 2 dk sonra başlar; site dosyayı dakikada bir okur ki o ana kadar herkese ulaşsın. Okunamazsa son
+// bilinen hâl kullanılır: herkes aynı havuzu hesaplasın diye.
 async function loadListeAyar() {
   try {
     const res = await fetch(`${MEDIA_BASE}data/liste-ayar.json`, { cache: 'no-store' });
@@ -113,6 +113,7 @@ export default function App() {
   });
   const engine = useRef(null);
   const versionRef = useRef(null);
+  const hamRef = useRef(null); // { pl, ayar }: hazırlanmamış liste ve son şarkı ayarı
 
   // İlk yükleme
   useEffect(() => {
@@ -126,6 +127,7 @@ export default function App() {
         ]);
         await syncClock(API_BASE);
         versionRef.current = `${pl.updated || pl.version}|${JSON.stringify(ayar)}`;
+        hamRef.current = { pl, ayar };
         setPlaylist(preparePlaylist({ ...pl, listeAyar: ayar }));
         setSite(st);
       } catch (e) {
@@ -144,6 +146,7 @@ export default function App() {
         const v = `${pl.updated || pl.version}|${JSON.stringify(ayar)}`;
         if (v !== versionRef.current) {
           versionRef.current = v;
+          hamRef.current = { pl, ayar };
           const prepared = preparePlaylist({ ...pl, listeAyar: ayar });
           setPlaylist(prepared);
           engine.current && engine.current.setPlaylist(prepared);
@@ -154,6 +157,26 @@ export default function App() {
     }, 5 * 60000);
     return () => clearInterval(id);
   }, [playlist]);
+
+  // Panelden şarkı ayarı: dakikada bir ve sayfaya geri dönüldüğünde bak (değişiklik 2 dk sonra başlıyor)
+  useEffect(() => {
+    if (!playlist) return undefined;
+    let alive = true;
+    const bak = async () => {
+      const ayar = await loadListeAyar();
+      const ham = hamRef.current;
+      if (!alive || !ham || JSON.stringify(ayar) === JSON.stringify(ham.ayar)) return;
+      hamRef.current = { pl: ham.pl, ayar };
+      versionRef.current = `${ham.pl.updated || ham.pl.version}|${JSON.stringify(ayar)}`;
+      const prepared = preparePlaylist({ ...ham.pl, listeAyar: ayar });
+      setPlaylist(prepared);
+      engine.current && engine.current.setPlaylist(prepared);
+    };
+    const id = setInterval(bak, 60000);
+    const gorunur = () => { if (document.visibilityState === 'visible') bak(); };
+    document.addEventListener('visibilitychange', gorunur);
+    return () => { alive = false; clearInterval(id); document.removeEventListener('visibilitychange', gorunur); };
+  }, [!!playlist]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Yeni sürüm: 5 dakikada bir ve sayfaya geri dönüldüğünde bak
   useEffect(() => {

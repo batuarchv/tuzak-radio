@@ -73,34 +73,44 @@ export function dayStartOf(dayIndex, cfg) {
 
 // ---------- Panelden çıkarılan / gizlenen şarkılar ----------
 // Panel medya sunucusuna data/liste-ayar.json yazar (bkz. worker/src/sarkilar.js):
-//   { surumler: [{ gun: '2026-12-08', cikan: ['id', ...], gizli: { id: '2026-12-15' } }] }
-// Bir gün, o güne kadar başlamış en son sürüme göre hesaplanır. 'cikan' süresiz yayından çıkar,
-// 'gizli' yazan tarihe kadar (o gün geri gelir). Tarihler Türkiye günüdür; gün numarasına çevirmek
-// için UTC gece yarısı yeterli (dayIndexOf da günü Türkiye saatine kaydırıp sayıyor).
+//   { surumler: [{ bas: '2026-12-08T11:40:00.000Z', cikan: ['id', ...], gizli: { id: '2026-12-15' } }] }
+// Her an, o ana kadar başlamış en son sürüme göre hesaplanır. 'bas' kaydedildikten ~2 dk sonrasıdır:
+// her cihaz dosyayı o zamana kadar alır, herkes aynı anda aynı havuza geçer. Çalan şarkı sonuna kadar
+// çalar, sadece ondan sonraki seçimler değişir. 'cikan' süresiz yayından çıkar, 'gizli' yazan günün
+// gece yarısına (Türkiye) kadar. Eski dosyalardaki { gun: 'YYYY-MM-DD' } o günün gece yarısı sayılır.
 const gunNo = (gun) => Math.floor(Date.parse(`${gun}T00:00:00Z`) / DAY_MS);
 
-export function hiddenOnDay(listeAyar, dayIndex) {
+function surumBas(v, cfg) {
+  if (v && v.bas) return Date.parse(v.bas);
+  const g = gunNo(v && v.gun);
+  return Number.isFinite(g) ? dayStartOf(g, cfg) : NaN;
+}
+
+export function hiddenAt(listeAyar, t, cfg = DEFAULT_CONFIG) {
   let surum = null;
-  let surumGun = -Infinity;
+  let enGec = -Infinity;
   for (const v of (listeAyar && listeAyar.surumler) || []) {
-    const g = gunNo(v && v.gun);
-    if (Number.isFinite(g) && g <= dayIndex && g >= surumGun) { surum = v; surumGun = g; }
+    const b = surumBas(v, cfg);
+    if (Number.isFinite(b) && b <= t && b >= enGec) { surum = v; enGec = b; }
   }
   const out = new Set();
   if (!surum) return out;
   for (const id of surum.cikan || []) out.add(id);
   for (const [id, bitis] of Object.entries(surum.gizli || {})) {
-    const b = gunNo(bitis);
-    if (!Number.isFinite(b) || dayIndex < b) out.add(id);
+    const g = gunNo(bitis);
+    if (!Number.isFinite(g) || t < dayStartOf(g, cfg)) out.add(id);
   }
   return out;
 }
 
-// O gün yayına girebilecek şarkılar. Panelden hiçbir şey çıkarılmadıysa listenin kendisi (aynı dizi:
+// Günün başındaki hâl (testler ve eski kullanım için)
+export const hiddenOnDay = (listeAyar, dayIndex, cfg = DEFAULT_CONFIG) => hiddenAt(listeAyar, dayStartOf(dayIndex, cfg), cfg);
+
+// O an yayına girebilecek şarkılar. Panelden hiçbir şey çıkarılmadıysa listenin kendisi (aynı dizi:
 // sıra hesabı panel yokken nasılsa öyle kalır). Bozuk bir ayar yüzünden havuz boşalmasın diye
 // 2 şarkıdan az kalırsa ayar yok sayılır.
-function dayPool(playlist, dayIndex) {
-  const gizli = hiddenOnDay(playlist.listeAyar, dayIndex);
+function poolAt(playlist, t) {
+  const gizli = hiddenAt(playlist.listeAyar, t, getConfig(playlist));
   if (!gizli.size) return playlist.tracks;
   const havuz = playlist.tracks.filter((tr) => !gizli.has(tr.id));
   return havuz.length >= 2 ? havuz : playlist.tracks;
@@ -345,7 +355,6 @@ export function generateDay(playlist, dayIndex) {
   const dayStart = dayStartOf(dayIndex, cfg);
   const dayEnd = dayStart + DAY_MS;
   const premieres = playlist._premieres;
-  const havuz = dayPool(playlist, dayIndex);
   const items = [];
   const recent = [];
   const counts = new Map(); // bugün kaç kez çaldı (adil dağılım)
@@ -397,7 +406,7 @@ export function generateDay(playlist, dayIndex) {
   };
 
   while (cursor < dayEnd) {
-    let nextTrack = chooseNextTrack(playlist, cfg, rng, prevTrack, recent, cursor, premieres, liveRun, sinceLive, counts, havuz);
+    let nextTrack = chooseNextTrack(playlist, cfg, rng, prevTrack, recent, cursor, premieres, liveRun, sinceLive, counts, poolAt(playlist, cursor));
     const inBlock = !!(prevTrack && prevTrack.live && nextTrack.live);
 
     // Jenerik zamanı mı? (canlı kayıttan hemen önce çalmaz: girişte zaten Tuzak Radio yazıyor)
@@ -651,7 +660,7 @@ export function pickSubstitute(playlist, item, t, exclude = []) {
   preparePlaylist(playlist);
   const remaining = (item.end - Math.max(t, item.start)) / 1000;
   const lockedIds = new Set(playlist._premieres.filter((p) => p.atMs > t).map((p) => p.trackId));
-  const ok = dayPool(playlist, dayIndexOf(t, getConfig(playlist))).filter((tr) => tr.audio && !tr.live && tr.id !== item.track.id &&
+  const ok = poolAt(playlist, t).filter((tr) => tr.audio && !tr.live && tr.id !== item.track.id &&
     !exclude.includes(tr.id) && !lockedIds.has(tr.id));
   if (!ok.length) return null;
   const elapsed = Math.max(0, (t - item.start) / 1000);

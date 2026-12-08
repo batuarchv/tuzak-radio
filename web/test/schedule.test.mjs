@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   generateDay, itemsInWindow, nowPlaying, upcomingTracks, gainAt, pickOpener,
-  dayIndexOf, getConfig, bpmRelation, pickSubstitute, hiddenOnDay,
+  dayIndexOf, getConfig, bpmRelation, pickSubstitute, hiddenOnDay, hiddenAt,
 } from '../src/lib/schedule.js';
 
 function makePlaylist(extra = {}) {
@@ -306,4 +306,25 @@ test('yedek şarkı da çıkarılanlardan seçilmez', () => {
     const sub = pickSubstitute(pl, np, t, [String(i)]);
     assert.ok(sub && Number(sub.id.slice(1)) >= 30, `yedek çıkarılan şarkı: ${sub && sub.id}`);
   }
+});
+
+test('gün ortası değişiklik: başlama anından önceki her şey aynı, sonra çıkarılan şarkı çalmaz', () => {
+  const T = Date.parse('2026-12-09T14:02:00+03:00');
+  const once = generateDay(makePlaylist(), gunIdx('2026-12-09'));
+  // T'den sonra çalacak ilk şarkılardan birini çıkar ki değişiklik gerçekten bir şey değiştirsin
+  const hedef = once.find((x) => x.kind === 'track' && x.start > T + 600000).id;
+  const pl = makePlaylist({ listeAyar: { surumler: [{ bas: new Date(T).toISOString(), cikan: [hedef], gizli: {} }] } });
+  const sonra = generateDay(pl, gunIdx('2026-12-09'));
+  const imza = (a) => a.filter((x) => x.start < T - 30000).map((x) => x.id + x.start);
+  assert.deepEqual(imza(sonra), imza(once), 'değişiklikten önce sıra aynı kalmalı');
+  assert.ok(!sonra.some((x) => x.kind === 'track' && x.start >= T + 600000 && x.id === hedef), 'çıkarılan şarkı sonra çalmamalı');
+  assert.notDeepEqual(sonra.map((x) => x.id + x.start), once.map((x) => x.id + x.start));
+  assert.ok(hiddenAt(pl.listeAyar, T).has(hedef));
+  assert.ok(!hiddenAt(pl.listeAyar, T - 1).has(hedef));
+});
+
+test('gizleme dönüş gününün gece yarısında (Türkiye) biter', () => {
+  const ayar = { surumler: [{ bas: '2026-12-08T09:00:00.000Z', cikan: [], gizli: { t6: '2026-12-11' } }] };
+  assert.ok(hiddenAt(ayar, Date.parse('2026-12-10T23:59:00+03:00')).has('t6'));
+  assert.ok(!hiddenAt(ayar, Date.parse('2026-12-11T00:00:00+03:00')).has('t6'));
 });

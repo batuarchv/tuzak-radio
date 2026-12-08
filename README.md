@@ -456,7 +456,7 @@ Ayrı bir PWA (`admin/` klasörü, Pages projesi `tuzak-admin`). Giriş **passke
 - Kayıtlı açık anahtarlar gizli kovada (`admin/kimlik.json`); gizli anahtar telefondan hiç çıkmaz. Oturum 30 gün.
 - Durum: anlık dinleyici sayısı, bakım aç/kapat, yayın akışı
 - Şarkılar: yayındaki şarkıyı gizle (seçilen tarihte kendiliğinden geri gelir), çıkar ya da geri ekle. Değişiklik
-  o gece 00:00'da başlar (herkes aynı sırayı duysun diye). Panel `playlist.json`'a dokunmaz, `medya.tuzakradio.com/data/liste-ayar.json`
+  kaydedildikten 2 dk sonra herkeste aynı anda başlar (site dosyayı dakikada bir okur); çalan şarkı sonuna kadar çalar. Panel `playlist.json`'a dokunmaz, `medya.tuzakradio.com/data/liste-ayar.json`
   yazar ve site onu okur. Yeni şarkı eklemek hâlâ bilgisayardan (5. bölüm); eklenince panelde görünür. Geri alma panelden yapılır.
 - Crew: isim/link düzenleme, sıralama. Kaydedilince `medya.tuzakradio.com/data/site.json` olur ve site onu okur
   (yoksa `web/public/data/site.json`). Panelden ilk kayıttan sonra crew'u panelden yönet.
